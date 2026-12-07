@@ -1,8 +1,7 @@
 # DaevaMeter
 
-[![Release](https://img.shields.io/github/v/release/nemekw/DaevaMeter?style=flat-square)](https://github.com/nemekw/DaevaMeter/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/nemekw/DaevaMeter/total?style=flat-square)](https://github.com/nemekw/DaevaMeter/releases)
-[![License](https://img.shields.io/github/license/nemekw/DaevaMeter?style=flat-square)](LICENSE)
+[![Download](https://img.shields.io/badge/Download-latest%20release-2ea44f?style=flat-square)](https://github.com/nemekw/DaevaMeter/releases/latest)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)](LICENSE)
 
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/4TaQcZjJkr)
 
