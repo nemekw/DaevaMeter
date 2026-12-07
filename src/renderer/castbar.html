@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>DaevaMeter — Combat Assist</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="castbar.css" />
+</head>
+<body>
+  <div class="casts" id="casts"></div>
+  <div class="move" id="move" hidden>
+    <span id="moveLabel" data-i18n="Drag to move the boss casts tracker">Drag to move the boss casts tracker</span>
+    <button id="done" data-i18n="Done">Done</button>
+    <span class="grip" id="grip" data-tip="Drag to make it bigger or smaller">⇲</span>
+  </div>
+  <script src="embed.js"></script>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="hitsound.js"></script>
+  <script src="castbar.js"></script>
+  <script src="tip.js"></script>
+</body>
+</html>

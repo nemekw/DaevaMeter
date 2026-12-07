@@ -1,0 +1,2236 @@
+{
+ 
+ "levels": [
+  5,
+  25,
+  75
+ ],
+ "pets": [
+  {
+   "id": 1047,
+   "name": "Aberrant Armadon",
+   "genus": "Fera",
+   "from": [
+    [2100453, "Splendent Armadon", 12, "E", "Verteron"],
+    [2100751, "Highland Wild Armadon", 33, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1118,
+   "name": "Aberrant Bee",
+   "genus": "Fera",
+   "from": [
+    [2400900, "Black Armor Bee", 13, "A", "Altgard"],
+    [2400930, "Black Armor Bee", 17, "A", "Altgard"],
+    [2100286, "Black Pattern Bee", 18, "E", "Verteron"],
+    [2100550, "Stripe Bee", 27, "E", "Verteron"],
+    [2000955, "Black Armor Bee", 33, "A", "Altgard"],
+    [2310816, "Giant Honeybee", 54, "", "Vakron Sky Island"],
+    [2300816, "Giant Honeybee", 54, "", "Vakron Sky Island"],
+    [2320816, "Giant Honeybee", 70, "", "Vakron Sky Island"]
+   ]
+  },
+  {
+   "id": 1119,
+   "name": "Aberrant Coradon",
+   "genus": "Fera",
+   "from": [
+    [2400907, "Coradon", 20, "A", "Altgard"],
+    [2000952, "Aberrant Coradon", 33, "A", "Altgard"],
+    [2100821, "Hill Coradon", 39, "E", "Verteron"],
+    [2100828, "Hill Coradon", 39, "E", "Verteron"],
+    [2100699, "Garden Coradon", 44, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1021,
+   "name": "Aberrant Odyle Spider",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1053,
+   "name": "Aberrant Potcrab",
+   "genus": "Fera",
+   "from": [
+    [2100908, "Drana Mutated Potcrab", 41, "E", "Verteron"],
+    [2110512, "Eternal Moss Crab", 46, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1089,
+   "name": "Aberrant Skama",
+   "genus": "Fera",
+   "from": [
+    [2600424, "Abyss Sulfur Skama", 0, "", "Dungeon / other source"],
+    [2600535, "Abyss Sulfur Skama", 0, "", "Dungeon / other source"],
+    [2600555, "Abyss Sulfur Skama", 0, "", "Dungeon / other source"],
+    [2100710, "Yellow-Tailed Skama", 36, "E", "Verteron"],
+    [2600024, "Abyss Sulfur Skama", 46, "", "Chaotic Lower Reshanta"],
+    [2600684, "Abyss Drana Skama", 44, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1126,
+   "name": "Aberrant Tog",
+   "genus": "Fera",
+   "from": [
+    [2100006, "Cairn Tog", 13, "E", "Verteron"],
+    [2100288, "Field Tog", 18, "E", "Verteron"],
+    [2100145, "Hungry Tog", 18, "E", "Verteron"],
+    [2400936, "Aberrant Tog", 32, "A", "Altgard"],
+    [2100793, "Wild Stripe Tog", 33, "E", "Verteron"],
+    [2100819, "Hill Tog", 39, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1125,
+   "name": "Aberrant Zaif",
+   "genus": "Fera",
+   "from": [
+    [2100558, "Yellow-Maned Zaif", 27, "E", "Verteron"],
+    [2400578, "Golden Zaif", 40, "A", "Altgard"],
+    [2300356, "Leader Zaif", 78, "", "Azure Breath Island"],
+    [2300357, "Leader Zaif", 78, "", "Azure Breath Island"],
+    [2300358, "Leader Zaif", 82, "", "Azure Breath Island"]
+   ]
+  },
+  {
+   "id": 1193,
+   "name": "Addicted Shulak Cart Worker",
+   "genus": "Cogni",
+   "from": [
+    [2400455, "Rampaging Shulak Cart Worker", 36, "A", "Altgard"],
+    [2310915, "Mutated Shulak Cart Worker", 63, "", "Ferocious Horn Den"],
+    [2300915, "Mutated Shulak Cart Worker", 63, "", "Ferocious Horn Den"],
+    [2320915, "Mutated Shulak Cart Worker", 72, "", "Ferocious Horn Den"]
+   ]
+  },
+  {
+   "id": 1207,
+   "name": "Agrint",
+   "genus": "Natura",
+   "from": [
+    [2600471, "Abyss Agrint", 0, "", "Dungeon / other source"],
+    [2600571, "Abyss Agrint", 0, "", "Dungeon / other source"],
+    [2600581, "Abyss Agrint", 0, "", "Dungeon / other source"],
+    [2600427, "Sulfur Agrint", 0, "", "Dungeon / other source"],
+    [2100143, "Decaying Agrint", 18, "E", "Verteron"],
+    [2400221, "Mutated Elim", 22, "A", "Altgard"],
+    [2400415, "Ruin Agrint", 33, "A", "Altgard"],
+    [2100714, "Contaminated Agrint", 37, "E", "Verteron"],
+    [2100698, "Old Agrint", 44, "E", "Verteron"],
+    [2600027, "Sulfur Agrint", 47, "", "Chaotic Lower Reshanta"],
+    [2600071, "Root Agrint", 48, "", "Chaotic Lower Reshanta"],
+    [2101099, "Eternal Agrint", 49, "E", "Verteron"],
+    [2400825, "Island Agrint", 49, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1038,
+   "name": "Airon",
+   "genus": "Fera",
+   "from": [
+    [2100216, "Pointbeak Airon", 18, "E", "Verteron"],
+    [2100144, "Smallbeak Airon", 18, "E", "Verteron"],
+    [2100609, "Hardbeak Airon", 33, "E", "Verteron"],
+    [2100741, "Longbeak Highland Airon", 34, "E", "Verteron"],
+    [2400568, "Baby Canyon Airon", 40, "A", "Altgard"],
+    [2400567, "Canyon Airon", 40, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1177,
+   "name": "Ancient Spirit",
+   "genus": "Natura",
+   "from": []
+  },
+  {
+   "id": 1046,
+   "name": "Armadon",
+   "genus": "Fera",
+   "from": [
+    [2400002, "Red Shell Mole", 10, "A", "Altgard"],
+    [2400249, "Withered Armadon", 21, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1208,
+   "name": "Ashen Agrint",
+   "genus": "Natura",
+   "from": [
+    [2400750, "Unstable Agrint", 48, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1198,
+   "name": "Ashen Basilisk",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1135,
+   "name": "Ashen Dionae",
+   "genus": "Natura",
+   "from": [
+    [2400248, "Ashen Dionae", 21, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1132,
+   "name": "Ashen Lupyllini",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1114,
+   "name": "Ashen Spider",
+   "genus": "Fera",
+   "from": [
+    [2100283, "White Shell Octaside", 18, "E", "Verteron"],
+    [2400230, "Ashen Spider", 21, "A", "Altgard"],
+    [2310304, "Lava Spider", 37, "", "Fire Temple"],
+    [2300304, "Lava Spider", 63, "", "Fire Temple"],
+    [2320304, "Lava Spider", 72, "", "Fire Temple"],
+    [2330304, "Lava Spider", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1040,
+   "name": "Aullaeu Shaman",
+   "genus": "Cogni",
+   "from": [
+    [2100950, "Aullaeu Apprentice Shaman", 27, "E", "Verteron"],
+    [2310202, "Urugugu Mage", 30, "", "Urugugu Canyon"],
+    [2300202, "Urugugu Mage", 54, "", "Urugugu Canyon"],
+    [2320202, "Urugugu Mage", 70, "", "Urugugu Canyon"],
+    [2330202, "Urugugu Mage", 0, "", "Urugugu Canyon"]
+   ]
+  },
+  {
+   "id": 1044,
+   "name": "Aultross's Doppelganger",
+   "genus": "Cogni",
+   "from": []
+  },
+  {
+   "id": 1008,
+   "name": "Baby Odyle Spider",
+   "genus": "Fera",
+   "from": [
+    [2100034, "Coastal Odyle Spider", 16, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1163,
+   "name": "Basilisk",
+   "genus": "Fera",
+   "from": [
+    [2400240, "Black Ash Basilisk", 21, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1065,
+   "name": "Biruta",
+   "genus": "Cogni",
+   "from": [
+    [2400920, "Biruta Wanderer", 17, "A", "Altgard"],
+    [2100183, "Wandering Biruta", 26, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1105,
+   "name": "Biruta Herbalist",
+   "genus": "Cogni",
+   "from": [
+    [2400919, "Biruta Herbalist", 17, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1058,
+   "name": "Black Smoke Murute",
+   "genus": "Natura",
+   "from": [
+    [2300312, "Black Smoke Murute", 63, "", "Fire Temple"],
+    [2310312, "Black Smoke Murute", 37, "", "Fire Temple"],
+    [2320312, "Black Smoke Murute", 72, "", "Fire Temple"],
+    [2330312, "Black Smoke Murute", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1214,
+   "name": "Black Spirit",
+   "genus": "Natura",
+   "from": [
+    [2600469, "Abyss Corrupted Spirit", 0, "", "Dungeon / other source"],
+    [2100460, "Contaminated Spirit", 15, "E", "Verteron"],
+    [2100807, "Distorted Spirit", 39, "E", "Verteron"],
+    [2400708, "Black Spirit", 44, "A", "Altgard"],
+    [2600069, "Abyss Corrupted Spirit", 48, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1110,
+   "name": "Blue Kalgolem",
+   "genus": "Varian",
+   "from": [
+    [2600451, "Abyss Blue Kalgolem", 0, "", "Dungeon / other source"],
+    [2600513, "Abyss Blue Kalgolem", 0, "", "Dungeon / other source"],
+    [2600575, "Abyss Blue Kalgolem", 0, "", "Dungeon / other source"],
+    [2600585, "Abyss Blue Kalgolem", 0, "", "Dungeon / other source"],
+    [2100454, "Splendent Kalgolem", 12, "E", "Verteron"],
+    [2400471, "Blue Kalgolem", 36, "A", "Altgard"],
+    [2600051, "Abyssal Kalgolem", 47, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1181,
+   "name": "Brax",
+   "genus": "Fera",
+   "from": [
+    [2100217, "Field Brax", 18, "E", "Verteron"],
+    [2100303, "Hungry Brax", 18, "E", "Verteron"],
+    [2400914, "Brax", 20, "A", "Altgard"],
+    [2400375, "Brax", 32, "A", "Altgard"],
+    [2100740, "Docile Highland Brax", 32, "E", "Verteron"],
+    [2000954, "Brax", 33, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1157,
+   "name": "Cadaver Cleaner",
+   "genus": "Varian",
+   "from": [
+    [2600119, "Temple Cadaver Cleaner", 0, "", "Dungeon / other source"],
+    [2400275, "Ruins Corpse Cleaner", 24, "A", "Altgard"],
+    [2400412, "Ferocious Cadaver Cleaner", 34, "A", "Altgard"],
+    [2400418, "Ferocious Cadaver Cleaner", 34, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1071,
+   "name": "Cadaver Insectoid",
+   "genus": "Fera",
+   "from": [
+    [2400018, "Drana Cadaver Insectoid", 12, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1041,
+   "name": "Cave Bat",
+   "genus": "Fera",
+   "from": [
+    [2100911, "Drana Mutated Bat", 41, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1217,
+   "name": "Congealed Drana",
+   "genus": "Varian",
+   "from": [
+    [2400009, "Congealed Drana", 12, "A", "Altgard"],
+    [2301306, "Congealed Drana Chunk", 70, "", "Cradle of Nihility"],
+    [2311306, "Congealed Drana Chunk", 70, "", "Cradle of Nihility"],
+    [2321306, "Congealed Drana Chunk", 76, "", "Cradle of Nihility"]
+   ]
+  },
+  {
+   "id": 1062,
+   "name": "Contaminated Slime",
+   "genus": "Varian",
+   "from": [
+    [2600423, "Abyss Sulfur Slime", 0, "", "Dungeon / other source"],
+    [2600539, "Abyss Sulfur Slime", 0, "", "Dungeon / other source"],
+    [2600559, "Abyss Sulfur Slime", 0, "", "Dungeon / other source"],
+    [2100025, "Marsh Slime", 13, "E", "Verteron"],
+    [2100717, "Contaminated Poison Slime", 36, "E", "Verteron"],
+    [2600023, "Abyss Sulfur Slime", 46, "", "Chaotic Lower Reshanta"],
+    [2600683, "Abyss Drana Slime", 43, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1057,
+   "name": "Coradon",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1022,
+   "name": "Crasaur",
+   "genus": "Fera",
+   "from": [
+    [2100215, "Aquascale Crasaur", 18, "E", "Verteron"],
+    [2400327, "Sensitive Crasaur", 29, "A", "Altgard"],
+    [2100608, "Docile Crasaur", 33, "E", "Verteron"],
+    [2400809, "Crasaur", 49, "A", "Altgard"],
+    [2101083, "Eternal Crasaur", 49, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1039,
+   "name": "Crestlich",
+   "genus": "Fera",
+   "from": [
+    [2100037, "Stonebeak Crestlich", 11, "E", "Verteron"],
+    [2100150, "Ellun River Crestlich Female", 18, "E", "Verteron"],
+    [2100799, "Highland Crestlich Female", 33, "E", "Verteron"],
+    [2300193, "Crestlich", 78, "", "Azure Breath Island"],
+    [2300233, "Crestlich", 78, "", "Azure Breath Island"],
+    [2300248, "Crestlich", 82, "", "Azure Breath Island"]
+   ]
+  },
+  {
+   "id": 1216,
+   "name": "Dark Spirit",
+   "genus": "Varian",
+   "from": [
+    [2100600, "Corrupted Spirit", 33, "E", "Verteron"],
+    [2100656, "Wandering Dark Spirit", 45, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1202,
+   "name": "Decomposed Lupyllini",
+   "genus": "Cogni",
+   "from": [
+    [2400004, "Decomposed Lupyllini", 10, "A", "Altgard"],
+    [2400911, "Decomposed Lupyllini", 20, "A", "Altgard"],
+    [2400378, "Decomposed Lupyllini", 32, "A", "Altgard"],
+    [2400391, "Ferocious Lupyllini", 33, "A", "Altgard"],
+    [2100747, "Contaminated Highland Lupyllini", 35, "E", "Verteron"],
+    [2310921, "Abyssal Lupyllini", 63, "", "Ferocious Horn Den"],
+    [2300921, "Abyssal Lupyllini", 63, "", "Ferocious Horn Den"],
+    [2320921, "Abyssal Lupyllini", 72, "", "Ferocious Horn Den"]
+   ]
+  },
+  {
+   "id": 1081,
+   "name": "Dionae",
+   "genus": "Natura",
+   "from": []
+  },
+  {
+   "id": 1142,
+   "name": "Distorted Mutant",
+   "genus": "Varian",
+   "from": [
+    [2400312, "Consumed Spirit Guardian", 30, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1195,
+   "name": "Dracuni Herbalist",
+   "genus": "Cogni",
+   "from": [
+    [2100867, "Dracuni Processing Laborer", 41, "E", "Verteron"],
+    [2400746, "Poison Blood Gatherer", 47, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1014,
+   "name": "Drakan Guard Dog",
+   "genus": "Fera",
+   "from": [
+    [2400359, "Tamed Tayga", 32, "A", "Altgard"],
+    [2400587, "Drakan Patrol Armed Beast", 40, "A", "Altgard"],
+    [2101002, "Drakan Guard Dog", 43, "E", "Verteron"],
+    [2400655, "Lagta Brigade Guard Dog", 43, "A", "Altgard"],
+    [2101009, "Nahid Drakan Guard Dog", 45, "E", "Verteron"],
+    [2600052, "Abyss Drakan Scout Beast", 47, "", "Chaotic Lower Reshanta"],
+    [2301311, "Drakan Vanguard Armed Beast", 70, "", "Cradle of Nihility"],
+    [2311311, "Drakan Vanguard Armed Beast", 70, "", "Cradle of Nihility"],
+    [2321311, "Drakan Vanguard Armed Beast", 76, "", "Cradle of Nihility"]
+   ]
+  },
+  {
+   "id": 1056,
+   "name": "Drakan Probe",
+   "genus": "Varian",
+   "from": [
+    [2400143, "Outpost Probe", 19, "A", "Altgard"],
+    [2400162, "Drakan Probe", 20, "A", "Altgard"],
+    [2400382, "Drana Processing Maintenance Machine", 32, "A", "Altgard"],
+    [2100866, "Drana Processing Maintenance Machine", 41, "E", "Verteron"],
+    [2400658, "Lagta Brigade Seeker", 43, "A", "Altgard"],
+    [2101014, "Intruder Seeker", 45, "E", "Verteron"],
+    [2311310, "Drakan Vanguard Probe", 70, "", "Cradle of Nihility"],
+    [2321310, "Drakan Vanguard Probe", 76, "", "Cradle of Nihility"],
+    [2301310, "Drakan Vanguard Probe", 0, "", "Cradle of Nihility"]
+   ]
+  },
+  {
+   "id": 1184,
+   "name": "Drakan Watcher",
+   "genus": "Cogni",
+   "from": [
+    [2400384, "Drakan Manager", 32, "A", "Altgard"],
+    [2400591, "Drakan Patrol Watcher", 40, "A", "Altgard"],
+    [2100872, "Processing Facility Drakan Scout", 42, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1148,
+   "name": "Drakana Kalgolem",
+   "genus": "Varian",
+   "from": [
+    [2400014, "Crash Site Kalgolem", 11, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1160,
+   "name": "Drana Contaminant",
+   "genus": "Varian",
+   "from": []
+  },
+  {
+   "id": 1179,
+   "name": "Drana Mutant",
+   "genus": "Varian",
+   "from": [
+    [2400001, "Twisted Mutant", 10, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1153,
+   "name": "Drana Mutant Brute",
+   "genus": "Varian",
+   "from": [
+    [2110503, "Crimson Drana Mutant", 47, "E", "Verteron"],
+    [2400834, "Drana Mutant", 50, "A", "Altgard"],
+    [2101135, "Eternal Drana Mutant", 50, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1174,
+   "name": "Drana Predator",
+   "genus": "Varian",
+   "from": [
+    [2400010, "Drana Predator", 12, "A", "Altgard"],
+    [2110505, "Crimson Drana Predator", 48, "E", "Verteron"],
+    [2301307, "Drana Predator", 70, "", "Cradle of Nihility"],
+    [2311307, "Drana Predator", 70, "", "Cradle of Nihility"],
+    [2321307, "Drana Predator", 76, "", "Cradle of Nihility"]
+   ]
+  },
+  {
+   "id": 1128,
+   "name": "Drana Slime",
+   "genus": "Varian",
+   "from": [
+    [2400015, "Drana Slime", 11, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1131,
+   "name": "Drana Spore",
+   "genus": "Natura",
+   "from": [
+    [2110502, "Crimson Mutated Spore", 47, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1129,
+   "name": "Drana Swarm",
+   "genus": "Varian",
+   "from": [
+    [2110501, "Crimson Drana Swarm", 46, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1147,
+   "name": "Dratona",
+   "genus": "Cogni",
+   "from": [
+    [2400116, "Dratona Tinkerer", 19, "A", "Altgard"],
+    [2400161, "Dratona Supporter", 20, "A", "Altgard"],
+    [2400380, "Dratona", 32, "A", "Altgard"],
+    [2100901, "Scarlet Forest Dratona", 41, "E", "Verteron"],
+    [2300500, "Dratona", 65, "", "Dying Dramata's Nest"],
+    [2310500, "Dratona", 65, "", "Dying Dramata's Nest"],
+    [2300146, "Dratona", 74, "", "Dying Dramata's Nest"],
+    [2320500, "Dratona", 0, "", "Dying Dramata's Nest"]
+   ]
+  },
+  {
+   "id": 1185,
+   "name": "Dratona Tinkerer",
+   "genus": "Cogni",
+   "from": []
+  },
+  {
+   "id": 1102,
+   "name": "Dried Up Forest Guardian",
+   "genus": "Natura",
+   "from": []
+  },
+  {
+   "id": 1210,
+   "name": "Dry Leaf Agrint",
+   "genus": "Natura",
+   "from": [
+    [2600113, "Twilight Dry Leaf Agrint", 0, "", "Dungeon / other source"],
+    [2600143, "Twilight Dry Leaf Agrint", 0, "", "Dungeon / other source"],
+    [2100179, "Forest Agrint", 25, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1173,
+   "name": "Duduka Trebuchet Worker",
+   "genus": "Varian",
+   "from": [
+    [2400613, "Duduka Slinger", 42, "A", "Altgard"],
+    [2310918, "Ferocious Duduka Slinger", 63, "", "Ferocious Horn Den"],
+    [2300901, "Summoned Duduka Slinger", 63, "", "Ferocious Horn Den"],
+    [2300918, "Ferocious Duduka Slinger", 63, "", "Ferocious Horn Den"],
+    [2320901, "Summoned Duduka Slinger", 72, "", "Ferocious Horn Den"],
+    [2320918, "Ferocious Duduka Slinger", 72, "", "Ferocious Horn Den"],
+    [2310901, "Summoned Duduka Slinger", 0, "", "Ferocious Horn Den"]
+   ]
+  },
+  {
+   "id": 1172,
+   "name": "Duduka Worker",
+   "genus": "Varian",
+   "from": [
+    [2400612, "Duduka Worker", 41, "A", "Altgard"],
+    [2310917, "Ferocious Duduka Worker", 63, "", "Ferocious Horn Den"],
+    [2300900, "Summoned Duduka Worker", 63, "", "Ferocious Horn Den"],
+    [2300917, "Ferocious Duduka Worker", 63, "", "Ferocious Horn Den"],
+    [2320900, "Summoned Duduka Worker", 72, "", "Ferocious Horn Den"],
+    [2320917, "Ferocious Duduka Worker", 72, "", "Ferocious Horn Den"],
+    [2310900, "Summoned Duduka Worker", 0, "", "Ferocious Horn Den"]
+   ]
+  },
+  {
+   "id": 1196,
+   "name": "Elite Dratona",
+   "genus": "Cogni",
+   "from": [
+    [2406035, "Predator Colossus Balakh", 0, "", "Dungeon / other source"]
+   ]
+  },
+  {
+   "id": 1206,
+   "name": "Elite Guardite",
+   "genus": "Varian",
+   "from": [
+    [2100718, "Divine Ansas", 45, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1099,
+   "name": "Elite Karnif",
+   "genus": "Fera",
+   "from": [
+    [2406071, "Crimson Blizzard Renulf", 0, "", "Dungeon / other source"]
+   ]
+  },
+  {
+   "id": 1032,
+   "name": "Elite Keneire",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1156,
+   "name": "Elite Klaw",
+   "genus": "Cogni",
+   "from": [
+    [2100079, "Bodyguard Teegant", 45, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1033,
+   "name": "Elite Manduri Fighter",
+   "genus": "Cogni",
+   "from": [
+    [2100557, "Wandering Manduri Fighter", 27, "E", "Verteron"],
+    [2100569, "Wandering Manduri Fighter", 27, "E", "Verteron"],
+    [2400605, "Black Claw Manduri Fighter", 41, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1190,
+   "name": "Elite Poisonous Spore Fungen",
+   "genus": "Natura",
+   "from": []
+  },
+  {
+   "id": 1182,
+   "name": "Elite Soulless Corpse Gnat",
+   "genus": "Varian",
+   "from": []
+  },
+  {
+   "id": 1043,
+   "name": "Elite Ursus",
+   "genus": "Fera",
+   "from": [
+    [2300191, "Azure Breath Ursus", 78, "", "Azure Breath Island"],
+    [2300192, "Azure Breath Ursus", 78, "", "Azure Breath Island"],
+    [2300196, "Azure Breath Ursus", 82, "", "Azure Breath Island"]
+   ]
+  },
+  {
+   "id": 1108,
+   "name": "Enhanced Krall Combatant",
+   "genus": "Cogni",
+   "from": [
+    [2100097, "Enhanced Krall Combatant", 22, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1109,
+   "name": "Enhanced Krall Sentry",
+   "genus": "Cogni",
+   "from": [
+    [2100072, "Enhanced Krall Sentry", 22, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1134,
+   "name": "Eternal Coradon",
+   "genus": "Fera",
+   "from": [
+    [2600461, "Abyss Eternal Coradon", 0, "", "Dungeon / other source"],
+    [2400941, "Eternal Coradon", 40, "A", "Altgard"],
+    [2600061, "Abyss Coradon", 48, "", "Chaotic Lower Reshanta"],
+    [2310808, "Forest Coradon", 54, "", "Vakron Sky Island"],
+    [2300808, "Forest Coradon", 54, "", "Vakron Sky Island"],
+    [2320808, "Forest Coradon", 70, "", "Vakron Sky Island"]
+   ]
+  },
+  {
+   "id": 1218,
+   "name": "Faded Drana",
+   "genus": "Varian",
+   "from": [
+    [2400478, "Faded Chunk", 35, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1161,
+   "name": "Faded Floater",
+   "genus": "Varian",
+   "from": [
+    [2400479, "Faded Floater", 35, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1180,
+   "name": "Faded Mutant",
+   "genus": "Varian",
+   "from": [
+    [2600430, "Abyss Drana Mutant", 0, "", "Dungeon / other source"],
+    [2600505, "Abyss Drana Mutant", 0, "", "Dungeon / other source"],
+    [2600534, "Abyss Drana Mutant", 0, "", "Dungeon / other source"],
+    [2600540, "Abyss Drana Mutant", 0, "", "Dungeon / other source"],
+    [2600554, "Abyss Drana Mutant", 0, "", "Dungeon / other source"],
+    [2600560, "Abyss Drana Mutant", 0, "", "Dungeon / other source"],
+    [2400477, "Faded Mutant", 35, "A", "Altgard"],
+    [2600689, "Abyss Drana Mutant", 46, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1154,
+   "name": "Faded Mutant Brute",
+   "genus": "Varian",
+   "from": [
+    [2600432, "Abyss Giant Mutant", 0, "", "Dungeon / other source"],
+    [2600541, "Abyss Giant Mutant", 0, "", "Dungeon / other source"],
+    [2600561, "Abyss Giant Mutant", 0, "", "Dungeon / other source"],
+    [2400476, "Faded Mutant Brute", 35, "A", "Altgard"],
+    [2600691, "Abyss Drana Giant Mutant", 46, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1175,
+   "name": "Faded Predator",
+   "genus": "Varian",
+   "from": [
+    [2400480, "Faded Predator", 35, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1199,
+   "name": "Flame Barghest",
+   "genus": "Fera",
+   "from": [
+    [2310309, "Flame Barghest", 37, "", "Fire Temple"],
+    [2300309, "Flame Barghest", 63, "", "Fire Temple"],
+    [2320309, "Flame Barghest", 72, "", "Fire Temple"],
+    [2301052, "Sanctum Barghest", 85, "", "Chalice of Muspel"],
+    [2330309, "Flame Barghest", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1167,
+   "name": "Flame Stone Guardian Statue",
+   "genus": "Varian",
+   "from": [
+    [2310313, "Flame Stone Guardian Statue", 37, "", "Fire Temple"],
+    [2300313, "Flame Stone Guardian Statue", 63, "", "Fire Temple"],
+    [2320313, "Flame Stone Guardian Statue", 72, "", "Fire Temple"],
+    [2330313, "Flame Stone Guardian Statue", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1133,
+   "name": "Forest Dionae",
+   "genus": "Natura",
+   "from": []
+  },
+  {
+   "id": 1101,
+   "name": "Forest Guardian",
+   "genus": "Natura",
+   "from": [
+    [2600103, "Enraged Forest Guardian", 0, "", "Dungeon / other source"],
+    [2600133, "Enraged Forest Guardian", 0, "", "Dungeon / other source"],
+    [2600454, "Enraged Forest Guardian", 0, "", "Dungeon / other source"],
+    [2100660, "Garden Guardian", 45, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1140,
+   "name": "Forest Monster",
+   "genus": "Varian",
+   "from": [
+    [2400225, "Burned Forester", 21, "A", "Altgard"],
+    [2100350, "Tolbas Forest Targon", 24, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1003,
+   "name": "Forest Specter",
+   "genus": "Natura",
+   "from": [
+    [2100601, "Canyon Vine Spirit", 33, "E", "Verteron"],
+    [2100662, "Tainted Vine Specter", 44, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1048,
+   "name": "Forest Spirit",
+   "genus": "Natura",
+   "from": [
+    [2100022, "Marsh Vine Spirit", 13, "E", "Verteron"],
+    [2100142, "Contaminated Vine Spirit", 18, "E", "Verteron"],
+    [2400337, "Forest Spirit", 26, "A", "Altgard"],
+    [2100555, "Ridge Forest Spirit", 27, "E", "Verteron"],
+    [2100611, "Deep Canyon Forest Spirit", 33, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1004,
+   "name": "Fossa",
+   "genus": "Fera",
+   "from": [
+    [2400254, "Daeva Renegade Fossa", 24, "A", "Altgard"],
+    [2100163, "Patrolling Fossa", 25, "E", "Verteron"],
+    [2400414, "Tamed Beast", 34, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1086,
+   "name": "Fungen",
+   "genus": "Natura",
+   "from": [
+    [2100456, "Red Cap Fungen", 12, "E", "Verteron"],
+    [2300198, "Fungen", 78, "", "Azure Breath Island"],
+    [2300238, "Fungen", 78, "", "Azure Breath Island"],
+    [2300253, "Fungen", 82, "", "Azure Breath Island"]
+   ]
+  },
+  {
+   "id": 1012,
+   "name": "Fungie",
+   "genus": "Natura",
+   "from": [
+    [2100041, "Red Cap Fungie", 12, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1191,
+   "name": "Furious Feruk",
+   "genus": "Cogni",
+   "from": []
+  },
+  {
+   "id": 1146,
+   "name": "Gatekeeper Pinopi",
+   "genus": "Varian",
+   "from": []
+  },
+  {
+   "id": 1059,
+   "name": "Giant Bee",
+   "genus": "Fera",
+   "from": [
+    [2100551, "Giant Stripe Bee", 27, "E", "Verteron"],
+    [2310815, "Ferocious Queen Bee", 54, "", "Vakron Sky Island"],
+    [2300815, "Ferocious Queen Bee", 54, "", "Vakron Sky Island"],
+    [2320815, "Ferocious Queen Bee", 70, "", "Vakron Sky Island"],
+    [2300185, "Rose Garden Bee", 78, "", "Mirror of Scarlet Desire"],
+    [2300246, "Rose Garden Bee", 80, "", "Mirror of Scarlet Desire"],
+    [2300327, "Rose Garden Bee", 82, "", "Mirror of Scarlet Desire"],
+    [2300346, "Rose Garden Bee", 85, "", "Mirror of Scarlet Desire"]
+   ]
+  },
+  {
+   "id": 1034,
+   "name": "Giant Sparkie",
+   "genus": "Fera",
+   "from": [
+    [2100015, "Splendent Hill Sparkie", 13, "E", "Verteron"],
+    [2100987, "Aullaeu Forest Giant Sparkie", 27, "E", "Verteron"],
+    [2100993, "Highland Giant Sparkie", 30, "E", "Verteron"],
+    [2400341, "Withered Branch Odyle Sparkie", 30, "A", "Altgard"],
+    [2100796, "Highland Giant Odyle Sparkie", 33, "E", "Verteron"],
+    [2400466, "Fafnite Luminous Sparkie", 35, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1055,
+   "name": "Grave Rat",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1050,
+   "name": "Gravi",
+   "genus": "Natura",
+   "from": [
+    [2101125, "Tolbas Gravi", 24, "E", "Verteron"],
+    [2400307, "Pink Gravi", 28, "A", "Altgard"],
+    [2100650, "Red Stalk Gravi", 44, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1194,
+   "name": "Guardite",
+   "genus": "Varian",
+   "from": [
+    [2100712, "Uncontrollable Guardite", 36, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1077,
+   "name": "Harcon",
+   "genus": "Varian",
+   "from": [
+    [2300104, "Enhanced Harcon", 45, "", "Krao Cave"],
+    [2310104, "Enhanced Harcon", 22, "", "Krao Cave"],
+    [2320104, "Enhanced Harcon", 68, "", "Krao Cave"],
+    [2330104, "Enhanced Harcon", 0, "", "Krao Cave"]
+   ]
+  },
+  {
+   "id": 1165,
+   "name": "Intermediate Earth Spirit",
+   "genus": "Natura",
+   "from": [
+    [2100653, "Wandering Earth Spirit", 44, "E", "Verteron"],
+    [2400823, "Immortal Earth Spirit", 51, "A", "Altgard"],
+    [2101102, "Violent Earth Spirit", 51, "E", "Verteron"],
+    [2310802, "Earth Spirit", 54, "", "Vakron Sky Island"],
+    [2300802, "Earth Spirit", 54, "", "Vakron Sky Island"],
+    [2320802, "Earth Spirit", 70, "", "Vakron Sky Island"]
+   ]
+  },
+  {
+   "id": 1187,
+   "name": "Intermediate Fire Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400748, "Unstable Intermediate Fire Spirit", 48, "A", "Altgard"],
+    [2400821, "Immortal Fire Spirit", 51, "A", "Altgard"],
+    [2101100, "Violent Fire Spirit", 51, "E", "Verteron"],
+    [2310306, "Flame Spirit", 37, "", "Fire Temple"],
+    [2310316, "Flame Spirit", 37, "", "Fire Temple"],
+    [2300306, "Flame Spirit", 63, "", "Fire Temple"],
+    [2320306, "Flame Spirit", 72, "", "Fire Temple"],
+    [2330306, "Flame Spirit", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1169,
+   "name": "Intermediate Water Spirit",
+   "genus": "Natura",
+   "from": [
+    [2100657, "Wandering Water Spirit", 45, "E", "Verteron"],
+    [2400738, "Unstable Intermediate Water Spirit", 46, "A", "Altgard"],
+    [2400822, "Immortal Water Spirit", 51, "A", "Altgard"],
+    [2101101, "Violent Water Spirit", 51, "E", "Verteron"],
+    [2330702, "Whispering Water Spirit", 56, "", "Shattered Arkanis"],
+    [2350702, "Whispering Water Spirit", 60, "", "Shattered Arkanis"],
+    [2353702, "Whispering Water Spirit", 64, "", "Shattered Arkanis"],
+    [2356702, "Whispering Water Spirit", 68, "", "Shattered Arkanis"],
+    [2300702, "Whispering Water Spirit", 0, "", "Shattered Arkanis"],
+    [2340702, "Whispering Water Spirit", 0, "", "Shattered Arkanis"]
+   ]
+  },
+  {
+   "id": 1094,
+   "name": "Intermediate Wind Spirit",
+   "genus": "Natura",
+   "from": [
+    [2100658, "Wandering Wind Spirit", 44, "E", "Verteron"],
+    [2400824, "Immortal Wind Spirit", 51, "A", "Altgard"],
+    [2101103, "Violent Wind Spirit", 51, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1015,
+   "name": "Kailin",
+   "genus": "Fera",
+   "from": [
+    [2101021, "Ellun River Kailin", 18, "E", "Verteron"],
+    [2400905, "Kailin", 20, "A", "Altgard"],
+    [2400934, "Kailin", 32, "A", "Altgard"],
+    [2400736, "Unstable Kailin", 46, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1084,
+   "name": "Kalgolem",
+   "genus": "Varian",
+   "from": [
+    [2600470, "Abyss Kalgolem", 0, "", "Dungeon / other source"],
+    [2100002, "Hard Kalgolem", 10, "E", "Verteron"],
+    [2400328, "Angry Kalgolem", 29, "A", "Altgard"],
+    [2100700, "Ashen Kalgolem", 34, "E", "Verteron"],
+    [2600070, "Root Kalgolem", 48, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1097,
+   "name": "Karnif",
+   "genus": "Fera",
+   "from": [
+    [2100349, "Ferocious Tolbas Karnif", 24, "E", "Verteron"],
+    [2100348, "Tolbas Karnif", 24, "E", "Verteron"],
+    [2100174, "Ferocious Karnif", 25, "E", "Verteron"],
+    [2100742, "Toughmane Highland Karnif", 32, "E", "Verteron"],
+    [2100752, "Highland Karnif", 34, "E", "Verteron"],
+    [2100802, "Tamed Karnif", 40, "E", "Verteron"],
+    [2100805, "Tamed Karnif", 40, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1009,
+   "name": "Kernon",
+   "genus": "Fera",
+   "from": [
+    [2300269, "Keneire", 78, "", "Azure Breath Island"],
+    [2300265, "Keneire", 78, "", "Azure Breath Island"],
+    [2300273, "Keneire", 82, "", "Azure Breath Island"]
+   ]
+  },
+  {
+   "id": 1162,
+   "name": "Kerubar",
+   "genus": "Cogni",
+   "from": [
+    [2101075, "Eternal Kerubar", 49, "E", "Verteron"],
+    [2101079, "Eternal Kerubar", 49, "E", "Verteron"],
+    [2400801, "Kerubar", 49, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1170,
+   "name": "Kerubian",
+   "genus": "Cogni",
+   "from": [
+    [2101076, "Eternal Kerubian", 49, "E", "Verteron"],
+    [2101080, "Eternal Kerubian", 49, "E", "Verteron"],
+    [2400802, "Kerubian", 49, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1171,
+   "name": "Kerubiel",
+   "genus": "Cogni",
+   "from": [
+    [2101077, "Eternal Kerubiel", 49, "E", "Verteron"],
+    [2400803, "Kerubiel", 49, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1005,
+   "name": "Klaw",
+   "genus": "Cogni",
+   "from": [
+    [2600429, "Abyss Mutated Klaw", 0, "", "Dungeon / other source"],
+    [2600504, "Abyss Mutated Klaw", 0, "", "Dungeon / other source"],
+    [2600538, "Abyss Mutated Klaw", 0, "", "Dungeon / other source"],
+    [2600558, "Abyss Mutated Klaw", 0, "", "Dungeon / other source"],
+    [2100078, "Wandering Klaw", 19, "E", "Verteron"],
+    [2600029, "Abyss Klaw Mutant", 46, "", "Chaotic Lower Reshanta"],
+    [2310425, "Klaw Janitor", 45, "", "Draupnir"],
+    [2300425, "Klaw Janitor", 45, "", "Draupnir"],
+    [2320425, "Klaw Janitor", 68, "", "Draupnir"],
+    [2600688, "Abyss Mutated Klaw", 45, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1029,
+   "name": "Klaw Scout",
+   "genus": "Cogni",
+   "from": [
+    [2600402, "Abyss Klaw", 0, "", "Dungeon / other source"],
+    [2600412, "Abyss Klaw", 0, "", "Dungeon / other source"],
+    [2400313, "Consumed Klaw", 30, "A", "Altgard"],
+    [2600012, "Abyss Aberrant Klaw", 45, "", "Chaotic Lower Reshanta"],
+    [2600002, "Abyss Klaw", 45, "", "Chaotic Lower Reshanta"],
+    [2600602, "Abyss Klaw", 46, "", "Chaotic Upper Reshanta"],
+    [2600622, "Abyss Klaw", 46, "", "Chaotic Upper Reshanta"],
+    [2600642, "Abyss Klaw", 46, "", "Chaotic Upper Reshanta"],
+    [2600662, "Abyss Klaw", 46, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1031,
+   "name": "Konutin Worker",
+   "genus": "Natura",
+   "from": [
+    [2100157, "Tolbas Konutin Worker", 24, "E", "Verteron"],
+    [2310212, "Brainwashed Konutin", 30, "", "Urugugu Canyon"],
+    [2300212, "Brainwashed Konutin", 54, "", "Urugugu Canyon"],
+    [2320212, "Brainwashed Konutin", 70, "", "Urugugu Canyon"],
+    [2330212, "Brainwashed Konutin", 0, "", "Urugugu Canyon"]
+   ]
+  },
+  {
+   "id": 1002,
+   "name": "Krall Laborer",
+   "genus": "Cogni",
+   "from": [
+    [2100075, "Krall Armed Soldier", 21, "E", "Verteron"],
+    [2100480, "Krall Sentinel", 21, "E", "Verteron"],
+    [2100914, "Mutated Krall Laborer", 41, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1026,
+   "name": "Krall Warrior",
+   "genus": "Cogni",
+   "from": [
+    [2100073, "Krall Assault Trooper", 21, "E", "Verteron"],
+    [2100910, "Modified Krall Warrior", 41, "E", "Verteron"],
+    [2101005, "Krall Test Subject", 43, "E", "Verteron"],
+    [2300613, "Modified Krall Combatant", 45, "", "Deus Research Base"],
+    [2320613, "Modified Krall Combatant", 56, "", "Deus Research Base"],
+    [2340613, "Modified Krall Combatant", 60, "", "Deus Research Base"],
+    [2343613, "Modified Krall Combatant", 64, "", "Deus Research Base"],
+    [2346613, "Modified Krall Combatant", 68, "", "Deus Research Base"],
+    [2310613, "Modified Krall Combatant", 0, "", "Deus Research Base"],
+    [2330613, "Modified Krall Combatant", 0, "", "Deus Research Base"]
+   ]
+  },
+  {
+   "id": 1017,
+   "name": "Krall Warshaman",
+   "genus": "Cogni",
+   "from": [
+    [2100074, "Krall Warshaman", 21, "E", "Verteron"],
+    [2100855, "Modified Krall Healer", 41, "E", "Verteron"],
+    [2300612, "Modified Krall Healer", 45, "", "Deus Research Base"],
+    [2320612, "Modified Krall Healer", 56, "", "Deus Research Base"],
+    [2340612, "Modified Krall Healer", 60, "", "Deus Research Base"],
+    [2343612, "Modified Krall Healer", 64, "", "Deus Research Base"],
+    [2346612, "Modified Krall Healer", 68, "", "Deus Research Base"],
+    [2310612, "Modified Krall Healer", 0, "", "Deus Research Base"],
+    [2330612, "Modified Krall Healer", 0, "", "Deus Research Base"]
+   ]
+  },
+  {
+   "id": 1028,
+   "name": "Krao Mutant",
+   "genus": "Varian",
+   "from": [
+    [2300107, "Krao Mutant", 45, "", "Krao Cave"],
+    [2310107, "Krao Mutant", 22, "", "Krao Cave"],
+    [2320107, "Krao Mutant", 68, "", "Krao Cave"],
+    [2330107, "Krao Mutant", 0, "", "Krao Cave"]
+   ]
+  },
+  {
+   "id": 1107,
+   "name": "Krao Seal Guardian",
+   "genus": "Varian",
+   "from": [
+    [2300106, "Krao Seal Guardian", 45, "", "Krao Cave"],
+    [2310106, "Krao Seal Guardian", 22, "", "Krao Cave"],
+    [2320106, "Krao Seal Guardian", 68, "", "Krao Cave"],
+    [2330106, "Krao Seal Guardian", 0, "", "Krao Cave"]
+   ]
+  },
+  {
+   "id": 1068,
+   "name": "Krao Test Subject",
+   "genus": "Varian",
+   "from": [
+    [2300102, "Enhanced Krao Test Subject", 45, "", "Krao Cave"],
+    [2310102, "Enhanced Krao Test Subject", 22, "", "Krao Cave"],
+    [2320102, "Enhanced Krao Test Subject", 68, "", "Krao Cave"],
+    [2330102, "Enhanced Krao Test Subject", 0, "", "Krao Cave"]
+   ]
+  },
+  {
+   "id": 1115,
+   "name": "Kuru Overseer",
+   "genus": "Cogni",
+   "from": [
+    [2101139, "Eternal Kuru Overseer", 50, "E", "Verteron"],
+    [2400833, "Kuru Overseer", 50, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1075,
+   "name": "Kuru Tinkerer",
+   "genus": "Cogni",
+   "from": [
+    [2100181, "Tolbas Kuru Tinkerer", 26, "E", "Verteron"],
+    [2101134, "Eternal Kuru Tinkerer", 50, "E", "Verteron"],
+    [2101137, "Eternal Kuru Tinkerer", 50, "E", "Verteron"],
+    [2400832, "Kuru Tinkerer", 50, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1074,
+   "name": "Kuru Worker",
+   "genus": "Cogni",
+   "from": [
+    [2100180, "Tolbas Kuru Worker", 26, "E", "Verteron"],
+    [2100964, "Harsh Kuru Tinkerer", 28, "E", "Verteron"],
+    [2101133, "Eternal Kuru Worker", 50, "E", "Verteron"],
+    [2101136, "Eternal Kuru Worker", 50, "E", "Verteron"],
+    [2400831, "Kuru Worker", 50, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1052,
+   "name": "Large Leaf Gravi",
+   "genus": "Natura",
+   "from": [
+    [2100285, "Ellun River Hill Gravi", 18, "E", "Verteron"],
+    [2400342, "Large Leaf Gravi", 30, "A", "Altgard"],
+    [2100651, "Large Leaf Gravi", 44, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1164,
+   "name": "Lesser Earth Spirit",
+   "genus": "Natura",
+   "from": [
+    [2101089, "Eternal Earth Spirit", 51, "E", "Verteron"],
+    [2310801, "Rock Spirit", 54, "", "Vakron Sky Island"],
+    [2300801, "Rock Spirit", 54, "", "Vakron Sky Island"],
+    [2320801, "Rock Spirit", 70, "", "Vakron Sky Island"]
+   ]
+  },
+  {
+   "id": 1213,
+   "name": "Lesser Fire Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400325, "Burning Ember Spirit", 27, "A", "Altgard"],
+    [2101087, "Eternal Fire Spirit", 51, "E", "Verteron"],
+    [2310305, "Spark Spirit", 37, "", "Fire Temple"],
+    [2310315, "Spark Spirit", 37, "", "Fire Temple"],
+    [2300305, "Spark Spirit", 63, "", "Fire Temple"],
+    [2320305, "Spark Spirit", 72, "", "Fire Temple"],
+    [2330305, "Spark Spirit", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1168,
+   "name": "Lesser Water Spirit",
+   "genus": "Natura",
+   "from": [
+    [2100231, "Water Spirit", 16, "E", "Verteron"],
+    [2101088, "Eternal Water Spirit", 51, "E", "Verteron"],
+    [2330701, "Shattered Water Spirit", 56, "", "Shattered Arkanis"],
+    [2350701, "Shattered Water Spirit", 60, "", "Shattered Arkanis"],
+    [2353701, "Shattered Water Spirit", 64, "", "Shattered Arkanis"],
+    [2356701, "Shattered Water Spirit", 68, "", "Shattered Arkanis"],
+    [2300701, "Shattered Water Spirit", 0, "", "Shattered Arkanis"],
+    [2340701, "Shattered Water Spirit", 0, "", "Shattered Arkanis"]
+   ]
+  },
+  {
+   "id": 1092,
+   "name": "Lesser Wind Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400324, "Soft Breeze Spirit", 26, "A", "Altgard"],
+    [2100605, "Air Spirit", 33, "E", "Verteron"],
+    [2101096, "Eternal Wind Spirit", 51, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1036,
+   "name": "Lupyllini",
+   "genus": "Fera",
+   "from": [
+    [2100746, "Tail Feather Lupyllini", 34, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1051,
+   "name": "Magic Gravi",
+   "genus": "Natura",
+   "from": [
+    [2101126, "Tolbas Magic Gravi", 24, "E", "Verteron"],
+    [2400329, "Purifying Forest Magic Gravi", 29, "A", "Altgard"],
+    [2100659, "Illusion Magic Gravi", 44, "E", "Verteron"],
+    [2400731, "Unstable Gravi", 46, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1037,
+   "name": "Male Crestlich",
+   "genus": "Fera",
+   "from": [
+    [2100151, "Ellun River Crestlich Male", 18, "E", "Verteron"],
+    [2100750, "Highland Crestlich Male", 33, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1010,
+   "name": "Manduri Fighter",
+   "genus": "Cogni",
+   "from": [
+    [2400617, "Black Claw Manduri Combatant", 42, "A", "Altgard"],
+    [2110506, "Crimson Manduri Fighter", 48, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1104,
+   "name": "Manduri Trebuchet Worker",
+   "genus": "Cogni",
+   "from": [
+    [2100816, "Hill Manduri", 39, "E", "Verteron"],
+    [2400615, "Black Claw Manduri Scout", 41, "A", "Altgard"],
+    [2110507, "Crimson Manduri Slinger", 48, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1141,
+   "name": "Marsh Targon",
+   "genus": "Varian",
+   "from": [
+    [2600426, "Abyss Marsh Targon", 0, "", "Dungeon / other source"],
+    [2600502, "Abyss Marsh Targon", 0, "", "Dungeon / other source"],
+    [2600532, "Abyss Marsh Targon", 0, "", "Dungeon / other source"],
+    [2600552, "Abyss Marsh Targon", 0, "", "Dungeon / other source"],
+    [2100021, "Marsh Targon", 14, "E", "Verteron"],
+    [2600686, "Abyss Drana Mutant", 45, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1098,
+   "name": "Modified Karnif",
+   "genus": "Fera",
+   "from": [
+    [2600404, "Abyss Search Party Karnif", 0, "", "Dungeon / other source"],
+    [2600414, "Abyss Search Party Karnif", 0, "", "Dungeon / other source"],
+    [2600482, "Abyss Search Party Karnif", 0, "", "Dungeon / other source"],
+    [2600483, "Abyss Search Party Karnif", 0, "", "Dungeon / other source"],
+    [2600492, "Abyss Search Party Karnif", 0, "", "Dungeon / other source"],
+    [2600493, "Abyss Search Party Karnif", 0, "", "Dungeon / other source"],
+    [2100096, "Unruly Karnif", 19, "E", "Verteron"],
+    [2100130, "Trained Karnif", 20, "E", "Verteron"],
+    [2100070, "Scouting Karnif", 21, "E", "Verteron"],
+    [2100481, "Sensitive Karnif", 21, "E", "Verteron"],
+    [2600004, "Abyss Karnif", 46, "", "Chaotic Lower Reshanta"],
+    [2600014, "Abyss Search Party Karnif", 46, "", "Chaotic Lower Reshanta"],
+    [2600605, "Chandala Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600606, "Chandala Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600607, "Chandala Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600625, "Chandala Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600626, "Chandala Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600627, "Chandala Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600645, "Makarah Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600646, "Makarah Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600647, "Makarah Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600665, "Makarah Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600666, "Makarah Krall Karnif", 46, "", "Chaotic Upper Reshanta"],
+    [2600667, "Makarah Krall Karnif", 46, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1201,
+   "name": "Modified Lupyllini",
+   "genus": "Cogni",
+   "from": [
+    [2100815, "Lupyllini Test Subject", 40, "E", "Verteron"],
+    [2101086, "Eternal Lupyllini", 49, "E", "Verteron"],
+    [2400814, "Modified Lupyllini", 49, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1176,
+   "name": "Mudthorn",
+   "genus": "Varian",
+   "from": [
+    [2400481, "Addicted Mudthorn", 36, "A", "Altgard"],
+    [2400707, "Remnant of Subspace", 44, "A", "Altgard"],
+    [2301203, "Defiled Poison Blood", 80, "", "Corroded Decontamination Facility"]
+   ]
+  },
+  {
+   "id": 1138,
+   "name": "Mumu Overseer",
+   "genus": "Cogni",
+   "from": []
+  },
+  {
+   "id": 1054,
+   "name": "Mumu Warrior",
+   "genus": "Cogni",
+   "from": [
+    [2400350, "Mumu Watcher", 32, "A", "Altgard"],
+    [2400570, "Gribade Mumu Warrior", 40, "A", "Altgard"],
+    [2400606, "Mumu Watcher", 41, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1137,
+   "name": "Mumu Worker",
+   "genus": "Cogni",
+   "from": [
+    [2400351, "Mumu Worker", 32, "A", "Altgard"],
+    [2400390, "Escaped Mumu Worker", 33, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1025,
+   "name": "Mutated Aberrant Odyle Spider",
+   "genus": "Fera",
+   "from": [
+    [2100030, "Marsh Odyle Spider", 15, "E", "Verteron"],
+    [2100745, "Highland Odyle Spider", 35, "E", "Verteron"],
+    [2100663, "Garden Spider", 44, "E", "Verteron"],
+    [2400744, "Unstable Ashen Spider", 48, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1130,
+   "name": "Mutated Cadaver Insectoid",
+   "genus": "Fera",
+   "from": [
+    [2100554, "Ridge Spider", 27, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1144,
+   "name": "Mutated Forest Guardian",
+   "genus": "Natura",
+   "from": [
+    [2400214, "Mutated Forest Guardian", 22, "A", "Altgard"],
+    [2400751, "Unstable Forest Guardian", 48, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1049,
+   "name": "Mutated Forest Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400061, "Condensed Specter", 14, "A", "Altgard"],
+    [2100711, "Mutated Vine Bundle", 36, "E", "Verteron"],
+    [2100715, "Contaminated Vine Bundle", 37, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1145,
+   "name": "Mutated Insectoid Valka",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1143,
+   "name": "Mutated Ursus",
+   "genus": "Fera",
+   "from": [
+    [2400217, "Ashen Ursus", 21, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1200,
+   "name": "Naga Elite Priest",
+   "genus": "Cogni",
+   "from": [
+    [2600442, "Abyss Naga Dark Mage", 0, "", "Dungeon / other source"],
+    [2600536, "Abyss Naga Dark Mage", 0, "", "Dungeon / other source"],
+    [2600556, "Abyss Naga Dark Mage", 0, "", "Dungeon / other source"],
+    [2600042, "Abyss Naga Dark Mage", 48, "", "Chaotic Lower Reshanta"],
+    [2310404, "Naga Priest", 45, "", "Draupnir"],
+    [2300404, "Naga Priest", 45, "", "Draupnir"],
+    [2320404, "Naga Priest", 68, "", "Draupnir"],
+    [2330705, "Arkanis Elite Priest", 56, "", "Shattered Arkanis"],
+    [2350705, "Arkanis Elite Priest", 60, "", "Shattered Arkanis"],
+    [2353705, "Arkanis Elite Priest", 64, "", "Shattered Arkanis"],
+    [2356705, "Arkanis Elite Priest", 68, "", "Shattered Arkanis"],
+    [2330404, "Naga Priest", 0, "", "Draupnir"],
+    [2300705, "Arkanis Elite Priest", 0, "", "Shattered Arkanis"],
+    [2340705, "Arkanis Elite Priest", 0, "", "Shattered Arkanis"]
+   ]
+  },
+  {
+   "id": 1030,
+   "name": "Nagarant Guardian Warrior",
+   "genus": "Cogni",
+   "from": [
+    [2600436, "Abyss Nagarant Brawler", 0, "", "Dungeon / other source"],
+    [2600441, "Abyss Nagarant Brawler", 0, "", "Dungeon / other source"],
+    [2600537, "Abyss Nagarant Brawler", 0, "", "Dungeon / other source"],
+    [2600557, "Abyss Nagarant Brawler", 0, "", "Dungeon / other source"],
+    [2600036, "Abyss Nagarant Brawler", 48, "", "Chaotic Lower Reshanta"],
+    [2600041, "Abyss Nagarant Warrior", 48, "", "Chaotic Lower Reshanta"],
+    [2310405, "Nagarant Guardian Warrior", 45, "", "Draupnir"],
+    [2300405, "Nagarant Guardian Warrior", 45, "", "Draupnir"],
+    [2320405, "Nagarant Guardian Warrior", 68, "", "Draupnir"],
+    [2600692, "Unavarun Nagarant Praetorian", 47, "", "Chaotic Upper Reshanta"],
+    [2330405, "Nagarant Guardian Warrior", 0, "", "Draupnir"]
+   ]
+  },
+  {
+   "id": 1073,
+   "name": "Nepenthes",
+   "genus": "Natura",
+   "from": [
+    [2600449, "Abyss Nasty Nepenthes", 0, "", "Dungeon / other source"],
+    [2600511, "Abyss Nasty Nepenthes", 0, "", "Dungeon / other source"],
+    [2100160, "Tolbas Nepenthes", 24, "E", "Verteron"],
+    [2100744, "Scarlet Highland Nepenthes", 35, "E", "Verteron"],
+    [2600049, "Abyss Nasty Nepenthes", 46, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1064,
+   "name": "Oculazen",
+   "genus": "Varian",
+   "from": [
+    [2100854, "Labor Manager Oculazen", 40, "E", "Verteron"],
+    [2400711, "Oculazen", 44, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1127,
+   "name": "Odyle Stone Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400734, "Faded Odyle Spirit", 46, "A", "Altgard"],
+    [2310807, "Odyle Stone Spirit", 54, "", "Vakron Sky Island"],
+    [2300807, "Odyle Stone Spirit", 54, "", "Vakron Sky Island"],
+    [2320807, "Odyle Stone Spirit", 70, "", "Vakron Sky Island"]
+   ]
+  },
+  {
+   "id": 1066,
+   "name": "Papis",
+   "genus": "Fera",
+   "from": [
+    [2100009, "Gentle Papis", 10, "E", "Verteron"],
+    [2400903, "Faded Papis", 11, "A", "Altgard"],
+    [2000926, "Faded Papis", 17, "A", "Altgard"],
+    [2100220, "Ellun River Papis", 18, "E", "Verteron"],
+    [2400938, "Faded Papis", 18, "A", "Altgard"],
+    [2000929, "Faded Papis", 19, "A", "Altgard"],
+    [2000927, "Faded Papis", 21, "A", "Altgard"],
+    [2000928, "Faded Papis", 24, "A", "Altgard"],
+    [2000951, "Faded Papis", 33, "A", "Altgard"],
+    [2400947, "Faded Papis", 34, "A", "Altgard"],
+    [2400594, "Faded Papis", 40, "A", "Altgard"],
+    [2400940, "Faded Papis", 40, "A", "Altgard"],
+    [2100654, "Garden Papis", 44, "E", "Verteron"],
+    [2300510, "Cave Papis", 65, "", "Dying Dramata's Nest"],
+    [2310510, "Cave Papis", 65, "", "Dying Dramata's Nest"],
+    [2300156, "Cave Papis", 74, "", "Dying Dramata's Nest"],
+    [2320510, "Cave Papis", 0, "", "Dying Dramata's Nest"]
+   ]
+  },
+  {
+   "id": 1159,
+   "name": "Parasite Swarm",
+   "genus": "Varian",
+   "from": [
+    [2400473, "Giant Ore Insectoid Adult", 36, "A", "Altgard"],
+    [2301304, "Subspace Parasite Swarm", 70, "", "Cradle of Nihility"],
+    [2311304, "Subspace Parasite Swarm", 70, "", "Cradle of Nihility"],
+    [2321304, "Subspace Parasite Swarm", 76, "", "Cradle of Nihility"],
+    [2310422, "Hungry Void Insectoid", 45, "", "Draupnir"],
+    [2300422, "Hungry Void Insectoid", 45, "", "Draupnir"],
+    [2320422, "Hungry Void Insectoid", 68, "", "Draupnir"]
+   ]
+  },
+  {
+   "id": 1093,
+   "name": "Phantasmal Lakshmi",
+   "genus": "Cogni",
+   "from": [
+    [2300401, "Phantasmal Lakshmi", 45, "", "Draupnir"],
+    [2310401, "Phantasmal Lakshmi", 45, "", "Draupnir"],
+    [2320401, "Phantasmal Lakshmi", 68, "", "Draupnir"],
+    [2330401, "Phantasmal Lakshmi", 0, "", "Draupnir"]
+   ]
+  },
+  {
+   "id": 1087,
+   "name": "Pino",
+   "genus": "Varian",
+   "from": [
+    [2100954, "Pino Laborer", 27, "E", "Verteron"],
+    [2100953, "Pino Worker", 27, "E", "Verteron"],
+    [2310216, "Deceived Pino", 30, "", "Urugugu Canyon"],
+    [2300216, "Deceived Pino", 54, "", "Urugugu Canyon"],
+    [2320216, "Deceived Pino", 70, "", "Urugugu Canyon"],
+    [2330216, "Deceived Pino", 0, "", "Urugugu Canyon"]
+   ]
+  },
+  {
+   "id": 1088,
+   "name": "Pino Worker",
+   "genus": "Varian",
+   "from": [
+    [2100955, "Harsh Pino Worker", 28, "E", "Verteron"],
+    [2300217, "Furious Pino", 54, "", "Urugugu Canyon"],
+    [2320217, "Furious Pino", 70, "", "Urugugu Canyon"],
+    [2310217, "Furious Pino", 0, "", "Urugugu Canyon"],
+    [2330217, "Furious Pino", 0, "", "Urugugu Canyon"]
+   ]
+  },
+  {
+   "id": 1186,
+   "name": "Poison Blood",
+   "genus": "Varian",
+   "from": [
+    [2400311, "Cursed Poison Blood", 29, "A", "Altgard"],
+    [2400743, "Unstable Poison Blood", 47, "A", "Altgard"],
+    [2301064, "Muspel Abyss Monster", 85, "", "Chalice of Muspel"]
+   ]
+  },
+  {
+   "id": 1007,
+   "name": "Potcrab",
+   "genus": "Fera",
+   "from": [
+    [2100032, "Marsh Moss Potcrab", 14, "E", "Verteron"],
+    [2400363, "Moss Crab", 32, "A", "Altgard"],
+    [2100610, "Flat Potcrab", 33, "E", "Verteron"],
+    [2400755, "Coastal Moss Crab", 46, "A", "Altgard"],
+    [2400812, "Coastal Moss Crab", 49, "A", "Altgard"],
+    [2101098, "Eternal Moss Crab", 49, "E", "Verteron"],
+    [2310920, "Abyssal Moss Crab", 63, "", "Ferocious Horn Den"],
+    [2300920, "Abyssal Moss Crab", 63, "", "Ferocious Horn Den"],
+    [2320920, "Abyssal Moss Crab", 72, "", "Ferocious Horn Den"]
+   ]
+  },
+  {
+   "id": 1215,
+   "name": "Predator Saraswati",
+   "genus": "Cogni",
+   "from": [
+    [2300403, "Predator Saraswati", 45, "", "Draupnir"],
+    [2310403, "Predator Saraswati", 45, "", "Draupnir"],
+    [2320403, "Predator Saraswati", 68, "", "Draupnir"],
+    [2330403, "Predator Saraswati", 0, "", "Draupnir"]
+   ]
+  },
+  {
+   "id": 1103,
+   "name": "Pretor Veil Administrator",
+   "genus": "Cogni",
+   "from": [
+    [2101278, "Gluttonous Egetis", 0, "", "Dungeon / other source"]
+   ]
+  },
+  {
+   "id": 1136,
+   "name": "Rafflesia",
+   "genus": "Natura",
+   "from": [
+    [2400056, "Rafflesia", 14, "A", "Altgard"],
+    [2000925, "Rafflesia", 20, "A", "Altgard"],
+    [2400949, "Rafflesia", 40, "A", "Altgard"],
+    [2400735, "Unstable Rafflesia", 46, "A", "Altgard"],
+    [2110513, "Crimson Rafflesia", 47, "E", "Verteron"],
+    [2400813, "Rafflesia", 49, "A", "Altgard"],
+    [2301321, "Multiverse Magic Rafflesia", 70, "", "Cradle of Nihility"],
+    [2311321, "Multiverse Magic Rafflesia", 70, "", "Cradle of Nihility"],
+    [2321321, "Multiverse Magic Rafflesia", 76, "", "Cradle of Nihility"],
+    [2300169, "Heartbound Rafflesia", 78, "", "Mirror of Scarlet Desire"],
+    [2300242, "Heartbound Rafflesia", 80, "", "Mirror of Scarlet Desire"],
+    [2300326, "Heartbound Rafflesia", 82, "", "Mirror of Scarlet Desire"],
+    [2300345, "Heartbound Rafflesia", 85, "", "Mirror of Scarlet Desire"]
+   ]
+  },
+  {
+   "id": 1091,
+   "name": "Red Spark Ignus",
+   "genus": "Natura",
+   "from": [
+    [2300311, "Red Spark Ignus", 63, "", "Fire Temple"],
+    [2310311, "Red Spark Ignus", 37, "", "Fire Temple"],
+    [2320311, "Red Spark Ignus", 72, "", "Fire Temple"],
+    [2330311, "Red Spark Ignus", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1067,
+   "name": "Scorpion",
+   "genus": "Fera",
+   "from": [
+    [2400470, "Ore Scorpion", 35, "A", "Altgard"],
+    [2100709, "Contaminated Scorpion", 36, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1080,
+   "name": "Sentinel K'nash",
+   "genus": "Cogni",
+   "from": [
+    [2301309, "Bakarma Brigade Air Raiders Weapon", 70, "", "Cradle of Nihility"],
+    [2311309, "Bakarma Brigade Air Raiders Weapon", 70, "", "Cradle of Nihility"],
+    [2321309, "Bakarma Brigade Air Raiders Weapon", 76, "", "Cradle of Nihility"]
+   ]
+  },
+  {
+   "id": 1192,
+   "name": "Silver Blade Rotan",
+   "genus": "Varian",
+   "from": [
+    [2600403, "Abyss Silver Blade Rotan", 0, "", "Dungeon / other source"],
+    [2600413, "Abyss Silver Blade Rotan", 0, "", "Dungeon / other source"],
+    [2600481, "Abyss Silver Blade Rotan", 0, "", "Dungeon / other source"],
+    [2600491, "Abyss Silver Blade Rotan", 0, "", "Dungeon / other source"],
+    [2300310, "Silver Blade Rotan", 63, "", "Fire Temple"],
+    [2310310, "Silver Blade Rotan", 37, "", "Fire Temple"],
+    [2320310, "Silver Blade Rotan", 72, "", "Fire Temple"],
+    [2600013, "Abyss Old Blade Rotan", 46, "", "Chaotic Lower Reshanta"],
+    [2600003, "Abyss Rusty Rotan", 46, "", "Chaotic Lower Reshanta"],
+    [2600603, "Abyss Rusty Rotan", 46, "", "Chaotic Upper Reshanta"],
+    [2600604, "Abyss Rusty Rotan", 46, "", "Chaotic Upper Reshanta"],
+    [2600623, "Abyss Rusty Rotan", 46, "", "Chaotic Upper Reshanta"],
+    [2600624, "Abyss Rusty Rotan", 46, "", "Chaotic Upper Reshanta"],
+    [2600643, "Abyss Rusty Rotan", 46, "", "Chaotic Upper Reshanta"],
+    [2600644, "Abyss Rusty Rotan", 46, "", "Chaotic Upper Reshanta"],
+    [2600663, "Abyss Rusty Rotan", 46, "", "Chaotic Upper Reshanta"],
+    [2600664, "Abyss Rusty Rotan", 46, "", "Chaotic Upper Reshanta"],
+    [2330310, "Silver Blade Rotan", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1035,
+   "name": "Skama",
+   "genus": "Fera",
+   "from": [
+    [2100031, "Foul Skama", 14, "E", "Verteron"],
+    [2100376, "Lake Skama", 18, "E", "Verteron"],
+    [2100907, "Drana Mutated Skama", 41, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1011,
+   "name": "Skyray",
+   "genus": "Fera",
+   "from": [
+    [2101124, "Cantas Valley Skyray", 10, "E", "Verteron"],
+    [2100047, "Small Forest Skyray", 16, "E", "Verteron"],
+    [2100048, "Ellun River Falls Skyray", 18, "E", "Verteron"],
+    [2101123, "Ellun River Lake Skyray", 18, "E", "Verteron"],
+    [2400163, "Tranein Skyray", 20, "A", "Altgard"],
+    [2100182, "Tolbas Forest Lake Skyray", 25, "E", "Verteron"],
+    [2100556, "Ridge Skyray", 27, "E", "Verteron"],
+    [2100613, "Canyon Lake Skyray", 33, "E", "Verteron"],
+    [2100607, "Canyon Skyray", 33, "E", "Verteron"],
+    [2101132, "Lake Skyray", 33, "E", "Verteron"],
+    [2100832, "Pond Skyray", 39, "E", "Verteron"],
+    [2400945, "Lake Skyray", 40, "A", "Altgard"],
+    [2300511, "Aquatic Skyray", 65, "", "Dying Dramata's Nest"],
+    [2310511, "Aquatic Skyray", 65, "", "Dying Dramata's Nest"],
+    [2300157, "Aquatic Skyray", 74, "", "Dying Dramata's Nest"],
+    [2320511, "Aquatic Skyray", 0, "", "Dying Dramata's Nest"]
+   ]
+  },
+  {
+   "id": 1061,
+   "name": "Slime",
+   "genus": "Varian",
+   "from": [
+    [2400320, "Unruly Slime", 29, "A", "Altgard"],
+    [2301504, "Deep Sea Slime", 68, "", "Submerged Life Temple"],
+    [2300003, "Deep Sea Slime", 72, "", "Submerged Life Temple"],
+    [2300018, "Deep Sea Slime", 76, "", "Submerged Life Temple"],
+    [2300033, "Deep Sea Slime", 80, "", "Submerged Life Temple"]
+   ]
+  },
+  {
+   "id": 1016,
+   "name": "Slink",
+   "genus": "Fera",
+   "from": [
+    [2600448, "Abyss Slink", 0, "", "Dungeon / other source"],
+    [2600576, "Abyss Slink", 0, "", "Dungeon / other source"],
+    [2600586, "Abyss Slink", 0, "", "Dungeon / other source"],
+    [2100188, "Wetland Slink", 18, "E", "Verteron"],
+    [2400909, "Slink", 20, "A", "Altgard"],
+    [2100165, "Tolbas Slink", 25, "E", "Verteron"],
+    [2400520, "Coastal Slink", 37, "A", "Altgard"],
+    [2400943, "Slink", 40, "A", "Altgard"],
+    [2600048, "Abyss Slink", 47, "", "Chaotic Lower Reshanta"],
+    [2400819, "Coastal Slink", 49, "A", "Altgard"],
+    [2101097, "Eternal Slink", 49, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1183,
+   "name": "Soulless Corpse Gnat",
+   "genus": "Varian",
+   "from": [
+    [2400413, "Soulless Corpse Gnat", 33, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1006,
+   "name": "Sparkie",
+   "genus": "Fera",
+   "from": [
+    [2100305, "Meadow Sparkie", 18, "E", "Verteron"],
+    [2100273, "Wild Sparkie", 18, "E", "Verteron"],
+    [2100986, "Aullaeu Forest Sparkie", 27, "E", "Verteron"],
+    [2100992, "Highland Sparkie", 30, "E", "Verteron"],
+    [2100795, "Highland Odyle Sparkie", 32, "E", "Verteron"],
+    [2100753, "Highland Odyle Sparkie", 33, "E", "Verteron"],
+    [2300270, "Sparkie", 78, "", "Azure Breath Island"],
+    [2300266, "Sparkie", 78, "", "Azure Breath Island"],
+    [2300274, "Sparkie", 82, "", "Azure Breath Island"]
+   ]
+  },
+  {
+   "id": 1083,
+   "name": "Spider",
+   "genus": "Fera",
+   "from": [
+    [2600446, "Abyss Odyle Mutated Insectoid", 0, "", "Dungeon / other source"],
+    [2600578, "Abyss Odyle Mutated Insectoid", 0, "", "Dungeon / other source"],
+    [2600588, "Abyss Odyle Mutated Insectoid", 0, "", "Dungeon / other source"],
+    [2600046, "Abyss Odyle Mutated Insectoid", 46, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1178,
+   "name": "Spirit King's Bodyguard Warrior",
+   "genus": "Natura",
+   "from": [
+    [2600466, "Spirit King's Bodyguard Warrior", 0, "", "Dungeon / other source"],
+    [2600066, "Old Tree Spirit Warrior", 49, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1060,
+   "name": "Starturtle",
+   "genus": "Fera",
+   "from": [
+    [2100033, "Coastal Starturtle", 14, "E", "Verteron"],
+    [2400374, "Beach Starturtle", 32, "A", "Altgard"],
+    [2400519, "Starturtle", 37, "A", "Altgard"],
+    [2100808, "Pond Starturtle", 39, "E", "Verteron"],
+    [2101082, "Eternal Starturtle", 49, "E", "Verteron"],
+    [2400808, "Starturtle", 49, "A", "Altgard"],
+    [2300359, "Starturtle", 78, "", "Azure Breath Island"],
+    [2300360, "Starturtle", 78, "", "Azure Breath Island"],
+    [2300361, "Starturtle", 82, "", "Azure Breath Island"]
+   ]
+  },
+  {
+   "id": 1069,
+   "name": "Stone Spirit",
+   "genus": "Natura",
+   "from": [
+    [2600128, "Temple Zaigolem", 0, "", "Dungeon / other source"],
+    [2600118, "Twilight Odyle Stone Spirit", 0, "", "Dungeon / other source"],
+    [2600148, "Twilight Odyle Stone Spirit", 0, "", "Dungeon / other source"],
+    [2400301, "Faded Stone Spirit", 26, "A", "Altgard"],
+    [2100812, "Hill Stone Spirit", 40, "E", "Verteron"],
+    [2600056, "Abyss Rock Spirit", 48, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1166,
+   "name": "Superior Earth Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400310, "Corroded Soil Spirit", 28, "A", "Altgard"],
+    [2100667, "Peculiar Rock Spirit", 45, "E", "Verteron"],
+    [2400817, "Immortal Earth Spirit Guardian", 51, "A", "Altgard"],
+    [2310803, "Enraged Rock Spirit", 54, "", "Vakron Sky Island"],
+    [2300803, "Enraged Rock Spirit", 54, "", "Vakron Sky Island"],
+    [2320803, "Enraged Rock Spirit", 70, "", "Vakron Sky Island"]
+   ]
+  },
+  {
+   "id": 1096,
+   "name": "Superior Fire Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400303, "Flame Spirit", 27, "A", "Altgard"],
+    [2100664, "Hellfire Spirit", 45, "E", "Verteron"],
+    [2400749, "Unstable Superior Fire Spirit", 48, "A", "Altgard"],
+    [2400815, "Immortal Fire Spirit Guardian", 51, "A", "Altgard"],
+    [2310307, "Merciless Spark Spirit", 37, "", "Fire Temple"],
+    [2300307, "Merciless Spark Spirit", 63, "", "Fire Temple"],
+    [2320307, "Merciless Spark Spirit", 72, "", "Fire Temple"],
+    [2330307, "Merciless Spark Spirit", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1155,
+   "name": "Superior Water Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400306, "Water Mist Spirit", 29, "A", "Altgard"],
+    [2100665, "Torrent Spirit", 45, "E", "Verteron"],
+    [2400739, "Unstable Superior Water Spirit", 46, "A", "Altgard"],
+    [2400816, "Immortal Water Spirit Guardian", 51, "A", "Altgard"],
+    [2330703, "Enraged Water Spirit", 56, "", "Shattered Arkanis"],
+    [2350703, "Enraged Water Spirit", 60, "", "Shattered Arkanis"],
+    [2353703, "Enraged Water Spirit", 64, "", "Shattered Arkanis"],
+    [2356703, "Enraged Water Spirit", 68, "", "Shattered Arkanis"],
+    [2300703, "Enraged Water Spirit", 0, "", "Shattered Arkanis"],
+    [2340703, "Enraged Water Spirit", 0, "", "Shattered Arkanis"]
+   ]
+  },
+  {
+   "id": 1095,
+   "name": "Superior Wind Spirit",
+   "genus": "Natura",
+   "from": [
+    [2400302, "Whirlwind Spirit", 26, "A", "Altgard"],
+    [2100666, "Brisk Spirit", 45, "E", "Verteron"],
+    [2400818, "Immortal Wind Spirit Guardian", 51, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1139,
+   "name": "Swamp Monster",
+   "genus": "Varian",
+   "from": []
+  },
+  {
+   "id": 1013,
+   "name": "Swarm",
+   "genus": "Varian",
+   "from": [
+    [2600401, "Abyss Swarm", 0, "", "Dungeon / other source"],
+    [2600411, "Abyss Swarm", 0, "", "Dungeon / other source"],
+    [2600421, "Abyss Swarm", 0, "", "Dungeon / other source"],
+    [2400080, "Contaminated Swarm", 11, "A", "Altgard"],
+    [2400456, "Giant Ore Insectoid", 35, "A", "Altgard"],
+    [2600011, "Abyss Aberrant Swarn", 45, "", "Chaotic Lower Reshanta"],
+    [2600001, "Abyss Swarm", 45, "", "Chaotic Lower Reshanta"],
+    [2600021, "Abyss Swarm Mutant", 46, "", "Chaotic Lower Reshanta"],
+    [2301323, "Subspace Swarm", 70, "", "Cradle of Nihility"],
+    [2311323, "Subspace Swarm", 70, "", "Cradle of Nihility"],
+    [2321323, "Subspace Swarm", 76, "", "Cradle of Nihility"],
+    [2310421, "Odyle-eating Abyss Insectoid", 45, "", "Draupnir"],
+    [2300421, "Odyle-eating Abyss Insectoid", 45, "", "Draupnir"],
+    [2320421, "Odyle-eating Abyss Insectoid", 68, "", "Draupnir"],
+    [2600601, "Abyss Swarm", 45, "", "Chaotic Upper Reshanta"],
+    [2600621, "Abyss Swarm", 45, "", "Chaotic Upper Reshanta"],
+    [2600641, "Abyss Swarm", 45, "", "Chaotic Upper Reshanta"],
+    [2600661, "Abyss Swarm", 45, "", "Chaotic Upper Reshanta"],
+    [2600681, "Abyss Swarm", 43, "", "Chaotic Upper Reshanta"],
+    [2330421, "Odyle-eating Abyss Insectoid", 0, "", "Draupnir"]
+   ]
+  },
+  {
+   "id": 1045,
+   "name": "Sylphen",
+   "genus": "Fera",
+   "from": [
+    [2100004, "Meadow Sylphen", 13, "E", "Verteron"],
+    [2100023, "Ellun River Sylphen", 14, "E", "Verteron"],
+    [2100219, "Ellun River Sylphen", 18, "E", "Verteron"],
+    [2100472, "Aberrant Sylphen", 26, "E", "Verteron"],
+    [2100565, "Ridge Sylphen", 27, "E", "Verteron"],
+    [2100743, "Highland Sylphen", 32, "E", "Verteron"],
+    [2400362, "Sylphen", 32, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1203,
+   "name": "Tamed Karnif",
+   "genus": "Fera",
+   "from": [
+    [2400257, "Blades Karnif", 24, "A", "Altgard"],
+    [2400503, "Tamed Blades Beast", 37, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1189,
+   "name": "Tamed Zaif",
+   "genus": "Fera",
+   "from": [
+    [2600452, "Tamed Zaif", 0, "", "Dungeon / other source"],
+    [2600579, "Tamed Zaif", 0, "", "Dungeon / other source"],
+    [2600589, "Tamed Zaif", 0, "", "Dungeon / other source"],
+    [2600102, "Twilight Zaif", 0, "", "Dungeon / other source"],
+    [2600132, "Twilight Zaif", 0, "", "Dungeon / other source"],
+    [2100566, "Marauders Zaif", 27, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1106,
+   "name": "Tayga",
+   "genus": "Fera",
+   "from": [
+    [2400583, "Guard Troopers Tayga", 40, "A", "Altgard"],
+    [2400564, "Search Party Tayga", 40, "A", "Altgard"],
+    [2400611, "Tamed Tayga", 41, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1209,
+   "name": "Thin Agrint",
+   "genus": "Natura",
+   "from": [
+    [2600428, "Thin Sulfur Agrint", 0, "", "Dungeon / other source"],
+    [2600503, "Thin Sulfur Agrint", 0, "", "Dungeon / other source"],
+    [2600531, "Thin Sulfur Agrint", 0, "", "Dungeon / other source"],
+    [2600551, "Thin Sulfur Agrint", 0, "", "Dungeon / other source"],
+    [2400054, "Red Eye Agrint", 13, "A", "Altgard"],
+    [2110508, "Crimson Agrint", 46, "E", "Verteron"],
+    [2600028, "Thin Sulfur Agrint", 47, "", "Chaotic Lower Reshanta"],
+    [2600687, "Abyss Drana Greedwillow", 45, "", "Chaotic Upper Reshanta"]
+   ]
+  },
+  {
+   "id": 1072,
+   "name": "Tog",
+   "genus": "Fera",
+   "from": [
+    [2400912, "Tog", 18, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1100,
+   "name": "Ultimate Earth Spirit",
+   "genus": "Natura",
+   "from": [
+    [2310804, "Enraged Earth Spirit", 54, "", "Vakron Sky Island"],
+    [2300804, "Enraged Earth Spirit", 54, "", "Vakron Sky Island"],
+    [2320804, "Enraged Earth Spirit", 70, "", "Vakron Sky Island"]
+   ]
+  },
+  {
+   "id": 1082,
+   "name": "Ultimate Fire Spirit",
+   "genus": "Natura",
+   "from": [
+    [2310308, "Merciless Flame Spirit", 37, "", "Fire Temple"],
+    [2300308, "Merciless Flame Spirit", 63, "", "Fire Temple"],
+    [2320308, "Merciless Flame Spirit", 72, "", "Fire Temple"],
+    [2330308, "Merciless Flame Spirit", 0, "", "Fire Temple"]
+   ]
+  },
+  {
+   "id": 1090,
+   "name": "Ultimate Water Spirit",
+   "genus": "Natura",
+   "from": [
+    [2330704, "Void Water Spirit", 56, "", "Shattered Arkanis"],
+    [2350704, "Void Water Spirit", 60, "", "Shattered Arkanis"],
+    [2353704, "Void Water Spirit", 64, "", "Shattered Arkanis"],
+    [2356704, "Void Water Spirit", 68, "", "Shattered Arkanis"],
+    [2300704, "Void Water Spirit", 0, "", "Shattered Arkanis"],
+    [2340704, "Void Water Spirit", 0, "", "Shattered Arkanis"]
+   ]
+  },
+  {
+   "id": 1079,
+   "name": "Ultimate Wind Spirit",
+   "genus": "Natura",
+   "from": []
+  },
+  {
+   "id": 1117,
+   "name": "Unstable Spider",
+   "genus": "Fera",
+   "from": [
+    [2400319, "Flame Rock Spider", 27, "A", "Altgard"],
+    [2101023, "Aullaeu Forest Odyle Spider", 30, "E", "Verteron"],
+    [2600045, "Abyss Red Mutated Insectoid", 46, "", "Chaotic Lower Reshanta"],
+    [2400745, "Unstable Poison Blood Spider", 47, "A", "Altgard"],
+    [2110509, "Crimson Spider", 48, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1042,
+   "name": "Ursus",
+   "genus": "Fera",
+   "from": [
+    [2400916, "Ursus", 17, "A", "Altgard"],
+    [2100172, "Hardhorn Ursus", 25, "E", "Verteron"],
+    [2100552, "Ridge Ursus", 27, "E", "Verteron"],
+    [2100560, "Ridge Violent Ursus", 27, "E", "Verteron"],
+    [2400376, "Ursus", 32, "A", "Altgard"],
+    [2100817, "Hill Ursus", 39, "E", "Verteron"],
+    [2100655, "Confused Ursus", 45, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1078,
+   "name": "Urugugu Brawler",
+   "genus": "Cogni",
+   "from": [
+    [2300213, "Urugugu Brawler", 54, "", "Urugugu Canyon"],
+    [2320213, "Urugugu Brawler", 70, "", "Urugugu Canyon"],
+    [2310213, "Urugugu Brawler", 0, "", "Urugugu Canyon"],
+    [2330213, "Urugugu Brawler", 0, "", "Urugugu Canyon"]
+   ]
+  },
+  {
+   "id": 1018,
+   "name": "Varg Berserker",
+   "genus": "Cogni",
+   "from": [
+    [2600105, "Varg Berserker", 0, "", "Dungeon / other source"],
+    [2600135, "Varg Berserker", 0, "", "Dungeon / other source"],
+    [2600455, "Varg Berserker", 0, "", "Dungeon / other source"],
+    [2600515, "Varg Berserker", 0, "", "Dungeon / other source"],
+    [2600580, "Varg Berserker", 0, "", "Dungeon / other source"],
+    [2600590, "Varg Berserker", 0, "", "Dungeon / other source"],
+    [2400385, "Varg Berserker", 32, "A", "Altgard"],
+    [2400609, "Chief's Bodyguard", 42, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1158,
+   "name": "Venomous Insect Sram",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1063,
+   "name": "Vigilant Oculazen",
+   "genus": "Varian",
+   "from": [
+    [2400364, "Vigilant Oculazen", 32, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1188,
+   "name": "Vivel",
+   "genus": "Fera",
+   "from": [
+    [2400057, "Vampire Vivel", 14, "A", "Altgard"],
+    [2100583, "Highland Vivel", 32, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1197,
+   "name": "Watcher Guardite",
+   "genus": "Varian",
+   "from": [
+    [2100716, "Contaminated Guardite", 37, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1027,
+   "name": "Withered Agrint",
+   "genus": "Natura",
+   "from": [
+    [2100612, "Withered Canyon Agrint", 33, "E", "Verteron"],
+    [2100652, "Thin Agrint", 44, "E", "Verteron"],
+    [2600026, "Withered Sulfur Agrint", 46, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1116,
+   "name": "Withered Branch Spider",
+   "genus": "Fera",
+   "from": [
+    [2000957, "Withered Branch Spider", 11, "A", "Altgard"],
+    [2000956, "Withered Branch Spider", 13, "A", "Altgard"],
+    [2400902, "Withered Branch Spider", 13, "A", "Altgard"],
+    [2400933, "Withered Branch Spider", 27, "A", "Altgard"],
+    [2400939, "Withered Branch Spider", 33, "A", "Altgard"],
+    [2400946, "Withered Branch Spider", 34, "A", "Altgard"],
+    [2400948, "Withered Branch Spider", 40, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1120,
+   "name": "Young Kailin",
+   "genus": "Fera",
+   "from": [
+    [2101022, "Ellun River Young Kailin", 18, "E", "Verteron"],
+    [2400906, "Young Kailin", 20, "A", "Altgard"],
+    [2400935, "Young Kailin", 32, "A", "Altgard"],
+    [2400737, "Unstable Young Kailin", 46, "A", "Altgard"]
+   ]
+  },
+  {
+   "id": 1121,
+   "name": "Young Slink",
+   "genus": "Fera",
+   "from": [
+    [2600447, "Abyss Young Slink", 0, "", "Dungeon / other source"],
+    [2100189, "Young Wetland Slink", 18, "E", "Verteron"],
+    [2400910, "Young Slink", 20, "A", "Altgard"],
+    [2100473, "Tolbas Young Slink", 23, "E", "Verteron"],
+    [2400950, "Young Slink", 40, "A", "Altgard"],
+    [2600047, "Abyss Young Slink", 46, "", "Chaotic Lower Reshanta"]
+   ]
+  },
+  {
+   "id": 1122,
+   "name": "Young Tog",
+   "genus": "Fera",
+   "from": []
+  },
+  {
+   "id": 1123,
+   "name": "Young Ursus",
+   "genus": "Fera",
+   "from": [
+    [2400917, "Young Ursus", 17, "A", "Altgard"],
+    [2100173, "Baby Horn Ursus", 25, "E", "Verteron"],
+    [2400377, "Young Ursus", 32, "A", "Altgard"],
+    [2100818, "Hill Young Ursus", 39, "E", "Verteron"]
+   ]
+  },
+  {
+   "id": 1124,
+   "name": "Zaif",
+   "genus": "Fera",
+   "from": [
+    [2100573, "Rock Hill Zaif", 32, "E", "Verteron"],
+    [2100797, "Highland Zaif", 33, "E", "Verteron"],
+    [2100748, "Highland Forest Zaif", 35, "E", "Verteron"],
+    [2100813, "Hill Zaif", 40, "E", "Verteron"],
+    [2300194, "Zaif", 78, "", "Azure Breath Island"],
+    [2300234, "Zaif", 78, "", "Azure Breath Island"],
+    [2300249, "Zaif", 82, "", "Azure Breath Island"]
+   ]
+  },
+  {
+   "id": 1219,
+   "name": "Zelophi",
+   "genus": "Natura",
+   "from": [
+    [2600450, "Abyss Zelophi", 0, "", "Dungeon / other source"],
+    [2600512, "Abyss Zelophi", 0, "", "Dungeon / other source"],
+    [2600574, "Abyss Zelophi", 0, "", "Dungeon / other source"],
+    [2600584, "Abyss Zelophi", 0, "", "Dungeon / other source"],
+    [2100458, "Coastal Zelophi", 14, "E", "Verteron"],
+    [2600050, "Abyss Zelophi", 46, "", "Chaotic Lower Reshanta"],
+    [2101085, "Eternal Zelophi", 49, "E", "Verteron"],
+    [2400811, "Zelophi", 49, "A", "Altgard"]
+   ]
+  }
+ ]
+}

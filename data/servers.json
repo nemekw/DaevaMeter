@@ -1,0 +1,16 @@
+{
+  
+  "regions": {
+    "KR": { "name": "Korea", "tz": "Asia/Seoul", "service": "kr", "digit": 0 },
+    "TW": { "name": "Taiwan", "tz": "Asia/Taipei", "service": "tw", "digit": 0 },
+    "NA-E": { "name": "NA East", "tz": "America/New_York", "service": "global", "digit": 1 },
+    "NA-W": { "name": "NA West", "tz": "America/Los_Angeles", "service": "global", "digit": 2 },
+    "EU": { "name": "Europe", "tz": "Europe/Berlin", "service": "global", "digit": 3 },
+    "LATAM": { "name": "South America", "tz": "America/Sao_Paulo", "service": "global", "digit": 4 },
+    "ASIA": { "name": "Asia", "tz": "Asia/Tokyo", "service": "global", "digit": 5 }
+  },
+  "names": {
+    "1": ["Siel", "Nezekan", "Vaizel", "Kaisinel", "Yustiel", "Ariel", "Fregion", "Meslamtaeda", "Hithanya", "Nania", "Tahabata", "Luteros", "Phernos", "Daminu", "Kasika", "Bakarma", "Tsenka", "Kochi", "Ishtar", "Tiamat", "Poeta"],
+    "2": ["Israphel", "Zikel", "Triniel", "Lumiel", "Marchutan", "Azphel", "Ereshkigal", "Beritra", "Nemon", "Hadala", "Ludra", "Ulgorn", "Munin", "Odar", "Zemurru", "Kromede", "Quai", "Baba", "Fafnir", "Indnath", "Ishalgen"]
+  }
+}

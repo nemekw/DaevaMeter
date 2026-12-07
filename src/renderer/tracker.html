@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>DaevaMeter — Event Tracker</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="tracker.css" />
+</head>
+<body>
+  <div class="tracker piece" id="tracker">
+    <header class="head" id="head">
+      <span class="dot" id="dot"></span>
+      <span class="title" data-i18n="Event Tracker">Event Tracker</span>
+      <div class="btns" id="btns">
+        <button class="ib" id="bCt" data-tip="Click-through: let clicks go to the game" aria-label="Click-through"></button>
+        <button class="ib" id="bSet" data-tip="Settings" aria-label="Settings" data-i18n-label="Settings"></button>
+        <button class="ib" id="bClose" data-tip="Close the event tracker" aria-label="Close the event tracker" data-i18n-label="Close the event tracker"></button>
+      </div>
+    </header>
+    <nav class="tabs" id="tabs"></nav>
+    <main class="body" id="body"></main>
+    <aside class="info" id="info" hidden></aside>
+    <footer class="foot" id="foot"><span class="where" id="where"></span></footer>
+    <div class="grip" id="grip" data-tip="Drag to resize"></div>
+  </div>
+  <script src="embed.js"></script>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="tracker.js"></script>
+  <script src="tip.js"></script>
+</body>
+</html>

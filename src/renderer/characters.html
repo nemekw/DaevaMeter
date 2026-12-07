@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>DaevaMeter — Characters</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="characters.css" />
+</head>
+<body>
+  <div class="chars piece" id="box" hidden>
+    <header class="head" id="head">
+      <span class="dot" id="dot"></span>
+      <img class="cls" id="cls" alt="" draggable="false">
+      <span class="title"><b id="name"></b><small id="lv"></small></span>
+      <span class="pw" id="pw"></span>
+      <div class="btns"><button class="ib" id="bCt" type="button"></button><button class="ib" id="bSet" type="button"></button><button class="ib" id="bOpen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ib" id="bClose" type="button"></button></div>
+    </header>
+    <div class="cur" id="cur"></div>
+    <div class="state hint" id="hint" hidden></div>
+    <div class="state hint lost" id="lost" hidden></div>
+    <div class="all" id="all" hidden></div>
+    <div class="grip" id="grip"></div>
+  </div>
+  <script src="embed.js"></script>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="currencies.js"></script>
+  <script src="characters.js"></script>
+  <script src="tip.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>DaevaMeter — Map</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="map.css" />
+</head>
+<body>
+  <div class="map piece" id="map">
+    <header class="head" id="head">
+      <button class="zone" id="zone" aria-haspopup="listbox"><span class="side" id="side"></span><b id="zoneName">…</b><span class="away" id="away" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
+      <div class="btns" id="btns">
+        <button class="ib" id="bCt"></button>
+        <button class="ib" id="bSet"></button>
+        <button class="ib" id="bFollow"></button>
+        <button class="ib" id="bShow"><span class="badge" id="badge" hidden></span></button>
+        <button class="ib" id="bClose"></button>
+      </div>
+    </header>
+    <main class="view" id="view">
+      <div class="pan" id="pan"><svg id="svg" aria-hidden="true" preserveAspectRatio="none"><g id="land"></g></svg><svg id="svgm" aria-hidden="true" preserveAspectRatio="none"><defs><clipPath id="cp" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath><clipPath id="cq" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".22"/></clipPath></defs><g id="labels"></g><g id="marks"></g><g id="live"></g></svg></div>
+      <div class="me" id="me" hidden></div>
+      <button class="fchip fol" id="followChip" hidden></button>
+      <div class="fchip" id="fchip" hidden><span class="dot"></span><b id="fchipName"></b><button id="fchipX" aria-label="Stop showing it" data-i18n-label="Stop showing it"></button></div>
+      <div class="zoom">
+        <button id="zin" aria-label="Zoom in" data-i18n-label="Zoom in">+</button>
+        <button id="zout" aria-label="Zoom out" data-i18n-label="Zoom out">−</button>
+      </div>
+      <div class="hint" id="hint" hidden></div>
+      <div class="card" id="card" hidden></div>
+    </main>
+    <aside class="panel" id="panel" hidden>
+      <div class="top"><b id="panelTitle"></b><button id="clear" hidden></button><button class="ib px" id="panelX"></button></div>
+      <label class="find"><span id="findIc" aria-hidden="true"></span><input id="find" type="search" autocomplete="off" spellcheck="false" aria-label="Find on this map" data-i18n-label="Find on this map"></label>
+      <div class="found" id="found" hidden></div>
+      <div class="groups" id="groups"></div>
+    </aside>
+    <div class="zones" id="zones" role="listbox" hidden></div>
+    <div class="grip" id="grip"></div>
+  </div>
+  <script src="embed.js"></script>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="map.js"></script>
+  <script src="tip.js"></script>
+</body>
+</html>

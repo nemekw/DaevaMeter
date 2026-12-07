@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>DaevaMeter</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <div class="meter piece" id="meter">
+    <header class="head" id="head">
+      <span class="dot" id="dot"></span>
+      <span class="title" id="title">DaevaMeter</span>
+      <span class="tag" id="bossOnly" data-tip="Counting only damage dealt to the boss (trash and adds excluded)" hidden>BOSS ONLY</span>
+      <span class="tag scope" id="scopeAll" data-tip="Showing everyone nearby, not only your party. ⋯ menu › My party only" data-i18n="EVERYONE" hidden>EVERYONE</span>
+      <span class="timer" id="timer"></span>
+      <div class="btns">
+        <button class="ib" id="bCt" data-tip="Click-through: let clicks go to the game" aria-label="Click-through"></button>
+        <button class="ib" id="bSet" data-tip="Settings" aria-label="Settings"></button>
+        <button class="ib" id="bHistory" data-tip="Fight history" aria-label="Fight history"></button>
+        <button class="ib" id="bReset" data-tip="Reset (end current fight)" aria-label="Reset (end current fight)"></button>
+        <button class="ib" id="bMore" data-tip="Menu" aria-label="Menu"></button>
+        <button class="ib" id="bClose" data-tip="Close the meter" aria-label="Close the meter"></button>
+      </div>
+    </header>
+    <div class="viewing" id="viewing" hidden>
+      <button class="link" id="bLive"></button>
+      <span id="viewingText"></span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="damage" data-i18n="Damage">Damage</button>
+      <button data-tab="healing" data-i18n="Healing">Healing</button>
+      <button data-tab="taken" data-i18n="Taken">Taken</button>
+    </nav>
+    <div class="boss" id="boss" hidden></div>
+    <div class="cols-viewport" id="colsViewport"><div class="cols" id="cols"></div></div>
+    <main class="rows" id="rows"></main>
+    <div class="empty" id="empty" hidden></div>
+    <div class="notice" id="notice" hidden></div>
+    <div class="grpline" id="grpline" hidden></div>
+    <footer class="foot" id="foot"></footer>
+    <div class="grip" id="grip" data-tip="Drag to resize (height only when 'Fit height to players' is off) · double-click to fit height"></div>
+  </div>
+  <div class="pop" id="pop" hidden></div>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="tip.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>

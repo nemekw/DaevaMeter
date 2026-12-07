@@ -1,0 +1,517 @@
+{
+ 
+ "contents": [
+  {
+   "id": "expedition",
+   "name": "Expedition"
+  },
+  {
+   "id": "ascension",
+   "name": "Transcendence"
+  },
+  {
+   "id": "raid",
+   "name": "Raid"
+  }
+ ],
+ "dungeons": [
+  {
+   "id": "krao-cave",
+   "name": "Krao Cave",
+   "content": "expedition",
+   "maps": [
+    600001,
+    600002,
+    600003,
+    600004
+   ],
+   "labels": {
+    "600001": "Conquest",
+    "600002": "Expedition",
+    "600004": "Hard"
+   },
+   "bosses": [
+    {
+     "name": "Neglected Gadioton"
+    },
+    {
+     "name": "Enhanced Harcon"
+    },
+    {
+     "name": "Ultimate Berk"
+    }
+   ]
+  },
+  {
+   "id": "urugugu-canyon",
+   "name": "Urugugu Canyon",
+   "content": "expedition",
+   "maps": [
+    600011,
+    600012,
+    600013,
+    600014
+   ],
+   "labels": {
+    "600011": "Expedition",
+    "600012": "Conquest",
+    "600013": "Hard"
+   },
+   "bosses": [
+    {
+     "name": "Guardian Captain Raur"
+    },
+    {
+     "name": "Judge Urahum"
+    },
+    {
+     "name": "Divine Auldor"
+    }
+   ]
+  },
+  {
+   "id": "fire-temple",
+   "name": "Fire Temple",
+   "content": "expedition",
+   "maps": [
+    600021,
+    600022,
+    600023,
+    600024
+   ],
+   "labels": {
+    "600021": "Expedition",
+    "600022": "Conquest",
+    "600023": "Hard"
+   },
+   "bosses": [
+    {
+     "name": "Black Smoke Murute"
+    },
+    {
+     "name": "Red Spark Ignus"
+    },
+    {
+     "name": "Kromede's Desire"
+    }
+   ]
+  },
+  {
+   "id": "draupnir",
+   "name": "Draupnir",
+   "content": "expedition",
+   "maps": [
+    600031,
+    600032,
+    600033,
+    600034
+   ],
+   "labels": {
+    "600031": "Expedition",
+    "600032": "Conquest",
+    "600033": "Hard"
+   },
+   "bosses": [
+    {
+     "name": "Predator Saraswati"
+    },
+    {
+     "name": "Phantasmal Lakshmi"
+    },
+    {
+     "name": "Transcendent Bakarma"
+    }
+   ]
+  },
+  {
+   "id": "vakron-sky-island",
+   "name": "Vakron Sky Island",
+   "content": "expedition",
+   "maps": [
+    600071,
+    600072,
+    600073,
+    600074
+   ],
+   "labels": {
+    "600071": "Expedition",
+    "600072": "Conquest",
+    "600073": "Hard"
+   },
+   "bosses": [
+    {
+     "name": "Tiere"
+    },
+    {
+     "name": "Thamon",
+     "also": [
+      "Distorted Thamon"
+     ]
+    },
+    {
+     "name": "Vakron"
+    }
+   ]
+  },
+  {
+   "id": "ferocious-horn-den",
+   "name": "Ferocious Horn Den",
+   "content": "expedition",
+   "maps": [
+    600091,
+    600092,
+    600093
+   ],
+   "labels": {
+    "600091": "Expedition",
+    "600092": "Conquest",
+    "600093": "Hard"
+   },
+   "bosses": [
+    {
+     "name": "Watchdog Kwapo"
+    },
+    {
+     "name": "Necromancer Duanka"
+    },
+    {
+     "name": "Ferocious Horn Nuakum"
+    }
+   ]
+  },
+  {
+   "id": "dying-dramatas-nest",
+   "name": "Dying Dramata's Nest",
+   "content": "expedition",
+   "maps": [
+    600041,
+    600042,
+    610044
+   ],
+   "labels": {
+    "600041": "Expedition",
+    "600042": "Conquest"
+   },
+   "bosses": [
+    {
+     "name": "Broodkeeper Nayatman"
+    },
+    {
+     "name": "Manager Nasium"
+    },
+    {
+     "name": "Decaying Durvati"
+    }
+   ]
+  },
+  {
+   "id": "cradle-of-nihility",
+   "name": "Cradle of Nihility",
+   "content": "expedition",
+   "maps": [
+    600121,
+    600122,
+    600123
+   ],
+   "labels": {
+    "600121": "Expedition",
+    "600122": "Conquest"
+   },
+   "bosses": [
+    {
+     "name": "Multiverse Veltiras"
+    },
+    {
+     "name": "Solemn Valkan"
+    },
+    {
+     "name": "Afflicted Bakarma"
+    }
+   ]
+  },
+  {
+   "id": "hall-of-illusion",
+   "name": "The Hall of Illusion",
+   "content": "expedition",
+   "maps": [
+    600131,
+    600132,
+    600133
+   ],
+   "labels": {
+    "600131": "Expedition",
+    "600132": "Conquest"
+   },
+   "bosses": [
+    {
+     "name": "Nazarak"
+    },
+    {
+     "name": "Glassvein"
+    },
+    {
+     "name": "Nathara"
+    }
+   ]
+  },
+  {
+   "id": "azure-breath-island",
+   "name": "Azure Breath Island",
+   "content": "expedition",
+   "maps": [
+    600141,
+    600142,
+    600143
+   ],
+   "labels": {
+    "600141": "Expedition",
+    "600142": "Conquest"
+   },
+   "bosses": [
+    {
+     "name": "Wise Baumnute"
+    },
+    {
+     "name": "Expanding Xyrepe"
+    },
+    {
+     "name": "Awakened Alturadon"
+    }
+   ]
+  },
+  {
+   "id": "citadel-of-the-fallen-daeva",
+   "name": "Citadel of the Fallen Daeva",
+   "content": "expedition",
+   "maps": [
+    600151,
+    600152,
+    600153
+   ],
+   "same": {
+    "600144": 600151,
+    "600145": 600152,
+    "600146": 600153
+   },
+   "labels": {
+    "600151": "Expedition",
+    "600152": "Conquest"
+   },
+   "bosses": [
+    {
+     "name": "Willful Turgen"
+    },
+    {
+     "name": "Forbidden Hexbeast Griosa"
+    },
+    {
+     "name": "Basilus the False"
+    }
+   ]
+  },
+  {
+   "id": "consumed-deus-research-base",
+   "name": "Consumed Deus Research Base",
+   "content": "expedition",
+   "maps": [
+    600161,
+    600162,
+    600163
+   ],
+   "labels": {
+    "600161": "Expedition",
+    "600162": "Conquest"
+   },
+   "bosses": [
+    {
+     "name": "Atiel",
+     "also": [
+      "Prideful Atiel"
+     ]
+    },
+    {
+     "name": "Overseer Gromkas"
+    }
+   ]
+  },
+  {
+   "id": "deus-research-base",
+   "name": "Deus Research Base",
+   "content": "ascension",
+   "maps": [
+    600051,
+    600052,
+    600053,
+    600054,
+    600055,
+    600056,
+    600057,
+    600058,
+    600059,
+    610052
+   ],
+   "labels": {
+    "600053": "Level 1",
+    "600055": "Level 2",
+    "600058": "Level 3",
+    "610052": "Level 4"
+   },
+   "bosses": [
+    {
+     "name": "Gelcos"
+    },
+    {
+     "name": "Nazmun"
+    },
+    {
+     "name": "Atiel",
+     "also": [
+      "Prideful Atiel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shattered-arkanis",
+   "name": "Shattered Arkanis",
+   "content": "ascension",
+   "maps": [
+    600061,
+    600062,
+    600063,
+    600064,
+    600065,
+    600066,
+    600067,
+    600068,
+    600069,
+    610062
+   ],
+   "labels": {
+    "600063": "Level 1",
+    "600065": "Level 2",
+    "600068": "Level 3",
+    "610062": "Level 4"
+   },
+   "bosses": [
+    {
+     "name": "Siliator of Deceit"
+    },
+    {
+     "name": "Ruthilis of Pain"
+    },
+    {
+     "name": "Talisra of the Void"
+    }
+   ]
+  },
+  {
+   "id": "submerged-life-temple",
+   "name": "Submerged Life Temple",
+   "content": "ascension",
+   "maps": [
+    610010,
+    610011,
+    610012,
+    610013
+   ],
+   "labels": {
+    "610010": "Level 1",
+    "610011": "Level 2",
+    "610012": "Level 3",
+    "610013": "Level 4"
+   },
+   "bosses": [
+    {
+     "name": "Submerged Emon"
+    },
+    {
+     "name": "Deep Sea Pydeon"
+    },
+    {
+     "name": "Singing Ellyde"
+    }
+   ]
+  },
+  {
+   "id": "mirror-of-scarlet-desire",
+   "name": "Mirror of Scarlet Desire",
+   "content": "ascension",
+   "maps": [
+    610020,
+    610021,
+    610022,
+    610023
+   ],
+   "labels": {
+    "610020": "Level 1",
+    "610021": "Level 2",
+    "610022": "Level 3",
+    "610023": "Level 4"
+   },
+   "bosses": [
+    {
+     "name": "Rotar"
+    },
+    {
+     "name": "Robstino"
+    },
+    {
+     "name": "Kromede's Desolation"
+    }
+   ]
+  },
+  {
+   "id": "abyssal-horn-den",
+   "name": "Abyssal Horn Den",
+   "content": "ascension",
+   "maps": [
+    610070,
+    610071,
+    610072,
+    610073
+   ],
+   "labels": {
+    "610070": "Level 1",
+    "610071": "Level 2",
+    "610072": "Level 3",
+    "610073": "Level 4"
+   },
+   "bosses": [
+    {
+     "name": "Kapu"
+    },
+    {
+     "name": "Dhakan"
+    },
+    {
+     "name": "Gargaum"
+    }
+   ]
+  },
+  {
+   "id": "abyssal-forge-ludra",
+   "name": "Abyssal Forge: Ludra",
+   "content": "raid",
+   "maps": [
+    600082,
+    600083
+   ],
+   "labels": {
+    "600082": "Normal",
+    "600083": "Hard"
+   },
+   "bosses": [
+    {
+     "name": "Isolation Specialist Rahu"
+    },
+    {
+     "name": "Abyssal Wings Ketu"
+    },
+    {
+     "name": "Eternal Ludra"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {createPackage,getRawHeader,extractFile} from '@electron/asar';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const build=path.join(root,'build');fs.mkdirSync(build,{recursive:true});
+const temporary=fs.mkdtempSync(path.join(build,'payload-')),app=path.join(temporary,'application'),payload=path.join(temporary,'resources');
+fs.mkdirSync(app);fs.mkdirSync(payload);
+function copyTree(source,destination){const stat=fs.lstatSync(source);if(stat.isSymbolicLink())throw new Error('Build inputs cannot contain symlinks: '+source);if(stat.isDirectory()){fs.mkdirSync(destination,{recursive:true});for(const name of fs.readdirSync(source).sort())copyTree(path.join(source,name),path.join(destination,name));}else if(stat.isFile())fs.copyFileSync(source,destination);else throw new Error('Unsupported build input.');}
+const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json')));
+for(const name of ['src','data','assets'])copyTree(path.join(root,name),path.join(app,name));
+for(const name of ['package.json','LICENSE','NOTICE.md'])copyTree(path.join(root,name),path.join(app,name));
+fs.mkdirSync(path.join(app,'config'));
+fs.writeFileSync(path.join(app,'config/build-integrity.json'),JSON.stringify({helperSha256:hash(path.join(root,'bin/a2cap.exe'))}));
+await createPackage(app,path.join(payload,'app.asar'));
+if(JSON.parse(extractFile(path.join(payload,'app.asar'),'package.json')).version!==pkg.version)throw new Error('Packaged version mismatch.');
+const headerHash=crypto.createHash('sha256').update(getRawHeader(path.join(payload,'app.asar')).headerString).digest('hex');
+fs.writeFileSync(path.join(payload,'asar-integrity.json'),JSON.stringify([{file:'resources\\app.asar',alg:'sha256',value:headerHash}]));
+fs.writeFileSync(path.join(payload,'app-meta.json'),JSON.stringify({version:pkg.version,asarSha256:hash(path.join(payload,'app.asar')),helperSha256:hash(path.join(root,'bin/a2cap.exe'))}));
+copyTree(path.join(root,'bin'),path.join(payload,'bin'));copyTree(path.join(root,'assets/icon.ico'),path.join(payload,'icon.ico'));
+for(const name of ['LICENSE','NOTICE.md'])copyTree(path.join(root,name),path.join(payload,name));
+console.log(payload);

@@ -1,0 +1,4 @@
+html, body { background: transparent !important; overflow: hidden; }
+#wrap { position: fixed; left: 0; top: 0; transform-origin: 0 0; transform: scale(1); }
+html[data-nomix="1"][data-bars="gradient"] .row .bar { background: linear-gradient(90deg, var(--c62), var(--c22)); }
+html[data-nomix="1"][data-bars="solid"] .row .bar { background: var(--c45); }

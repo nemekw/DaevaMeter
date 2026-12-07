@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-embed="1" data-layer="1">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+  <title>DaevaMeter Stream Overlay</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="overlay.css" />
+  <link rel="stylesheet" href="stream-overlay.css" />
+</head>
+<body>
+  <div id="wrap" hidden>
+    <div class="meter piece" id="meter">
+      <header class="head" id="head">
+        <span class="dot" id="dot"></span>
+        <span class="title" id="title">DaevaMeter</span>
+        <span class="tag" id="bossOnly" hidden>BOSS ONLY</span>
+        <span class="tag scope" id="scopeAll" data-i18n="EVERYONE" hidden>EVERYONE</span>
+        <span class="timer" id="timer"></span>
+        <div class="btns">
+          <button class="ib" id="bCt"></button>
+          <button class="ib" id="bSet"></button>
+          <button class="ib" id="bHistory"></button>
+          <button class="ib" id="bReset"></button>
+          <button class="ib" id="bMore"></button>
+          <button class="ib" id="bClose"></button>
+        </div>
+      </header>
+      <div class="viewing" id="viewing" hidden>
+        <button class="link" id="bLive"></button>
+        <span id="viewingText"></span>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="damage" data-i18n="Damage">Damage</button>
+        <button data-tab="healing" data-i18n="Healing">Healing</button>
+        <button data-tab="taken" data-i18n="Taken">Taken</button>
+      </nav>
+      <div class="boss" id="boss" hidden></div>
+      <div class="cols-viewport" id="colsViewport"><div class="cols" id="cols"></div></div>
+      <main class="rows" id="rows"></main>
+      <div class="empty" id="empty" hidden></div>
+      <div class="notice" id="notice" hidden></div>
+      <div class="grpline" id="grpline" hidden></div>
+      <footer class="foot" id="foot"></footer>
+      <div class="grip" id="grip"></div>
+    </div>
+    <div class="pop" id="pop" hidden></div>
+  </div>
+  <script src="stream-overlay-link.js"></script>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="overlay.js"></script>
+  <script src="stream-overlay.js"></script>
+</body>
+</html>

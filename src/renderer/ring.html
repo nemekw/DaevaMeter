@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: mediastream:" />
+  <title>DaevaMeter — Minimap markers</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; user-select: none; font: 600 12px/1.2 "Segoe UI", system-ui, sans-serif; }
+    svg { position: absolute; inset: 0; display: block; }
+    .mk { stroke: rgba(10, 12, 16, 0.85); stroke-width: 1.6; }
+    .pb { fill: rgba(8, 10, 14, 0.78); stroke: rgba(255, 255, 255, 0.55); stroke-width: 1; }
+    .pet image { opacity: 0.62; }
+    .pet.live image { opacity: 1; }
+    .petring { fill: none; stroke: #fff; stroke-width: 1.6; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)); }
+    .lbl { fill: #fff; stroke: rgba(8, 10, 14, 0.9); stroke-width: 3px; paint-order: stroke; font-size: 12px; }
+    .cube .cbx { fill: rgba(8, 10, 14, 0.85); stroke: #ffcc33; stroke-width: 1.8; }
+    .cube .cglow { fill: none; stroke: #ffcc33; stroke-width: 1.4; opacity: 0.6; animation: cglow 1.6s ease-in-out infinite; }
+    @keyframes cglow { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) { .cube .cglow { animation: none; } }
+    .eye { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <svg id="ring" aria-hidden="true"></svg>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="ring-math.js"></script>
+  <script src="ring-track.js"></script>
+  <script src="ring.js"></script>
+</body>
+</html>

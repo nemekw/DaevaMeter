@@ -1,0 +1,2 @@
+html, body { margin: 0; background: transparent !important; overflow: hidden; }
+iframe { position: fixed; left: 0; top: 0; border: 0; background: transparent; transform-origin: 0 0; color-scheme: normal; }

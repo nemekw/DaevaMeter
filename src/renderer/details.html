@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://assets.playnccdn.com" />
+  <title>DaevaMeter — Details</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body class="page framed details">
+  <header class="topbar">
+    <div class="brand"><img src="../../assets/icon.png" alt=""><b>DaevaMeter</b><span class="ttl" id="winTitle"></span></div>
+    <div class="winctl">
+      <button data-win="min" title="Minimize" data-i18n-title="Minimize" aria-label="Minimize" data-i18n-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5.5h10"/></svg></button>
+      <button data-win="max" id="winMax" title="Maximize" data-i18n-title="Maximize" aria-label="Maximize" data-i18n-label="Maximize"><svg class="i-max" viewBox="0 0 10 10" aria-hidden="true"><rect x="0.5" y="0.5" width="9" height="9"/></svg><svg class="i-restore" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 2.5v-2h7v7h-2"/><rect x="0.5" y="2.5" width="7" height="7"/></svg></button>
+      <button data-win="close" class="x" title="Close" data-i18n-title="Close" aria-label="Close" data-i18n-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></button>
+    </div>
+  </header>
+  <header class="phead">
+    <span class="badge" id="badge"></span>
+    <div class="who">
+      <div class="nm"><span id="name">…</span><span class="srv" id="srv"></span></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <select id="phase" title="Which part of the fight" data-i18n-title="Which part of the fight" hidden></select>
+    <select id="player" title="Switch player" data-i18n-title="Switch player"></select>
+    <button class="btn" id="copy" title="Copy this player's skill summary" data-i18n="Copy">Copy</button>
+  </header>
+  <section class="cards" id="cards"></section>
+  <nav class="ptabs" id="tabs">
+    <button data-t="skills" class="on" data-i18n="Skills">Skills</button>
+    <button data-t="player" data-i18n="Gear" hidden>Gear</button>
+    <button data-t="rotation" data-i18n="Rotation">Rotation</button>
+    <button data-t="timeline" data-i18n="Timeline">Timeline</button>
+    <button data-t="targets" data-i18n="Targets">Targets</button>
+    <button data-t="healing" data-i18n="Healing">Healing</button>
+    <button data-t="taken" data-i18n="Damage taken">Damage taken</button>
+    <button data-t="deaths" data-i18n="Deaths">Deaths</button>
+    <button data-t="log" data-i18n="Hit log">Hit log</button>
+    <button data-t="replay" id="tabReplay" data-i18n="Replay" title="Boss fights inside a dungeon: the fight played back on a map" data-i18n-title="Boss fights inside a dungeon: the fight played back on a map">Replay</button>
+    <button data-t="profile" id="tabProfile" data-i18n="Profile" hidden>Profile</button>
+  </nav>
+  <main class="pbody" id="body"></main>
+  <div class="tip" id="tip" hidden></div>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="winbar.js"></script>
+  <script src="replay.js"></script>
+  <script src="details.js"></script>
+</body>
+</html>

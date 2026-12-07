@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  
+  "about": "AION 2's timed events and bosses, by service. Times are the region's server clock (see servers.json), except where a schedule says UTC. World bosses (field bosses) come back a set time after they're killed.",
+  "tabs": [
+    ["next", "Next up"],
+    ["shugo", "Shugo"],
+    ["dimensions", "Dimensions"],
+    ["world", "World bosses"],
+    ["abyss", "Abyss & war"],
+    ["arena", "Arena"],
+    ["resets", "Resets"]
+  ],
+  "events": [
+    {
+      "id": "shugo-festa", "tab": "shugo", "name": "Shugo Festival", "color": "#e8b04a",
+      "global": {"hourly": [0], "dur": 8, "window": 3},
+      "kr": {"hourly": [0], "dur": 8, "window": 3},
+      "tw": {"hourly": [0], "dur": 8, "window": 3},
+      "about": "A party minigame every hour, 4 to 9 players: Jump Jump, Wraith Evasion, Hidden Lugi, Defend Shugo Merchants and more (which one shows in the in-game Festival menu).",
+      "join": "A Shugo icon with a timer appears next to the minimap: click it and sign up within about 3 minutes. Unlocked by the quest \"Visions in Smoke\"."
+    },
+    {
+      "id": "dimensional-invasion", "tab": "dimensions", "name": "Dimensional Invasion", "color": "#b07cf0",
+      "global": {"hourly": [30], "dur": 13, "window": 3},
+      "kr": {"hourly": [30], "dur": 13, "window": 3},
+      "tw": {"hourly": [30], "dur": 13, "window": 3},
+      "about": "A short PvE defence in your own faction's lands, one of three: Beritra Air Raid, Accursed Sword or Incursion of the Spirits.",
+      "join": "Level 45. Entrances appear in Verteron and Altgard; about 3 minutes to get in, then a 10-minute round."
+    },
+    {
+      "id": "spacetime-rift", "tab": "dimensions", "name": "Spacetime Rift", "color": "#7c9cf0",
+      "global": {"times": ["02:00", "05:00", "08:00", "11:00", "14:00", "17:00", "20:00", "23:00"], "dur": 10, "window": 10},
+      "kr": {"times": ["02:00", "05:00", "08:00", "11:00", "14:00", "17:00", "20:00", "23:00"], "dur": 10, "window": 10},
+      "tw": {"times": ["02:00", "05:00", "08:00", "11:00", "14:00", "17:00", "20:00", "23:00"], "dur": 10, "window": 10},
+      "about": "Rift portals open into the enemy faction's lands for about 10 minutes; inside, you can stay up to an hour for rift quests, Sealed Dungeons, outposts and PvP against the paired server.",
+      "join": "Level 45. Look for the swirl icon on the map (Asmodians go to Verteron, Elyos to Altgard) and enter while it's open."
+    },
+    {
+      "id": "rift-domination", "tab": "dimensions", "name": "Spacetime Rift: Domination", "color": "#5f7fe0",
+      "kr": {"days": [1, 4, 6], "times": ["20:00", "23:00"], "dur": 20, "window": 10},
+      "about": "An attack-and-defence battle over the outposts of one faction's lands, 25 to 500 a side; attackers win by taking 3 outposts. The defending side changes every week.",
+      "join": "Level 50, item level 4,500 and 500k combat power, with the outpost-clearing achievements and an Event Key. Join from the rift portal (10 minutes); the match starts 5 minutes later and lasts 15.",
+      "rewards": "A victory or defeat chest, Merit Medals by rank, Abyss Points, a chance at Potential Amplification Stones."
+    },
+    {
+      "id": "watcher-kaira", "tab": "abyss", "boss": true, "name": "Watcher Kaira", "color": "#e06c6c",
+      "global": {"times": ["01:00", "04:00", "07:00", "10:00", "13:00", "16:00", "19:00", "22:00"], "dur": 30},
+      "kr": {"times": ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"], "dur": 30},
+      "tw": {"times": ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"], "dur": 30},
+      "about": "A level-65 field boss in Chaotic Lower Reshanta, at one of several spots; it leaves 30 minutes after it appears. Both factions can fight it.",
+      "join": "Go to Chaotic Lower Reshanta (the Abyss) before it spawns.",
+      "rewards": "Abyss Points and Medals of Merit by contribution."
+    },
+    {
+      "id": "argo-spirit-king", "tab": "abyss", "boss": true, "name": "Argo, the Spirit King", "color": "#d98a4e", "mapList": {"map": 20, "no": 2001},
+      "global": {"times": ["10:30", "22:30"], "dur": 30},
+      "about": "A level-65 field boss in Chaotic Lower Reshanta, at Siel's Right Wing. Both factions can fight it.",
+      "join": "Go to Chaotic Lower Reshanta (the Abyss) before it spawns."
+    },
+    {
+      "id": "exec-tamasa", "tab": "abyss", "boss": true, "name": "Executor Tamasa", "color": "#d0584e",
+      "global": {"days": [4, 6], "times": ["21:30"], "groups": {"1": ["21:30"], "2": ["21:35"], "3": ["21:40"]}, "dur": 30},
+      "kr": {"days": [3, 6], "groups": {"1": ["21:45"], "2": ["22:15"], "3": ["22:45"]}, "dur": 30},
+      "tw": {"days": [3, 6], "times": ["21:45"], "dur": 30},
+      "about": "A level-65 Executor in Chaotic Lower Reshanta (Reshanta's Root). The three Executors (Tamasa, Argo and Kaira) appear half an hour into the Artifact Siege; both factions contest them, and they leave after about 30 minutes.",
+      "join": "Be in the Lower Abyss (Chaotic Lower Reshanta) when they spawn.",
+      "rewards": "Abyss Points and Silver Medals of Merit, ranked by contribution within your class."
+    },
+    {
+      "id": "exec-argo", "tab": "abyss", "boss": true, "name": "Executor Argo", "color": "#c8644a",
+      "global": {"days": [4, 6], "times": ["21:30"], "groups": {"1": ["21:30"], "2": ["21:35"], "3": ["21:40"]}, "dur": 30},
+      "kr": {"days": [3, 6], "groups": {"1": ["21:45"], "2": ["22:15"], "3": ["22:45"]}, "dur": 30},
+      "tw": {"days": [3, 6], "times": ["21:45"], "dur": 30},
+      "about": "A level-65 Executor in Chaotic Lower Reshanta (Siel's Heart, Archipelago of Siel's Wings). The three Executors (Tamasa, Argo and Kaira) appear half an hour into the Artifact Siege; both factions contest them, and they leave after about 30 minutes.",
+      "join": "Be in the Lower Abyss (Chaotic Lower Reshanta) when they spawn.",
+      "rewards": "Abyss Points and Silver Medals of Merit, ranked by contribution within your class."
+    },
+    {
+      "id": "exec-kaira", "tab": "abyss", "boss": true, "name": "Executor Kaira", "color": "#bf4f5c",
+      "global": {"days": [4, 6], "times": ["21:30"], "groups": {"1": ["21:30"], "2": ["21:35"], "3": ["21:40"]}, "dur": 30},
+      "kr": {"days": [3, 6], "groups": {"1": ["21:45"], "2": ["22:15"], "3": ["22:45"]}, "dur": 30},
+      "tw": {"days": [3, 6], "times": ["21:45"], "dur": 30},
+      "about": "A level-65 Executor in Chaotic Lower Reshanta (Branding Island, Sulfur Tree Island). The three Executors (Tamasa, Argo and Kaira) appear half an hour into the Artifact Siege; both factions contest them, and they leave after about 30 minutes.",
+      "join": "Be in the Lower Abyss (Chaotic Lower Reshanta) when they spawn.",
+      "rewards": "Abyss Points and Silver Medals of Merit, ranked by contribution within your class."
+    },
+    {
+      "id": "exec-dramos", "tab": "abyss", "boss": true, "name": "Executioner Dramos", "color": "#b95a7a",
+      "kr": {"days": [3, 6], "groups": {"1": ["21:45"], "2": ["22:15"], "3": ["22:45"]}, "dur": 30},
+      "tw": {"days": [3, 6], "times": ["21:45"], "dur": 30},
+      "about": "A level-80 boss in Chaotic Middle Reshanta that appears with the Lower layer's Executors after the Artifact Siege (Korea and Taiwan; not in the Global game yet). Both factions contest it; it leaves after about 30 minutes.",
+      "join": "Be in the Middle Abyss (Chaotic Middle Reshanta) when it spawns.",
+      "rewards": "Abyss Points and Silver Medals of Merit, ranked by contribution within your class."
+    },
+    {
+      "id": "exec-marakha", "tab": "abyss", "boss": true, "name": "Ravager Marakha", "color": "#a85f8c",
+      "kr": {"days": [3, 6], "groups": {"1": ["21:45"], "2": ["22:15"], "3": ["22:45"]}, "dur": 30},
+      "tw": {"days": [3, 6], "times": ["21:45"], "dur": 30},
+      "about": "A level-80 boss in Chaotic Middle Reshanta that appears with the Lower layer's Executors after the Artifact Siege (Korea and Taiwan; not in the Global game yet). Both factions contest it; it leaves after about 30 minutes.",
+      "join": "Be in the Middle Abyss (Chaotic Middle Reshanta) when it spawns.",
+      "rewards": "Abyss Points and Silver Medals of Merit, ranked by contribution within your class."
+    },
+    {
+      "id": "exec-ducal", "tab": "abyss", "boss": true, "name": "Turncoat Ducal", "color": "#9c5a9a",
+      "kr": {"days": [3, 6], "groups": {"1": ["21:45"], "2": ["22:15"], "3": ["22:45"]}, "dur": 30},
+      "tw": {"days": [3, 6], "times": ["21:45"], "dur": 30},
+      "about": "A level-80 boss in Chaotic Middle Reshanta that appears with the Lower layer's Executors after the Artifact Siege (Korea and Taiwan; not in the Global game yet). Both factions contest it; it leaves after about 30 minutes.",
+      "join": "Be in the Middle Abyss (Chaotic Middle Reshanta) when it spawns.",
+      "rewards": "Abyss Points and Silver Medals of Merit, ranked by contribution within your class."
+    },
+    {
+      "id": "nahma", "tab": "abyss", "boss": true, "name": "Guardian Lord Nahma", "color": "#c95da8",
+      "global": {"days": [5, 0], "times": ["21:00"], "groups": {"1": ["21:00"], "2": ["21:05"], "3": ["21:10"]}, "dur": 30},
+      "kr": {"days": [5, 0], "groups": {"1": ["22:00"], "2": ["22:30"], "3": ["23:00"]}, "dur": 30},
+      "tw": {"days": [5, 0], "times": ["22:00"], "dur": 30},
+      "about": "A scheduled guardian boss in the Lower Abyss (level 65), at Reshanta's Root, Shade Island or Lonely Island; both factions contest it, and it leaves after about 30 minutes.",
+      "join": "Lower layer: Reshanta's Root, Shade Island or Lonely Island.",
+      "rewards": "Abyss Points and medals by contribution."
+    },
+    {
+      "id": "nahma-enraged", "tab": "abyss", "boss": true, "name": "Enraged Guardian Lord Nahma", "color": "#b5509a",
+      "kr": {"days": [5, 0], "groups": {"1": ["22:00"], "2": ["22:30"], "3": ["23:00"]}, "dur": 30},
+      "tw": {"days": [5, 0], "times": ["22:00"], "dur": 30},
+      "about": "Guardian Lord Nahma's level-80 form in Chaotic Middle Reshanta, at the same time as the Lower layer's (Korea and Taiwan; not in the Global game yet). Both factions contest it.",
+      "join": "Be in the Middle Abyss (Chaotic Middle Reshanta) when it spawns.",
+      "rewards": "Abyss Points and medals by contribution."
+    },
+    {
+      "id": "artifact-siege", "tab": "abyss", "name": "Artifact Siege", "color": "#e0884a", "siege": 1001,
+      "global": {"days": [4, 6], "times": ["21:00"], "groups": {"1": ["21:00"], "2": ["21:05"], "3": ["21:10"]}, "dur": 30},
+      "kr": {"days": [3, 6], "groups": {"1": ["21:20"], "2": ["21:50"], "3": ["22:20"]}, "dur": 30},
+      "tw": {"days": [3, 6], "times": ["21:30"], "dur": 30},
+      "about": "Dimensional Cores spawn at the Abyss artifacts; the faction that lands the last hit on a Core takes that artifact until the next siege. Each artifact held gives your faction +2.5% Abyss Points.",
+      "join": "Level 45, item level 1,000, in Chaotic Lower Reshanta (the Abyss).",
+      "rewards": "Abyss Points by contribution for the winning faction; an Abyss Corridor opens at each held artifact for 5 minutes afterwards (Kinah and Abyss Points outside the weekly cap)."
+    },
+    {
+      "id": "abyss-rift-zone", "tab": "abyss", "name": "Abyss Rift Zone", "color": "#d06a3a",
+      "kr": {"days": [2, 4], "times": ["22:00"], "dur": 35, "window": 5},
+      "about": "A 400-against-400 cross-server war: bosses spawn over time and the race that lands each final blow scores; the total decides the winner.",
+      "join": "Level 45 and item level 3,000. Enter through the Abyss window during the 5-minute preparation.",
+      "rewards": "Win, draw or loss chests by contribution; Abyss Points and Medals of Merit."
+    },
+    {
+      "id": "arena-of-tactics", "tab": "arena", "name": "Arena of Tactics", "color": "#4fb38a",
+      "global": {"times": ["11:00", "19:00"], "durs": [180, 120]},
+      "kr": {"times": ["11:00", "20:00"], "durs": [180, 120]},
+      "about": "10 against 10 in the Odyle Shard Cradle: push the Shard Catalyst into the enemy camp, or furthest when the 10 minutes are up. Open only in these windows (the 1v1 and 5v5 arenas are always open).",
+      "join": "Level 45, from the arena menu while it's open.",
+      "rewards": "1,000 Abyss Points and a Silver Medal of Merit per match, 3,000 and 2 medals per win (weekly caps)."
+    },
+    {
+      "id": "daily-reset", "tab": "resets", "name": "Daily reset", "color": "#8a94a8",
+      "global": {"tz": "UTC", "times": ["07:00"], "dur": 0},
+      "kr": {"times": ["05:00"], "dur": 0},
+      "tw": {"times": ["05:00"], "dur": 0},
+      "about": "Duty Missions, Nightmare attempts, Shugo and Dimensional Invasion reward keys and attendance refill. On Global it's the same moment in every region (07:00 UTC).",
+      "join": "",
+      "rewards": ""
+    },
+    {
+      "id": "weekly-reset", "tab": "resets", "name": "Weekly reset", "color": "#9aa3b3",
+      "global": {"tz": "UTC", "days": [3], "times": ["07:00"], "dur": 0},
+      "kr": {"days": [3], "times": ["05:00"], "dur": 0},
+      "tw": {"days": [3], "times": ["05:00"], "dur": 0},
+      "about": "Sanctuary raids, Ascension Trial, Expedition and Transcendence weekly counts, Abyss time (7 hours per layer) and the weekly Abyss Point caps reset.",
+      "join": "",
+      "rewards": ""
+    }
+  ],
+  "lands": {
+    "verteron": {"name": "Verteron", "faction": "Elyos", "color": "#5fc2a6", "map": 1010},
+    "altgard": {"name": "Altgard", "faction": "Asmodian", "color": "#a98be8", "map": 1110},
+    "lower-reshanta": {"name": "Chaotic Lower Reshanta", "color": "#c8644a", "map": 20}
+  },
+  "worldBosses": {
+    "about": "Level 45-51 field bosses in Verteron (Elyos lands) and Altgard (Asmodian lands). Each comes back a set time after it's killed.",
+    "join": "",
+    "rewards": "",
+    "maintenance": {
+      "about": "When the weekly maintenance starts, by service, on its own clock: every field boss is up when the servers come back, whatever its timer said. How long it lasts changes: only its start is here. Global: Tuesday 23:30 Pacific time in every region. Korea's and Taiwan's: not known.",
+      "global": {"tz": "America/Los_Angeles", "days": [2], "times": ["23:30"]}
+    },
+    "list": [
+      {"code": 2100050, "name": "Kernon of the West", "level": 45, "land": "verteron", "area": "Cantas Valley", "respawn": {"global": 30, "kr": 60, "tw": 60}},
+      {"code": 2100003, "name": "Neikel of the East", "level": 45, "land": "verteron", "area": "Cantas Valley", "respawn": {"global": 30, "kr": 60, "tw": 60}},
+      {"code": 2100040, "name": "Rotten Kutar", "level": 45, "land": "verteron", "area": "Elun River Swamp", "respawn": {"global": 30, "kr": 60, "tw": 60}},
+      {"code": 2100141, "name": "Blooming Korin", "level": 45, "land": "verteron", "area": "Elun River Midstream", "respawn": {"global": 60, "kr": 120, "tw": 120}},
+      {"code": 2100079, "name": "Bodyguard Teegant", "level": 45, "land": "verteron", "area": "Fortress Ruins", "respawn": {"global": 90, "kr": 180, "tw": 180}},
+      {"code": 2100076, "name": "Kusan the Mad Gladiator", "level": 45, "land": "verteron", "area": "Fortress Ruins", "respawn": {"global": 120, "kr": 240, "tw": 240}},
+      {"code": 2100077, "name": "Ritualist Garshim", "level": 45, "land": "verteron", "area": "Fortress Ruins", "respawn": {"global": 120, "kr": 240, "tw": 240}},
+      {"code": 2100178, "name": "Bloodfang Pnyn", "level": 45, "land": "verteron", "area": "Tolbas Forest", "respawn": {"global": 180, "kr": 360, "tw": 360}},
+      {"code": 2100177, "name": "Furious Saursus", "level": 45, "land": "verteron", "area": "Tolbas Forest", "respawn": {"global": 180, "kr": 360, "tw": 360}},
+      {"code": 2100988, "name": "Scholar Aulla", "level": 45, "land": "verteron", "area": "Aulau Village", "respawn": {"global": 120, "kr": 240, "tw": 240}},
+      {"code": 2100991, "name": "Chaser Taulo", "level": 45, "land": "verteron", "area": "Aulau Village", "respawn": {"global": 120, "kr": 240, "tw": 240}},
+      {"code": 2100989, "name": "Forest Warrior Aullamu", "level": 45, "land": "verteron", "area": "Aulau Village", "respawn": {"global": 240, "kr": 480, "tw": 480}},
+      {"code": 2100582, "name": "Heretic Layla", "level": 45, "land": "verteron", "area": "Artamia Plateau", "respawn": {"global": 180, "kr": 360, "tw": 360}},
+      {"code": 2100617, "name": "Black Tentacle Lawa", "level": 45, "land": "verteron", "area": "Artamia Gorge", "respawn": {"global": 240, "kr": 480, "tw": 480}},
+      {"code": 2100708, "name": "Centurion Demiros", "level": 45, "land": "verteron", "area": "Artamia Plateau", "respawn": {"global": 240, "kr": 480, "tw": 480}},
+      {"code": 2100718, "name": "Divine Ansas", "level": 45, "land": "verteron", "area": "Artamia Plateau", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2100876, "name": "Harvest Manager Moshav", "level": 45, "land": "verteron", "area": "Drana Plantation", "respawn": {"global": 180, "kr": 360, "tw": 360}},
+      {"code": 2100877, "name": "Sentinel K'nash", "level": 45, "land": "verteron", "area": "Drana Plantation", "respawn": {"global": 240, "kr": 480, "tw": 480}},
+      {"code": 2101016, "name": "Researcher Setram", "level": 45, "land": "verteron", "area": "Nahid Legion Fortress", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2100661, "name": "Phantasm Kasia", "level": 45, "land": "verteron", "area": "Garden of the Illusion God", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2101120, "name": "Silent Dartan", "level": 48, "land": "verteron", "area": "Artamia Plateau South", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2101122, "name": "Soul Ruler Kashapa", "level": 48, "land": "verteron", "area": "Artamia Plateau East", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2101131, "name": "High Commander Lagta", "level": 48, "land": "verteron", "area": "Red Forest", "respawn": {"global": 720, "kr": 1440, "tw": 1440}},
+      {"code": 2101074, "name": "Eternal Gartua", "level": 51, "land": "verteron", "area": "Isle of Eternity", "respawn": {"global": 720, "kr": 1440, "tw": 1440}},
+      {"code": 2400017, "name": "Melted Danar", "level": 45, "land": "altgard", "area": "Dredgion Crash Site", "respawn": {"global": 30, "kr": 60, "tw": 60}},
+      {"code": 2400074, "name": "Black Warrior Aed", "level": 45, "land": "altgard", "area": "Nameless Graveyard", "respawn": {"global": 30, "kr": 60, "tw": 60}},
+      {"code": 2400140, "name": "Faithful Rajit", "level": 45, "land": "altgard", "area": "Sanctuary Watch Post", "respawn": {"global": 30, "kr": 60, "tw": 60}},
+      {"code": 2400141, "name": "Berserker Vargor", "level": 45, "land": "altgard", "area": "Sanctuary Watch Post", "respawn": {"global": 60, "kr": 120, "tw": 120}},
+      {"code": 2400223, "name": "Blood Warrior Lannar", "level": 45, "land": "altgard", "area": "Moslan Forest", "respawn": {"global": 90, "kr": 180, "tw": 180}},
+      {"code": 2400212, "name": "Predator Garsan", "level": 45, "land": "altgard", "area": "Moslan Forest", "respawn": {"global": 120, "kr": 240, "tw": 240}},
+      {"code": 2400274, "name": "Deceiver Trid", "level": 45, "land": "altgard", "area": "Urtumheim", "respawn": {"global": 120, "kr": 240, "tw": 240}},
+      {"code": 2400335, "name": "Blue Wave Kelpina", "level": 45, "land": "altgard", "area": "Forest of Purification", "respawn": {"global": 120, "kr": 240, "tw": 240}},
+      {"code": 2400358, "name": "Advisor Resana", "level": 45, "land": "altgard", "area": "Dranactus", "respawn": {"global": 180, "kr": 360, "tw": 360}},
+      {"code": 2400353, "name": "High Overseer Nutah", "level": 45, "land": "altgard", "area": "Dranactus", "respawn": {"global": 120, "kr": 240, "tw": 240}},
+      {"code": 2400419, "name": "Special Operations Leader Linx", "level": 45, "land": "altgard", "area": "Basfelt Ruins", "respawn": {"global": 180, "kr": 360, "tw": 360}},
+      {"code": 2400424, "name": "Desecrator Newbold", "level": 45, "land": "altgard", "area": "Basfelt Ruins", "respawn": {"global": 240, "kr": 480, "tw": 480}},
+      {"code": 2400425, "name": "Specter Archon Axios", "level": 45, "land": "altgard", "area": "Basfelt Ruins", "respawn": {"global": 240, "kr": 480, "tw": 480}},
+      {"code": 2400474, "name": "Addicted Hardirun", "level": 45, "land": "altgard", "area": "Pafnite Burial Ground", "respawn": {"global": 180, "kr": 360, "tw": 360}},
+      {"code": 2400504, "name": "Executioner Barthien", "level": 45, "land": "altgard", "area": "Gribade Canyon West", "respawn": {"global": 240, "kr": 480, "tw": 480}},
+      {"code": 2400593, "name": "Drakan Battalion Weapon Guruta", "level": 45, "land": "altgard", "area": "Gribade Canyon East", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2400607, "name": "Veteran Shujakan", "level": 45, "land": "altgard", "area": "Black Claw Village", "respawn": {"global": 180, "kr": 360, "tw": 360}},
+      {"code": 2400608, "name": "Visionary Karuka", "level": 45, "land": "altgard", "area": "Black Claw Village", "respawn": {"global": 240, "kr": 480, "tw": 480}},
+      {"code": 2400659, "name": "Dark Shadow Vishwada", "level": 45, "land": "altgard", "area": "Ragta Fortress", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2400709, "name": "Sharp Shylak", "level": 45, "land": "altgard", "area": "Impetusium Plaza", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2400855, "name": "Silent Dartan", "level": 48, "land": "altgard", "area": "Forest of Purification", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2400854, "name": "Soul Ruler Kashapa", "level": 48, "land": "altgard", "area": "Pafnite Burial Ground", "respawn": {"global": 360, "kr": 720, "tw": 720}},
+      {"code": 2400853, "name": "High Commander Lagta", "level": 48, "land": "altgard", "area": "Ragta Fortress", "respawn": {"global": 720, "kr": 1440, "tw": 1440}},
+      {"code": 2400800, "name": "Immortal Gartua", "level": 51, "land": "altgard", "area": "Isle of Immortality", "respawn": {"global": 720, "kr": 1440, "tw": 1440}}
+    ]
+  }
+}

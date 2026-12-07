@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>DaevaMeter — HUD editor</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="page.css" />
+  <style>
+    html, body { background: transparent; height: 100%; margin: 0; padding: 0; overflow: hidden; user-select: none; }
+    body { font: 400 13px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--fg); -webkit-font-smoothing: antialiased; cursor: default; }
+    #grid { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #guides i { position: fixed; background: var(--accent); opacity: 0.9; pointer-events: none; }
+    #guides i.v { top: 0; bottom: 0; width: 1px; }
+    #guides i.h { left: 0; right: 0; height: 1px; }
+
+    .box { position: fixed; border: 1px solid color-mix(in srgb, var(--accent) 75%, transparent); border-radius: 3px; cursor: move; }
+    .box:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+    .box.sel { border: 2px solid var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); }
+    .box .tag { position: absolute; left: -1px; bottom: 100%; margin-bottom: 3px; display: flex; gap: 6px; align-items: baseline; padding: 1px 7px 2px; border-radius: 4px; background: rgba(12, 14, 19, 0.92); border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); color: #e9ecf2; font-size: 11px; white-space: nowrap; pointer-events: none; }
+    .box .tag small { color: #9aa3b3; font-size: 10px; font-variant-numeric: tabular-nums; }
+    .box.sel .tag { background: var(--accent); border-color: var(--accent); color: var(--acc-fg, #0b1020); font-weight: 600; }
+    .box.sel .tag small { color: var(--acc-fg, #0b1020); opacity: 0.75; }
+    .box.low .tag { bottom: auto; top: 2px; left: 2px; margin: 0; }
+    .box .hd { position: absolute; width: 9px; height: 9px; background: #fff; border: 1px solid var(--accent); border-radius: 2px; display: none; }
+    .box.sel .hd, .box:hover .hd { display: block; }
+    .hd.n { left: 50%; top: -5px; margin-left: -5px; cursor: ns-resize; }
+    .hd.s { left: 50%; bottom: -5px; margin-left: -5px; cursor: ns-resize; }
+    .hd.e { top: 50%; right: -5px; margin-top: -5px; cursor: ew-resize; }
+    .hd.w { top: 50%; left: -5px; margin-top: -5px; cursor: ew-resize; }
+    .hd.nw { left: -5px; top: -5px; cursor: nwse-resize; }
+    .hd.se { right: -5px; bottom: -5px; cursor: nwse-resize; }
+    .hd.ne { right: -5px; top: -5px; cursor: nesw-resize; }
+    .hd.sw { left: -5px; bottom: -5px; cursor: nesw-resize; }
+    .box[data-id="ring"]::before, .box[data-id="ring"]::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--accent); pointer-events: none; }
+    .box[data-id="ring"]::before { width: 17px; height: 1px; margin: 0 0 0 -8px; }
+    .box[data-id="ring"]::after { width: 1px; height: 17px; margin: -8px 0 0 0; }
+
+    :root[data-theme="site"] .panel { background: var(--win); }
+    .panel { position: fixed; z-index: 10000; width: 360px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; background: rgb(var(--bg-rgb)); border: 1px solid var(--edge); border-radius: var(--r-win); overflow: hidden; box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6); cursor: default; }
+    .head { display: flex; align-items: center; gap: 8px; padding: 9px 8px 8px 12px; border-bottom: 1px solid var(--line); cursor: move; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent); }
+    .head b { font-weight: 600; font-size: 14px; }
+    .head small { flex: 1; min-width: 0; color: var(--sub); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .head button { width: 24px; height: 22px; padding: 0; border: 0; border-radius: var(--r-ctl); background: none; color: var(--sub); font-size: 14px; line-height: 1; cursor: pointer; }
+    .head button:hover { background: var(--track); color: var(--fg); }
+    .note { padding: 6px 12px; font-size: 12px; color: var(--sub); border-bottom: 1px solid var(--line); }
+    .tools { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .tools > span { color: var(--sub); font-size: 12px; }
+    .tools .gap { flex: 1; }
+    .items { overflow: auto; flex: 1; min-height: 0; }
+    .items::-webkit-scrollbar { width: 8px; }
+    .items::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+    .panel.folded .tools, .panel.folded .items, .panel.folded .note, .panel.folded .shownhead, .panel.folded .far { display: none; }
+    .it { border-bottom: 1px solid var(--line); }
+    .it > .top { display: flex; align-items: center; gap: 8px; padding: 7px 10px 7px 12px; cursor: pointer; }
+    .it > .top:hover { background: var(--track); }
+    .it > .top input { width: 16px; height: 16px; margin: 0; cursor: pointer; flex: none; }
+    .it > .top b { font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .it > .top i { color: var(--sub); font-style: normal; font-size: 11px; width: 10px; }
+    .pills[data-pl="events.toastPlace"] { display: grid; grid-template-columns: 1fr 1fr; }
+    .pills[data-pl="events.toastPlace"] > button { margin: -1px 0 0 -1px; border-radius: 0; }
+    .pills[data-pl="events.toastPlace"] > button:nth-child(1) { margin: 0; border-radius: var(--r-ctl) 0 0 0; }
+    .pills[data-pl="events.toastPlace"] > button:nth-child(2) { margin-top: 0; border-radius: 0 var(--r-ctl) 0 0; }
+    .pills[data-pl="events.toastPlace"] > button:nth-child(3) { margin-left: 0; border-radius: 0 0 0 var(--r-ctl); }
+    .pills[data-pl="events.toastPlace"] > button:nth-child(4) { border-radius: 0 0 var(--r-ctl) 0; }
+    .it > .top .opn { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .it > .top .opn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+    .it.off > .top b { color: var(--sub); }
+    .it.sel > .top { box-shadow: inset 2px 0 0 var(--accent); }
+    .it.open > .top { background: var(--sel); }
+    .set { padding: 6px 12px 10px; display: grid; gap: 7px; }
+    .set .sub { margin: 6px 0 -1px; padding-top: 7px; border-top: 1px solid var(--line); color: var(--fg); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+    .set .sub:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .set .more { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+    .set .more .mh { display: flex; align-items: center; gap: 6px; padding: 2px 0; border: 0; background: none; color: var(--sub); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+    .set .more .mh:hover { color: var(--fg); }
+    .set .more .mh i { font-style: normal; width: 10px; }
+    .set .more .mb { display: grid; gap: 7px; margin-top: 7px; }
+    .set .more:not(.open) .mb { display: none; }
+    .far { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    .farbtns { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 12px 0; }
+    .shownhead { padding: 6px 12px 2px; color: var(--sub); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+    .r > span { color: var(--sub); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .r .c { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+    .r output { min-width: 3.4em; text-align: right; color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .r.wide { grid-template-columns: 1fr; gap: 4px; }
+    .r.wide .c { justify-content: flex-start; flex-wrap: wrap; }
+    .r.hint > span { white-space: normal; }
+    input[type="range"] { width: 140px; margin: 0; }
+    .pills > button { padding: 3px 9px; font-size: 12px; }
+    .pills button.some { border-color: var(--accent); color: var(--fg); }
+    .pos button:hover { border-color: var(--edge); }
+    .pos { display: grid; grid-template-columns: repeat(3, 26px); grid-template-rows: repeat(3, 16px); gap: 3px; }
+    .pos button { border-radius: max(2px, calc(var(--r-ctl) - 1px)); background: var(--track); border: 1px solid var(--line); padding: 0; font-size: 10px; line-height: 1; cursor: pointer; }
+    .pos button.on { background: var(--accent); border-color: transparent; color: var(--acc-fg, #0b1020); }
+    .btn.small { padding: 2px 10px; font-size: 12px; }
+    .foot { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-top: 1px solid var(--line); }
+    .foot .gap { flex: 1; }
+    .foot .btn { min-width: 76px; }
+    .ask { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-top: 1px solid var(--line); background: color-mix(in srgb, #f5b942 12%, transparent); }
+    .ask span { flex: 1; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <canvas id="grid"></canvas>
+  <div id="boxes"></div>
+  <div id="guides"></div>
+  <div class="panel" id="panel">
+    <header class="head" id="phead">
+      <b data-i18n="Edit HUD layout">Edit HUD layout</b>
+      <small data-i18n="Drag to move · handles resize">Drag to move · handles resize</small>
+      <button id="fold" title="Fold" data-i18n-title="Fold" aria-label="Fold" data-i18n-label="Fold">–</button>
+    </header>
+    <div class="note" id="note" hidden></div>
+    <div class="tools">
+      <span data-i18n="Snap">Snap</span>
+      <div class="pills" id="snap"><button data-v="1" data-i18n="On">On</button><button data-v="0" data-i18n="Off">Off</button></div>
+      <span class="gap"></span>
+      <span data-i18n="Grid">Grid</span>
+      <div class="pills" id="gridPick"><button data-v="0" data-i18n="None">None</button><button data-v="8">8</button><button data-v="16">16</button><button data-v="32">32</button></div>
+    </div>
+    <div class="far" id="far" hidden><div class="shownhead" data-i18n="Bring here from another screen">Bring here from another screen</div><div class="farbtns" id="farBtns"></div></div>
+    <div class="shownhead" data-i18n="Shown">Shown</div>
+    <div class="items" id="items"></div>
+    <div class="ask" id="ask" hidden>
+      <span data-i18n="Discard your changes?">Discard your changes?</span>
+      <button class="btn small" id="askNo" data-i18n="Keep editing">Keep editing</button>
+      <button class="btn small" id="askYes" data-i18n="Discard">Discard</button>
+    </div>
+    <footer class="foot">
+      <button class="btn" id="resetAll" data-i18n="Reset all">Reset all</button>
+      <span class="gap"></span>
+      <button class="btn" id="cancel" data-i18n="Cancel">Cancel</button>
+      <button class="btn pri" id="done" data-i18n="Save">Save</button>
+    </footer>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="hud.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  
+  "objects": {
+    "1200039": { "name": "Hidden cube", "kind": "cube" },
+    "1301199": { "name": "Hidden cube", "kind": "cube" },
+    "1301464": { "name": "Large hidden cube", "kind": "cube", "big": true },
+    "1301465": { "name": "Large hidden cube", "kind": "cube", "big": true },
+    "1301466": { "name": "Large hidden cube", "kind": "cube", "big": true },
+    "1500000": { "name": "Odyle", "kind": "node", "type": "Odyle", "faction": "Elyos", "icon": "icon_item_gather_od_l_lv2_02a" },
+    "1500004": { "name": "Orichalcum", "kind": "node", "type": "Ore", "faction": "Elyos", "icon": "icon_item_gather_ore_a_c_002" },
+    "1500012": { "name": "Yggdrasil", "kind": "node", "type": "Log", "faction": "Elyos", "icon": "icon_item_gather_wood_a_c_001" },
+    "1500020": { "name": "Sapphire", "kind": "node", "type": "Gem", "faction": "Elyos", "icon": "icon_item_gather_gemstone_a_c_002" },
+    "1500021": { "name": "Diamond", "kind": "node", "type": "Gem", "faction": "Elyos", "icon": "icon_item_gather_gemstone_a_c_003" },
+    "1500022": { "name": "Ruby", "kind": "node", "type": "Gem", "faction": "Elyos", "icon": "icon_item_gather_gemstone_a_c_004" },
+    "1500032": { "name": "Aria", "kind": "node", "type": "Herb", "faction": "Elyos", "icon": "icon_item_gather_herb_l_c_001" },
+    "1500033": { "name": "Targena", "kind": "node", "type": "Herb", "faction": "Elyos", "icon": "icon_item_gather_herb_d_c_002" },
+    "1500040": { "name": "Mela", "kind": "node", "type": "Fruit", "faction": "Elyos", "icon": "icon_item_gather_food_d_c_003" },
+    "1500041": { "name": "Coriolus", "kind": "node", "type": "Vegetable", "faction": "Elyos", "icon": "icon_item_gather_food_l_c_001" },
+    "1500042": { "name": "Inina", "kind": "node", "type": "Aquatic Life", "faction": "Elyos", "icon": "icon_gather_food_l_lv1_01c" },
+    "1500043": { "name": "Cypri", "kind": "node", "type": "Aquatic Life", "faction": "Elyos", "icon": "icon_item_gather_food_l_c_006" },
+    "1500045": { "name": "Kukuru", "kind": "node", "type": "Vegetable", "faction": "Elyos", "icon": "icon_gather_fruit_l_lv2_01a" },
+    "1500061": { "name": "Cypri", "kind": "node", "type": "Aquatic Life", "faction": "Elyos", "icon": "icon_item_gather_food_l_c_006" },
+    "1550000": { "name": "Odyle", "kind": "node", "type": "Odyle", "faction": "Asmodians", "icon": "icon_item_gather_od_l_lv2_02a" },
+    "1550004": { "name": "Orichalcum", "kind": "node", "type": "Ore", "faction": "Asmodians", "icon": "icon_item_gather_ore_a_c_002" },
+    "1550012": { "name": "Asvata", "kind": "node", "type": "Log", "faction": "Asmodians", "icon": "icon_item_gather_wood_a_c_001" },
+    "1550020": { "name": "Sapphire", "kind": "node", "type": "Gem", "faction": "Asmodians", "icon": "icon_item_gather_gemstone_a_c_002" },
+    "1550021": { "name": "Diamond", "kind": "node", "type": "Gem", "faction": "Asmodians", "icon": "icon_item_gather_gemstone_a_c_003" },
+    "1550022": { "name": "Ruby", "kind": "node", "type": "Gem", "faction": "Asmodians", "icon": "icon_item_gather_gemstone_a_c_004" },
+    "1550032": { "name": "Azpha", "kind": "node", "type": "Herb", "faction": "Asmodians", "icon": "icon_item_gather_herb_d_c_001" },
+    "1550033": { "name": "Calendula", "kind": "node", "type": "Herb", "faction": "Asmodians", "icon": "icon_item_gather_herb_d_c_002" },
+    "1550040": { "name": "Raydam", "kind": "node", "type": "Fruit", "faction": "Asmodians", "icon": "icon_item_gather_food_l_c_003" },
+    "1550041": { "name": "Morfa", "kind": "node", "type": "Vegetable", "faction": "Asmodians", "icon": "icon_item_gather_food_l_c_001" },
+    "1550042": { "name": "Conide", "kind": "node", "type": "Aquatic Life", "faction": "Asmodians", "icon": "icon_gather_food_l_lv1_01c" },
+    "1550043": { "name": "Pujery", "kind": "node", "type": "Aquatic Life", "faction": "Asmodians", "icon": "icon_item_gather_food_l_c_006" },
+    "1550045": { "name": "Ohkra", "kind": "node", "type": "Vegetable", "faction": "Asmodians", "icon": "icon_gather_fruit_l_lv2_01a" },
+    "1590001": { "name": "Odyle", "kind": "node", "type": "Odyle", "faction": "", "where": "Abyss", "icon": "icon_item_gather_od_l_lv2_02a" }
+  }
+}
