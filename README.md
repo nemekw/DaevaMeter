@@ -1,9 +1,12 @@
 # DaevaMeter
 
-[![Download](https://img.shields.io/badge/Download-latest%20release-2ea44f?style=flat-square)](https://github.com/nemekw/DaevaMeter/releases/latest)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)](LICENSE)
+<h1 align="center">DaevaMeter</h1>
 
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/4TaQcZjJkr)
+<p align="center">
+  <a href="https://github.com/nemekw/DaevaMeter/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/nemekw/DaevaMeter?style=for-the-badge&label=Download&logo=windows&logoColor=white&labelColor=1f2328&color=2ea44f"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/nemekw/DaevaMeter?style=for-the-badge&logo=gnu&logoColor=white&labelColor=1f2328&color=3b82f6"></a>
+  <a href="https://discord.com/invite/4TaQcZjJkr"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=1f2328"></a>
+</p>
 
 DaevaMeter is an open-source DPS and healing meter for AION 2 on Windows. The overlay shows your party’s damage, healing and damage taken during a fight. Select a player to see which skills they used and what happened in the moments before a death.
 
