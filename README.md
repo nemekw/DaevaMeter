@@ -21,7 +21,7 @@ To update, run the installer from the newer release.
 - **Boss bar**: the boss's HP, time to kill, frenzy timer and stagger.
 - **Fight history**: your earlier fights, kept on your PC.
 - **Player details**: click a player to see their skills, a damage timeline, every hit, what led to each death, and a replay of dungeon boss fights on a map. The Profile tab shows the player's public character page from NC.
-- **Boss casts tracker**: the boss's next attacks, who they target and when they land, with a warning for lethal casts and stagger checks.
+- **Boss casts tracker/Combat assist**: the boss's next attacks, who they target and when they land, with a warning for lethal casts and stagger checks.
 - **Alerts**: low HP for you and your party, Eternal Ludra's and Thamon's colours, party invites, party finder requests, friend requests and ready checks, each with an optional sound.
 - **Event tracker**: Shugo Festival, Dimensional Invasion, Spacetime Rifts, world bosses, Artifact Siege, Arena of Tactics and the daily and weekly resets in your local time, with reminders.
 - **Interactive map**: the game's zones, the Abyss and dungeons, with pets, bosses, gathering nodes, hidden cubes and more, following your character.
