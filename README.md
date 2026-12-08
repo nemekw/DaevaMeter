@@ -17,7 +17,7 @@ DaevaMeter is an open-source DPS and healing meter for AION 2 on Windows. The ov
 2. Run the installer. It offers to install [Npcap](https://npcap.com/) if it’s missing. The installer is unsigned, so Windows SmartScreen may show an unknown-publisher warning.
 3. Open DaevaMeter and start AION 2. The meter appears over the game.
 
-To update, run the installer from the newer release.
+  To update, run the installer from the newer release.
 
 ## Features
 
