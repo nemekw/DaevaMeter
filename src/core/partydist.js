@@ -105,4 +105,4 @@ class PartyDist {
   }
 }
 
-module.exports = { PartyDist };
+module.exports = { PartyDist, ABYSS_MAPS };

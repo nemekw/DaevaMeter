@@ -1,7 +1,7 @@
 {
   "name": "daevameter",
   "productName": "DaevaMeter",
-  "version": "2.5.10",
+  "version": "2.5.11",
   "description": "DaevaMeter - DPS, healing and boss mechanics meter for AION 2",
   "main": "src/main/main.js",
   "license": "GPL-3.0-or-later",
