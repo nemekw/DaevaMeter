@@ -828,8 +828,14 @@ func watchClicks(out *output) {
 			r, _, _ := procGetAsyncKeyState.Call(b.vk)
 			held[i] = r&0x8000 != 0
 		}
-		for _, i := range w.step(held) {
+		pressed, released := w.stepBoth(held)
+		for _, i := range pressed {
 			out.sendJSON(msgClick, map[string]any{"button": buttons[i].name})
+		}
+		for _, i := range released {
+			if buttons[i].name == "left" {
+				out.sendJSON(msgClick, map[string]any{"button": "left", "up": true})
+			}
 		}
 		time.Sleep(15 * time.Millisecond)
 	}

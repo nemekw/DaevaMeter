@@ -55,7 +55,9 @@
   function onBuyEnd(x, y, w, h, fit) {
     if (bad(x, y, w, h)) return false;
     const p = fromMiddle(x, y, w, h, fitOf(fit));
-    return inBox(p, BUY) || inBox(p, BUY_CLOSE);
+    if (inBox(p, BUY_CLOSE)) return 'close';
+    if (inBox(p, BUY)) return p[0] < 0 ? 'cancel' : 'buy';
+    return '';
   }
   function onCardView(x, y, w, h, fit) {
     if (bad(x, y, w, h)) return 0;
