@@ -4492,12 +4492,45 @@ function shopViewStart(back) {
   clearTimeout(shop.timer); shop.timer = null; shop.end.pause();
   if (back === 'buy') noteLog('pet shop: preview open (from the buy window)');
   syncPetShop();
+  shopViewCheck();
 }
-function shopViewEnd() {
+const SHOP_VIEW_FIRST_MS = 1000;
+const SHOP_VIEW_EVERY_MS = 1500;
+const SHOP_VIEW_SLOW_AFTER_MS = 9000;
+const SHOP_VIEW_SLOW_MS = 5000;
+const SHOP_VIEW_FOR_MS = 60000;
+function shopViewCheck() {
+  if (!shopCanLook()) return;
+  const v = shop.view;
+  const from = Date.now();
+  let prev = null;
+  const next = () => { const t = Date.now() - from; if (t < SHOP_VIEW_FOR_MS) setTimeout(look, t < SHOP_VIEW_SLOW_AFTER_MS ? SHOP_VIEW_EVERY_MS : SHOP_VIEW_SLOW_MS).unref?.(); };
+  const look = async () => {
+    if (shop.view !== v || !shopViewing()) return;
+    const at = shopBounds();
+    if (!at || shop.away) { prev = null; next(); return; }
+    let f = null;
+    try { f = await shopLook(at); } catch { f = null; }
+    if (shop.view !== v || !shopViewing()) return;
+    const want = shopFitNow(at);
+    const key = shopFitKey(at);
+    const seen = f && (!want || Math.abs(f.s - want.s) <= SHOP_FIT_SAME) ? { f, key } : null;
+    if (seen && prev && prev.key === key && Math.abs(prev.f.s - seen.f.s) <= SHOP_FIT_SAME) {
+      if (v.back === 'buy' && shopBuying()) shop.buy = 0;
+      if (!want && !shopFit.busy) shopFitStart();
+      shopViewEnd(v.back === 'buy' ? 'no preview and no buy window on screen, the cards still there' : 'no preview on screen, the cards still there');
+      return;
+    }
+    prev = seen;
+    next();
+  };
+  setTimeout(look, SHOP_VIEW_FIRST_MS).unref?.();
+}
+function shopViewEnd(why = '') {
   if (!shopViewing()) return;
   const back = shop.view.back;
   shop.view = null;
-  noteLog(`pet shop: preview closed (back to ${back === 'buy' ? 'the buy window' : 'the cards'})`);
+  noteLog(why ? `pet shop: ${why}: labels back` : `pet shop: preview closed (back to ${back === 'buy' ? 'the buy window' : 'the cards'})`);
   syncPetShop();
 }
 const ESC_TWICE_MS = 30;
