@@ -42,3 +42,24 @@ func TestClickWatcherHeldAsWatchingStartsIsNoPress(t *testing.T) {
 		t.Fatalf("a new press after the first look: %v", p)
 	}
 }
+
+func TestClickWatcherReportsEachReleaseOnce(t *testing.T) {
+	c := newClickWatcher(3)
+	c.step([]bool{false, false, false})
+	if p, r := c.stepBoth([]bool{true, false, false}); !reflect.DeepEqual(p, []int{0}) || len(r) != 0 {
+		t.Fatalf("pressed: %v %v", p, r)
+	}
+	if p, r := c.stepBoth([]bool{true, false, false}); len(p) != 0 || len(r) != 0 {
+		t.Fatalf("held: %v %v", p, r)
+	}
+	if p, r := c.stepBoth([]bool{false, false, false}); len(p) != 0 || !reflect.DeepEqual(r, []int{0}) {
+		t.Fatalf("let go: %v %v", p, r)
+	}
+	if p, r := c.stepBoth([]bool{false, false, false}); len(p) != 0 || len(r) != 0 {
+		t.Fatalf("still up: %v %v", p, r)
+	}
+	c.reset()
+	if p, r := c.stepBoth([]bool{false, false, false}); len(p) != 0 || len(r) != 0 {
+		t.Fatalf("let go while watching was off is no release: %v %v", p, r)
+	}
+}

@@ -150,6 +150,8 @@ function startWorker() {
       gameWin = m.data || gameWin;
       if (ringEyes.on && RING_WAYS[ringEyes.way] === 'window') syncRingEyes();
       if (shop.shown) syncPetShop();
+    } else if (m.type === 'click' && m.data?.up) {
+      if (m.data.button === 'left') onShopRelease();
     } else if (m.type === 'click' && m.data?.button === 'esc') {
       onShopEsc();
     } else if (m.type === 'click') {
@@ -4213,7 +4215,7 @@ handle('characters-remove', (_event, key) => {
 const PetShopLayout = require(path.join(RENDERER, 'petshop-layout.js'));
 const { ShopEnd } = require('../core/petshop');
 const SHOP_AWAY_MS = 120000;
-const shop = { d: null, gone: 0, why: '', end: new ShopEnd(), timer: null, win: null, loaded: false, shown: false, waiting: false, hiddenAt: 0, sent: '', unknown: new Set(), oddSaid: false, buy: 0, buyPet: false, view: null, said: 0, away: '' };
+const shop = { d: null, gone: 0, why: '', end: new ShopEnd(), timer: null, win: null, loaded: false, shown: false, waiting: false, hiddenAt: 0, sent: '', unknown: new Set(), oddSaid: false, buy: 0, buyPet: false, buyPress: null, view: null, said: 0, away: '' };
 function shopBounds() {
   const g = RingScreens.gameDip(screen, gameWin.client || gameWin.rect);
   return g ? { x: Math.round(g.x), y: Math.round(g.y), width: Math.max(1, Math.round(g.width)), height: Math.max(1, Math.round(g.height)) } : null;
@@ -4441,6 +4443,7 @@ function shopRecheckLater() {
 }
 function onShopPress(menuUp = false) {
   if (!shopWatching) return;
+  shop.buyPress = null;
   const now = Date.now();
   if (ownTake(ownPresses, now)) return;
   const p = cursorPoint();
@@ -4452,7 +4455,8 @@ function onShopPress(menuUp = false) {
   const fit = shopFitNow(b);
   if (shopViewing()) { if (PetShopLayout.onPreviewBack(x, y, b.width, b.height, fit)) shopViewEnd(); return; }
   if (shopBuying()) {
-    if (PetShopLayout.onBuyEnd(x, y, b.width, b.height, fit)) shopBuyEnd();
+    const end = PetShopLayout.onBuyEnd(x, y, b.width, b.height, fit);
+    if (end) shop.buyPress = { end, buy: shop.buy };
     else if (shop.buyPet && PetShopLayout.onBuyView(x, y, b.width, b.height, fit)) shopViewStart('buy');
     return;
   }
@@ -4464,6 +4468,17 @@ function onShopPress(menuUp = false) {
   if (pet && PetShopLayout.onCardView(x, y, b.width, b.height, fit) === slot) shopViewStart('cards');
   else if (card?.bought) noteLog('pet shop: a press on a card you bought: labels kept');
   else shopBuyStart(pet);
+}
+function onShopRelease() {
+  const pr = shop.buyPress;
+  shop.buyPress = null;
+  if (!pr || !shopWatching || !shopBuying() || shop.buy !== pr.buy) return;
+  const b = shopBounds() || (shop.win && !shop.win.isDestroyed() ? shop.win.getBounds() : null);
+  if (!b) return;
+  const p = cursorPoint();
+  const end = PetShopLayout.onBuyEnd(p.x - b.x, p.y - b.y, b.width, b.height, shopFitNow(b));
+  if (end === pr.end) shopBuyEnd();
+  else noteLog('pet shop: let go away from the button: buy window kept');
 }
 function shopBuyStart(pet = false) {
   if (!shopLive() || shopBuying()) return;
