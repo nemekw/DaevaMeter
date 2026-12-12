@@ -236,6 +236,7 @@
 
     _withView(g, ours) {
       const v = this._view(g);
+      this.cone = v;
       if (!v) return ours;
       this.views++;
       const n = this.W * this.H, o = ours ? Uint8Array.from(ours) : new Uint8Array(n);

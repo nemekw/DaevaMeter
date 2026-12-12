@@ -333,8 +333,13 @@ class CaptureClient {
   }
 }
 
-function* readRecording(buf) {
-  if (buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b) buf = zlib.gunzipSync(buf, { finishFlush: zlib.constants.Z_SYNC_FLUSH, maxOutputLength: 420 * 1024 * 1024, chunkSize: 1 << 20 });
+function openRecording(buf) {
+  if (buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b) return zlib.gunzipSync(buf, { finishFlush: zlib.constants.Z_SYNC_FLUSH, maxOutputLength: 420 * 1024 * 1024, chunkSize: 1 << 20 });
+  return buf;
+}
+
+function* readRecording(file) {
+  const buf = openRecording(file);
   const head = 'DMCAP1\n';
   let p = buf.subarray(0, head.length).toString() === head ? head.length : 0;
   while (p + 5 <= buf.length) {
@@ -347,4 +352,4 @@ function* readRecording(buf) {
   }
 }
 
-module.exports = { CaptureClient, readRecording };
+module.exports = { CaptureClient, readRecording, openRecording };

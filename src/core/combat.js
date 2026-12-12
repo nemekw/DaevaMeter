@@ -451,6 +451,7 @@ class CombatEngine {
     this._fxAlready(f, ts, f.lastActivity);
     this.current = f;
     this.fallback = this.history[0] || null;
+    this.onResumed?.(f);
     return f;
   }
 
@@ -1605,6 +1606,7 @@ class CombatEngine {
     if (this.selfHeals.length) this._expireSelfHeals(now);
     this._staggerFlushAll(now);
     if (this.frameOnly?.length) this.frameOnly = this.frameOnly.filter((e) => !(now - e.ts > ZONE_FRAME_MS));
+    this._settleLate();
     const enc = this.current;
     if (!enc || !enc.active) return;
     if (enc.zoneEndAt && now - enc.zoneEndAt >= ZONE_END_MS) { this._end(enc, 'zone'); return; }
@@ -1672,6 +1674,8 @@ class CombatEngine {
       const you = this.world.self.id || this.world.selfJustLeft || 0;
       if (!enc.selfId && you) enc.selfId = you;
       const group = this.world.groupIds();
+      enc.partyLoose = !!this.world.party.provisional;
+      enc.partyChars = new Set(this.world.party.members.map((m) => `${m.charId}/${m.serverId}`));
       if (group) for (const key of rows.keys()) if (group.has(key)) enc.members.add(key);
       if (you && rows.has(you)) enc.members.add(you);
       enc.upNone = new Set([...rows.keys()].filter((key) => !this.world.isPlayer(key)));
@@ -2001,6 +2005,23 @@ class CombatEngine {
     return b;
   }
 
+  _inParty(enc, id, group = this.world.groupIds()) {
+    const w = this.world;
+    if (enc.members.has(id)) return true;
+    if (enc.epoch !== (w.zoneEpoch || 0) || !group?.has(id)) return false;
+    if (enc.active) return true;
+    if (id !== w.self.id) {
+      const m = w.memberFor(id);
+      if (!m || !enc.partyChars?.has(`${m.charId}/${m.serverId}`)) return !!enc.partyLoose;
+      const key = w.entityToChar.get(id);
+      if (key ? w.softChars.has(key) : !m.name || w.playerName(id) !== m.name) return true;
+      if (m.name) enc.names.set(id, m.name);
+      if (m.serverId) enc.servers.set(id, m.serverId);
+    }
+    enc.members.add(id);
+    return true;
+  }
+
   snapshot(q = {}) {
     let enc = this.getEncounter(q.encId);
     if (!q.encId && enc?.active && !this._meaningful(enc)) enc = this.fallback;
@@ -2031,13 +2052,14 @@ class CombatEngine {
     const rows = [];
     let totDmg = 0; let totHeal = 0; let totTaken = 0;
     status.needSelf = scope === 'party' && !group && !enc.members.size;
+
     for (const r of rowsMap.values()) {
       const isPlayerRow = !enc.active && enc.playerRows
         ? enc.playerRows.has(r.key)
         : w.isPlayer(r.key) || r.parts.some((p) => p.skills.size > 0 || p.healSkills.size > 0);
       if (!isPlayerRow) continue;
       const sameZone = enc.epoch === (w.zoneEpoch || 0);
-      const inGroup = enc.members.has(r.key) || (sameZone && group ? group.has(r.key) : false);
+      const inGroup = this._inParty(enc, r.key, group);
       const rdIn = enc.members.has(r.key) || !!enc.rdMembers?.has(r.key);
       const rdOnly = !inGroup && rdIn;
       if (scope === 'party' && !inGroup && !rdOnly) continue;
@@ -2056,7 +2078,7 @@ class CombatEngine {
         name,
         cls,
         isSelf: isSelf || (!enc.active && r.key === enc.selfId),
-        isParty: partyIds.has(r.key) || (!enc.active && enc.members.has(r.key)),
+        isParty: enc.active ? partyIds.has(r.key) : inGroup,
         inGroup,
         combatPower: pw.cp,
         equipmentPower: pw.ep,
@@ -2064,7 +2086,7 @@ class CombatEngine {
         dmg: dg.dmg,
         dps: dg.dmg / (dur / 1000),
         cur: dg.recent / (RECENT_MS / 1000),
-        adps: dg.active > 0 ? dg.dmg / (dg.active / 1000) : 0,
+        adps: dg.active > 0 ? dg.dmg / (Math.min(dg.active, dur) / 1000) : 0,
         hits: dg.hits,
         crit: dg.dhits ? dg.crit / dg.dhits : 0,
         back: dg.dhits ? dg.back / dg.dhits : 0,
@@ -2239,6 +2261,14 @@ class CombatEngine {
     if (!this._recordsDungeon(enc)) return true;
     for (const t of enc.targets.values()) if (t.dmg > 0 && this._realBoss(enc, this._entity(enc, t.id))) return true;
     return false;
+  }
+
+  _settleLate() {
+    const group = this.world.party.members.length ? this.world.groupIds() : null;
+    if (!group) return;
+    for (const e of this.lastBoss ? [...this.history, this.lastBoss] : this.history) {
+      if (!e.active && e.partyChars?.size && e.epoch === (this.world.zoneEpoch || 0)) for (const key of e.playerRows || []) this._inParty(e, key, group);
+    }
   }
 
   historyList() {
@@ -2488,8 +2518,8 @@ class CombatEngine {
       bossOnly: bossView,
       dmg: dg.dmg,
       dps: dg.dmg / (dur / 1000),
-      rd: real.members.has(key) || real.rdMembers?.has(key) ? this._rdDetails(enc, dparts, dg, dur, !real.members.has(key) && !(real.epoch === (this.world.zoneEpoch || 0) && this.world.groupIds()?.has(key))) : null,
-      adps: dg.active ? dg.dmg / (dg.active / 1000) : 0,
+      rd: real.members.has(key) || real.rdMembers?.has(key) ? this._rdDetails(enc, dparts, dg, dur, !this._inParty(real, key)) : null,
+      adps: dg.active ? dg.dmg / (Math.min(dg.active, dur) / 1000) : 0,
       active: Math.min(dg.active, dur),
       uptime: Math.min(1, dg.active / dur),
       skillUptime: ph ? this._phaseUptime(real, key, ph) : this._rowUptime(enc, key, dur),
@@ -2587,7 +2617,7 @@ class CombatEngine {
     return {
       total: all.length,
       from: start,
-      sig: `${enc.id}:${key}:${parts.map((p) => p.id).join(',')}${enc === real ? '' : `:p${enc.phase}`}`,
+      sig: `${enc.id}:${key}:${parts.map((p) => p.id).join(',')}${enc === real ? '' : `:p${enc.phase}`}${this._bossView(real, q) ? ':b' : ''}`,
       truncated: parts.some((p) => p.logFull),
       active: enc.active,
       entries,

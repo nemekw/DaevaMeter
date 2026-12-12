@@ -84,7 +84,7 @@ class PetSpots {
     return [...n].sort((a, b) => b[1] - a[1]);
   }
 
-  near(world, at, petIds, { maxCm = 30000, most = 24, liveMs = 300000, now = 0, cleared = false } = {}) {
+  near(world, at, petIds, { maxCm = 30000, most = 24, liveMs = 300000, now = 0, cleared = false, position = null } = {}) {
     if (!at || !Number.isFinite(at.x) || !Number.isFinite(at.y)) return [];
     const codes = this.codes(petIds);
     if (!codes.size) return [];
@@ -124,9 +124,15 @@ class PetSpots {
       this._visit(world);
       const { held, dead } = this._pair(all, each);
       for (const p of dead) out.add(p);
-      if (now) for (const p of this._empty(world, all, held, now)) out.add(p);
+      if (now) for (const p of this._empty(world, all, held, now, position)) out.add(p);
+      for (const m of seen) {
+        if (!out.size) break;
+        if (!inView(m)) continue;
+        const s = sxy(m);
+        for (const p of out) if (p.pet === this.petOf.get(m.code) && (Math.hypot(s.x - p.x, s.y - p.y) <= 300 || Math.hypot(m.x - p.x, m.y - p.y) <= 300)) out.delete(p);
+      }
     }
-    if (out.size) { all = all.filter((p) => !out.has(p)); gone = [...out].map((p) => `${p.x},${p.y}`).sort().join(';'); }
+    if (out.size) { all = all.filter((p) => !out.has(p)); gone = [...out].map((p) => `${p.code}:${p.x},${p.y}`).sort().join(';'); }
     const nk = `${this.mapKey}|${maxCm}|${most}|${gone}`;
     if (this.nearKey !== nk || !this.nearAt || Math.hypot(at.x - this.nearAt.x, at.y - this.nearAt.y) > 200) {
       this.nearSpots = all.filter((p) => d(p) <= maxCm).sort((a, b) => d(a) - d(b)).slice(0, most);
@@ -182,13 +188,14 @@ class PetSpots {
     return { held, dead };
   }
 
-  _empty(world, spots, held, now) {
+  _empty(world, spots, held, now, position) {
     this._visit(world);
     const me = world?.selfPos;
+    const agrees = !position || (me && Math.abs(position.at - me.at) <= 1000 && Math.hypot(position.x - me.x, position.y - me.y) <= 500);
     const key = (p) => `${p.code}:${p.x}:${p.y}`;
     const en = world?.mapEnter;
     const entered = !!en && en.id === world.mapId && en.epoch === world.zoneEpoch && Number.isFinite(en.at);
-    if (entered && me && Number.isFinite(me.x) && Number.isFinite(me.y) && Number.isFinite(me.at) && me.at - en.at >= ARRIVE_MS && me.at <= now) {
+    if (entered && agrees && me && Number.isFinite(me.x) && Number.isFinite(me.y) && Number.isFinite(me.at) && me.at - en.at >= ARRIVE_MS && me.at <= now) {
       for (const p of spots) {
         if (Math.hypot(p.x - me.x, p.y - me.y) > EMPTY_NEAR_CM) continue;
         const k = key(p);

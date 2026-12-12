@@ -31,36 +31,16 @@ var (
 	fpsSession         uint64
 	fpsStop            chan struct{}
 	fpsLogfile         *eventTraceLogfile
-	fpsBuckets  [8]struct{ sec, n int64 }
-	fpsBucketMu sync.Mutex
+	fpsBuckets         fpsHistory
+	fpsBucketMu        sync.Mutex
 )
 
-const ftSecond = 10_000_000
-
 func fileTimeNow() int64 { return time.Now().UnixNano()/100 + 116444736000000000 }
-
-func fpsNote(ts int64) {
-	if ts <= 0 {
-		return
-	}
-	s := ts / ftSecond
-	fpsBucketMu.Lock()
-	b := &fpsBuckets[s&7]
-	if b.sec != s {
-		b.sec, b.n = s, 0
-	}
-	b.n++
-	fpsBucketMu.Unlock()
-}
 
 func fpsTake(s int64) int64 {
 	fpsBucketMu.Lock()
 	defer fpsBucketMu.Unlock()
-	b := &fpsBuckets[s&7]
-	if b.sec != s {
-		return 0
-	}
-	return b.n
+	return fpsBuckets.take(s)
 }
 
 const (
@@ -137,13 +117,12 @@ type eventRecordTail struct {
 	ExtendedDataCount uint16
 	UserDataLength    uint16
 	ExtendedData      uintptr
-	UserData          uintptr
+	UserData          unsafe.Pointer
 }
 
 const (
 	eventHeaderSize         = 80
 	eventHeaderFlag32BitHdr = 0x0020
-	dxgiPresentTest         = 0x00000001
 )
 
 type eventHeaderStart struct {
@@ -172,24 +151,23 @@ func newTraceProps() *tracePropsBuf {
 	return b
 }
 
-var fpsCallback = syscall.NewCallback(func(rec uintptr) uintptr {
-	if rec == 0 {
+var fpsCallback = syscall.NewCallback(func(rec unsafe.Pointer) uintptr {
+	if rec == nil {
 		return 0
 	}
-	h := (*eventHeaderStart)(unsafe.Pointer(rec))
+	h := (*eventHeaderStart)(rec)
 	if h.ID == dxgiPresentStart && h.ProviderID == dxgiProvider {
 		if pid := gamePid.Load(); pid != 0 && h.ProcessID == pid {
-			tail := (*eventRecordTail)(unsafe.Pointer(rec + eventHeaderSize))
-			ptr := uintptr(8)
-			if h.Flags&eventHeaderFlag32BitHdr != 0 {
-				ptr = 4
+			tail := (*eventRecordTail)(unsafe.Add(rec, eventHeaderSize))
+			if tail.UserData == nil {
+				return 0
 			}
-			if tail.UserData != 0 && uintptr(tail.UserDataLength) >= ptr+4 {
-				if flags := *(*uint32)(unsafe.Pointer(tail.UserData + ptr)); flags&dxgiPresentTest != 0 {
-					return 0
-				}
+			data := unsafe.Slice((*byte)(tail.UserData), tail.UserDataLength)
+			if chain, ok := presentChain(data, h.Flags&eventHeaderFlag32BitHdr != 0); ok {
+				fpsBucketMu.Lock()
+				fpsBuckets.note(h.TimeStamp, chain)
+				fpsBucketMu.Unlock()
 			}
-			fpsNote(h.TimeStamp)
 		}
 	}
 	return 0
@@ -303,7 +281,7 @@ func startFpsLocked(out *output) *fpsErr {
 	}
 	fpsSession, fpsTrace, fpsOn, fpsLogfile = session, uint64(th), true, lf
 	fpsBucketMu.Lock()
-	fpsBuckets = [8]struct{ sec, n int64 }{}
+	fpsBuckets = fpsHistory{}
 	fpsBucketMu.Unlock()
 	go func(trace uint64) {
 		runtime.LockOSThread()

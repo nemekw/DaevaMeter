@@ -227,7 +227,7 @@ function deathsFor(engine, enc, R, bosses) {
   for (const id of bosses) {
     if (out.some(([, d]) => d === id)) continue;
     const t = enc.targets?.get?.(id);
-    const m = engine.world?.mobs?.get?.(id);
+    const m = typeof engine._entity === 'function' ? engine._entity(enc, id) : engine.world?.mobs?.get?.(id);
     if (t?.killedAt > 0) { out.push([Math.round(t.killedAt - enc.start), id]); continue; }
     if (!(m?.dead || (m?.maxHp > 0 && m?.hp === 0))) continue;
     const last = (R.hp || []).filter((h) => h[1] === id).pop();

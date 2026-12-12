@@ -267,7 +267,7 @@ function sameOcc(a, b) {
 function dueReminders(now, events, region, ctx, reminders, state, opts = {}) {
   const lead = Math.max(1, Math.min(60, Number(opts.lead) || 5)) * 60000;
   const lookback = opts.lookback ?? 90000;
-  state.sent ||= {}; state.day ||= {}; state.week ||= {}; state.occ ||= {}; state.once ||= {};
+  state.sent ||= {}; state.day ||= {}; state.week ||= {}; state.occ ||= {}; state.once ||= {}; state.picks ||= {};
   const anchor = resetAnchor(region, ctx.servers);
   const due = [];
   const done = [];
@@ -300,15 +300,19 @@ function dueReminders(now, events, region, ctx, reminders, state, opts = {}) {
         const sk0 = `${o.key}#${kind}`;
         const sk = per !== ev.id ? `${ctx.server}|${sk0}` : sk0;
         if (state.sent[sk]) continue;
-        const mine = sameOcc(state.occ[per], o.key);
-        if (r.mode === 'daily' && !mine && state.day[per] === dayIndex(o.start, anchor)) continue;
-        if (r.mode === 'weekly' && !mine && state.week[per] === weekIndex(o.start, anchor)) continue;
+        const picks = Array.isArray(state.picks[per]) ? state.picks[per] : state.occ[per] && Number.isFinite(state.day[per]) ? [{ key: state.occ[per], day: state.day[per], week: state.week[per] }] : [];
+        const day = dayIndex(o.start, anchor), week = weekIndex(o.start, anchor);
+        const pick = picks.filter((p) => (r.mode === 'weekly' ? p.week === week : p.day === day)).pop();
+        const mine = sameOcc(pick ? pick.key : state.occ[per], o.key);
+        if (r.mode === 'daily' && !mine && (pick || state.day[per] === day)) continue;
+        if (r.mode === 'weekly' && !mine && (pick || state.week[per] === week)) continue;
         if (r.mode === 'once' && state.once[ev.id] && !sameOcc(state.once[ev.id], o.key)) continue;
         state.sent[sk] = now;
         state.occ[per] = o.key;
         if (r.mode === 'once') state.once[ev.id] = o.key;
-        state.day[per] = dayIndex(o.start, anchor);
-        state.week[per] = weekIndex(o.start, anchor);
+        state.day[per] = day;
+        state.week[per] = week;
+        state.picks[per] = [...picks.filter((p) => p.day !== day), { key: o.key, day, week }].slice(-8);
         due.push({ id: ev.id, name: ev.name, kind, start: o.start, end: o.end, key: o.key, world: !!ev.world, ...(byGame(ev) ? { mapList: true } : {}), ...(ev.world ? { code: ev.code } : {}), ...(o.join ? { join: true } : {}) });
         if (r.mode === 'once' && (kind === 'start' || !r.start)) done.push(ev.id);
       }

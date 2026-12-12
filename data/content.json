@@ -494,10 +494,12 @@
    "name": "Abyssal Forge: Ludra",
    "content": "raid",
    "maps": [
+    600081,
     600082,
     600083
    ],
    "labels": {
+    "600081": "Easy",
     "600082": "Normal",
     "600083": "Hard"
    },

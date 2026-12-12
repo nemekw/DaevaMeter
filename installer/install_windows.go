@@ -72,6 +72,29 @@ func compressTemplate(file string) {
 	}
 }
 
+const quitSince = "2.5.14"
+
+func quitApp(p paths) {
+	installed := installedVersion(p)
+	if installed == "" || versionLess(installed, quitSince) || len(appsRunning(p.rt)) == 0 {
+		return
+	}
+	ask := exec.Command(p.exe, "--quit")
+	ask.Dir = p.rt
+	if err := ask.Start(); err != nil {
+		logf("asking DaevaMeter to close: %v", err)
+		return
+	}
+	go ask.Wait()
+	for end := time.Now().Add(8 * time.Second); time.Now().Before(end); time.Sleep(200 * time.Millisecond) {
+		if len(appsRunning(p.rt)) == 0 {
+			logf("DaevaMeter closed by itself")
+			return
+		}
+	}
+	logf("DaevaMeter still running after being asked to close")
+}
+
 func stopApp() {
 	script := "$root=$env:DAEVAMETER_RUNTIME; Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($root,[StringComparison]::OrdinalIgnoreCase) -and ($_.Name -eq 'DaevaMeter.exe' -or $_.Name -eq 'a2cap.exe') } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
 	c := hidden(filepath.Join("WindowsPowerShell", "v1.0", "powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script)
@@ -126,6 +149,8 @@ func runInstall(u *ui) {
 		u.Done(true)
 		return
 	}
+	u.Status("Closing DaevaMeter if it's running…")
+	quitApp(p)
 	run.guard.on()
 	logf("setup %s starting on %s (installed: %q; to do: %s)", version, p.base, installedVersion(p),
 		strings.Join(missingParts(p, version, regKeyExists(uninstallKey), ""), ", "))
@@ -133,8 +158,12 @@ func runInstall(u *ui) {
 		run.guard.on()
 		u.Status("Setup didn't finish: restoring the previous version…")
 		stopApp()
+		fresh := freshInstall(p)
 		if recovery := rollbackUpdate(p); recovery != nil {
 			err = fmt.Errorf("%v; recovery: %v", err, recovery)
+		}
+		if fresh && exists(p.exe) {
+			registerApp(p)
 		}
 		fail(u, p, err)
 	}
@@ -165,6 +194,7 @@ func runInstall(u *ui) {
 		recoverAndFail(err)
 		return
 	}
+	registerApp(p)
 	if err := finishUpdate(p); err != nil {
 		logf("could not clear recovery journal: %v", err)
 	}
@@ -312,24 +342,12 @@ func install(u *ui, p paths) error {
 	u.Progress(0.94)
 
 	u.Status("Creating shortcuts…")
-	logf("shortcuts and uninstall entry")
-	self, _ := os.Executable()
-	if self != "" && !strings.EqualFold(filepath.Clean(self), filepath.Clean(p.uninstaller)) {
-		if err := copyFile(self, p.uninstaller); err != nil {
-			logf("uninstaller copy failed: %v", err)
-			setupWarnings = append(setupWarnings, "the uninstaller")
-		}
-	}
+	logf("shortcuts")
 	icon := filepath.Join(resources, "icon.ico")
 	if err := makeShortcuts(p.exe, p.rt, icon); err != nil {
 		logf("shortcuts: %v", err)
 		setupWarnings = append(setupWarnings, "the shortcuts")
 	}
-	if err := registerUninstall(p, icon); err != nil {
-		logf("uninstall entry: %v", err)
-		setupWarnings = append(setupWarnings, "the Apps & features entry")
-	}
-	os.Remove(filepath.Join(p.base, "uninstall.ps1"))
 	u.Progress(0.98)
 
 	var m []string
@@ -362,6 +380,22 @@ func install(u *ui, p paths) error {
 		}
 	}
 	return nil
+}
+
+func registerApp(p paths) {
+	logf("uninstall entry")
+	self, _ := os.Executable()
+	if self != "" && !strings.EqualFold(filepath.Clean(self), filepath.Clean(p.uninstaller)) {
+		if err := copyFile(self, p.uninstaller); err != nil {
+			logf("uninstaller copy failed: %v", err)
+			setupWarnings = append(setupWarnings, "the uninstaller")
+		}
+	}
+	if err := registerUninstall(p, filepath.Join(p.rt, "resources", "icon.ico")); err != nil {
+		logf("uninstall entry: %v", err)
+		setupWarnings = append(setupWarnings, "the Apps & features entry")
+	}
+	os.Remove(filepath.Join(p.base, "uninstall.ps1"))
 }
 
 func brandInChild(exe string) error {
@@ -673,6 +707,7 @@ func runUninstall(quiet bool) {
 		return
 	}
 	defer lock.release()
+	quitApp(p)
 	stopApp()
 	removeShortcuts()
 	if k, err := regOpenWrite(runKey); err == nil {

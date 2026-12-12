@@ -779,7 +779,7 @@ function render() {
       '</div>';
   }).join('') + (S.autoHeight && rows.length > lim ? `<div class="more">+${rows.length - lim} more</div>` : '');
   setHtml($('rows'), html);
-  const gl = groupLine(t, shown, rowGlide);
+  const gl = groupLine(t, rows, rowGlide);
   setHtml($('grpline'), gl);
   $('grpline').hidden = !gl;
   glideDrawn();

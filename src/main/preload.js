@@ -18,6 +18,7 @@ CHANNELS.add('ring-gray');
 CHANNELS.add('petshop');
 CHANNELS.add('stream-picture');
 CHANNELS.add('hud-save');
+CHANNELS.add('enc-live');
 const INVOKES = new Set([
   'interactive-regions', 'get-locales',
   'get-settings', 'set-settings', 'enc-rows', 'reset-settings', 'undo-reset-settings', 'get-snapshot', 'details', 'hit-log', 'rotation', 'diag', 'view', 'reset', 'clear-history',

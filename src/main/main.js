@@ -35,8 +35,9 @@ const CAPTURE_MODES = ['auto', 'npcap', 'raw'];
 
 const dataDir = setupDataDir(app);
 const userDir = dataDir.dir;
-if (setupRunning(userDir)) { app.quit(); process.exit(0); }
-if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
+const askedToQuit = process.argv.includes('--quit');
+if (!askedToQuit && setupRunning(userDir)) { app.quit(); process.exit(0); }
+if (!app.requestSingleInstanceLock() || askedToQuit) { app.quit(); process.exit(0); }
 migrateOldData(dataDir);
 const RING_PLAIN_FILE = path.join(userDir, 'minimap-plain');
 let ringPlain = false;
@@ -75,6 +76,7 @@ const pending = new Map();
 let quitting = false;
 let stoppingWorker = false;
 let workerStopPromise = null;
+let pruneHeldTo = 0;
 let mouseRegions = [];
 let mouseIgnored = null;
 let meterPressAt = 0;
@@ -122,7 +124,7 @@ function startWorker() {
   let exePath;
   try { exePath = helperPath(); } catch (e) { broadcast('snapshot', { rows:[],history:[],enc:null,status:{},capture:{error:e.message,failed:true} }); return; }
   worker = new Worker(path.join(__dirname, '..', 'worker', 'engine-worker.js'), {
-    workerData: { dataDir: path.join(ROOT, 'data'), exePath, userDir, settings: settings.get() },
+    workerData: { dataDir: path.join(ROOT, 'data'), exePath, userDir, settings: settings.get(), pruneHeldTo },
   });
   const currentWorker = worker;
   if (castShare.skills) worker.postMessage({ type: 'castShared', skills: castShare.skills });
@@ -170,6 +172,10 @@ function startWorker() {
       syncCursorWatch();
       syncClickWatch();
       syncVisibility();
+    } else if (m.type === 'resumed') {
+      for (const w of detailWins) if (!w.isDestroyed()) w.webContents.send('enc-live', m.encId);
+    } else if (m.type === 'replayBad') {
+      dialog.showMessageBox({ type: 'warning', title: 'DaevaMeter', message: `${m.file} can’t be replayed`, detail: 'It’s empty or damaged. Your fights are still here.' }).catch(() => {});
     } else if (m.type === 'reply') {
       const p = pending.get(m.id);
       if (p) { pending.delete(m.id); m.error ? p.reject(new Error(m.error)) : p.resolve(m.data); }
@@ -563,7 +569,7 @@ function streamLayers() {
   const s = settings.get();
   if (ok && !closedAway(tracker) && s.tracker && tracker && !tracker.isDestroyed() && tracker.dmLoaded && !tracker.isMinimized()) out.tracker = box(tracker);
   if (ok && !closedAway(castWin) && castWin && !castWin.isDestroyed() && castLoaded && s.castBar?.on !== false && (castMoving || !!lastCasts?.list?.length)) out.cast = box(castWin);
-  if (ok && !closedAway(AW.win) && AW.on() && (hud.on || AW.testing() || AW.rows.length > 0)) { const b = AW.win && !AW.win.isDestroyed() ? box(AW.win) : AW.bounds(); out.alerts = { x: b.x, y: b.y, width: b.width, height: b.height }; }
+  if (ok && !closedAway(AW.win) && AW.on() && (hud.on || AW.testing() || AW.rows.length > 0 || AW.dist.length > 0)) { const b = AW.win && !AW.win.isDestroyed() ? box(AW.win) : AW.bounds(); out.alerts = { x: b.x, y: b.y, width: b.width, height: b.height }; }
   for (const C of castSlots) if (ok && !closedAway(C.win) && C.win && !C.win.isDestroyed() && s.castBar?.on !== false && (castMoving || castPart(C.i).list.length > 0)) out[`cast${C.i + 1}`] = box(C.win);
   if (notices.win && !notices.win.isDestroyed() && notices.win.isVisible()) out.toast = box(notices.win);
   if (trackNotices.win && !trackNotices.win.isDestroyed() && trackNotices.win.isVisible()) out.track = box(trackNotices.win);
@@ -1694,20 +1700,29 @@ function ringHalfH() {
   const h = ringWin && !ringWin.isDestroyed() ? ringWin.getBounds().height : settings.get().ring?.bounds?.height || 200;
   return Math.max(10, h / 2 - 3);
 }
+function ringChart() {
+  if (!lastRadar?.dungeon || lastRadar.replay || !ringFollowOn() || typeof MAP_DATA === 'undefined') return null;
+  const map = lastRadar.map, zone = MAP_DATA.zones?.[map];
+  if (!zone || !/^dungeons\/[a-z0-9-]+$/.test(zone.pic) || !Array.isArray(zone.img) || zone.img.length !== 4 || !zone.img.every(Number.isFinite)) return null;
+  return { map, visit: lastRadar.visit, pic: zone.pic, img: zone.img };
+}
 function ringView() {
   const r = settings.get().ring || {};
   const me = lastRadar?.me || null;
   const fix = me && lastRadar?.fix && Number.isFinite(lastRadar.fix.x) ? lastRadar.fix : null;
+  const chart = ringChart();
   const from = ringHideNow() ? null : fix || me;
   const things = from ? (lastRadar.things || []).map((t) => ({ id: t.id, cube: !!t.cube, ...(t.cube && t.big ? { big: true } : {}), n: t.n, mk: t.cube ? null : nodeMark(t.code), dx: (t.x - from.x) / 100, dy: (t.y - from.y) / 100, dz: me.z != null && t.z != null ? (t.z - me.z) / 100 : null })) : [];
-  const pets = from ? (lastRadar.pets || []).map((p) => ({ pet: p.pet, live: !!p.live, k: p.live && p.id != null ? `l${p.pet}#${p.id}` : `${p.live ? 'l' : 's'}${p.pet}:${p.x}:${p.y}`, dx: (p.x - from.x) / 100, dy: (p.y - from.y) / 100 })) : [];
+  const origin = from || (chart && (fix || me || lastRadar.origin));
+  const pets = origin ? (lastRadar.pets || []).map((p) => ({ pet: p.pet, live: !!p.live, k: p.live && p.id != null ? `l${p.pet}#${p.id}` : `${p.live ? 'l' : 's'}${p.pet}:${p.x}:${p.y}`, dx: (p.x - origin.x) / 100, dy: (p.y - origin.y) / 100 })) : [];
   return {
     rot: r.rot ?? null, rangeM: r.rangeM || 60, flip: r.flip === true,
-    me: me ? { age: me.age, carried: !!me.carried } : null, things, pets,
+    me: me && (!chart || from) ? { age: me.age, carried: !!me.carried } : null, things, pets,
     fix: fix && Number.isFinite(fix.wall) ? { wall: fix.wall, at: fix.at, x: fix.x / 100, y: fix.y / 100 } : null,
     carry: me && fix ? { dx: (me.x - fix.x) / 100, dy: (me.y - fix.y) / 100 } : { dx: 0, dy: 0 },
     follow: ringFollowOn(),
     dungeon: ringInDungeon(),
+    ...(chart ? { chart, origin: origin && { x: origin.x / 100, y: origin.y / 100 } } : {}),
     edge: Number.isFinite(ringDgEdge) ? ringDgEdge : null,
     tp: Number.isFinite(lastRadar?.tp) ? lastRadar.tp : null,
   };
@@ -1716,6 +1731,7 @@ function ringTell() {
   if (ringWin && !ringWin.isDestroyed() && ringLoaded) ringWin.webContents.send('ring-radar', ringView());
 }
 function ringShownTell() {
+  if (ringDgPosition && (!ringWin || ringWin.isDestroyed() || !ringWin.isVisible())) ringDgClear();
   if (ringWin && !ringWin.isDestroyed() && ringLoaded) ringWin.webContents.send('ring-shown', ringWin.isVisible());
 }
 function ringState() {
@@ -1768,7 +1784,7 @@ function syncRing() {
 
 function ringEyesWanted() {
   const r = settings.get().ring || {};
-  return !!ringWin && !ringWin.isDestroyed() && ringLoaded && ringWin.isVisible() && !hud.on && !ringAway && !ringOff && ringFollowOn() && r.on === true && !!r.bounds;
+  return !!ringWin && !ringWin.isDestroyed() && ringLoaded && ringWin.isVisible() && !hud.on && !ringAway && !ringOff && !lastRadar?.replay && ringFollowOn() && r.on === true && !!r.bounds;
 }
 function syncRingEyes() {
   if (ringEyesWanted()) {
@@ -1780,7 +1796,7 @@ function syncRingEyes() {
       ringEyesStop();
     }
     ringEyesStart();
-  } else if (ringEyes.on && (hud.on || ringAway || ringGone || !ringFollowOn() || settings.get().ring?.on !== true)) {
+  } else if (ringEyes.on && (hud.on || ringAway || ringGone || lastRadar?.replay || !ringFollowOn() || settings.get().ring?.on !== true)) {
     if (ringEyes.stopTimer) { clearTimeout(ringEyes.stopTimer); ringEyes.stopTimer = null; }
     ringEyesStop();
   } else if (ringEyes.on && !ringEyes.stopTimer) {
@@ -1889,6 +1905,7 @@ async function ringEyesStart() {
   if (!src || !ringEyesWanted() || RING_WAYS[ringEyes.way] !== way) return;
   const nb = ringWin.getBounds();
   if (JSON.stringify(nb) !== JSON.stringify(b)) { ringEyesStart(); return; }
+  ringDgClear();
   ringEyes.on = true;
   ringEyes.key = area.key;
   ringEyes.since = Date.now();
@@ -1961,6 +1978,7 @@ function ringEyesStop() {
   ringGrabStop();
   if (!ringEyes.on) return;
   ringEyes.on = false;
+  ringDgClear();
   ringEyes.key = '';
   if (ringWin && !ringWin.isDestroyed() && ringLoaded) ringWin.webContents.send('ring-track', null);
   ringEyesSum(Date.now() - ringEyes.told >= 30000);
@@ -1968,6 +1986,7 @@ function ringEyesStop() {
 }
 function ringEyesOff() {
   ringGrabStop();
+  ringDgClear();
   ringEyes.on = false;
   ringEyes.key = '';
   ringEyes.busy = false;
@@ -2041,13 +2060,20 @@ function ringEyesSum(now = false) {
   const jl = (Array.isArray(st.jl) ? st.jl : []).map((e) => `${e[0]}:${e[1] ?? '?'}/${e[2] ?? '?'}/${e[3] ?? '?'}${Number.isFinite(e[5]) && Number.isFinite(e[6]) ? `@${e[5]},${e[6]}` : ''}`);
   const gn = (Number.isFinite(st.gg) ? st.gg : 0) + (Number.isFinite(st.gb) ? st.gb : 0);
   const gl = (Array.isArray(st.gl) ? st.gl : []).map((e) => `${e[0] ?? '?'}/${e[1] ?? '?'}/${e[2] ?? '?'}`);
+  const p = st.p;
+  const places = p?.frames && ringChart() ? `; p ${p.searches}/${p.accepted} ${Math.round(100 * p.shown / p.frames)}% ${Math.round(100 * p.hidden / p.frames)}%` : '';
   const dg = gn || st.gon || st.goff || st.gt ? `; dg ${st.gg || 0}/${st.gb || 0} +${st.gon || 0} -${st.goff || 0}${st.gt ? ` !${st.gt}` : ''}${gl.length ? ` (${gl.join(' ')})` : ''}` : '';
-  noteLog(`minimap markers: watching it: ${st.looks} pictures (${st.size}), ${st.matched} ok${st.q != null ? ` (${Number(st.q).toFixed(2)})` : ''}, ${st.blank} blank, ${st.lost} lost, ${st.found || 0} back; d ${Math.round(st.moved)}; s ${st.still}${st.ms != null ? `; ${Number(st.ms).toFixed(1)} ms a picture` : ''}; j ${js.join('/')} ${Number.isFinite(st.jm) ? st.jm : 0}${jl.length ? ` (${jl.join(' ')}; ${settings.get().ring?.rangeM || 60} m)` : ''}${st.zoomed ? `; z ${st.zoomed}` : ''}; v ${Number.isFinite(st.v) ? st.v : 0}${dg}${ringSuspect ? '; out of step' : ''}`);
-  ringEyes.stats = { ...st, looks: 0, matched: 0, blank: 0, lost: 0, moved: 0, found: 0, ja: 0, jb: 0, jc: 0, jd: 0, jm: 0, zoomed: 0, v: 0, jl: [], gg: 0, gb: 0, gon: 0, goff: 0, gt: 0, gl: [] };
+  noteLog(`minimap markers: watching it: ${st.looks} pictures (${st.size}), ${st.matched} ok${st.q != null ? ` (${Number(st.q).toFixed(2)})` : ''}, ${st.blank} blank, ${st.lost} lost, ${st.found || 0} back; d ${Math.round(st.moved)}; s ${st.still}${st.ms != null ? `; ${Number(st.ms).toFixed(1)} ms a picture` : ''}; j ${js.join('/')} ${Number.isFinite(st.jm) ? st.jm : 0}${jl.length ? ` (${jl.join(' ')}; ${settings.get().ring?.rangeM || 60} m)` : ''}${st.zoomed ? `; z ${st.zoomed}` : ''}; v ${Number.isFinite(st.v) ? st.v : 0}${dg}${places}${ringSuspect ? '; out of step' : ''}`);
+  ringEyes.stats = { ...st, p: null, looks: 0, matched: 0, blank: 0, lost: 0, moved: 0, found: 0, ja: 0, jb: 0, jc: 0, jd: 0, jm: 0, zoomed: 0, v: 0, jl: [], gg: 0, gb: 0, gon: 0, goff: 0, gt: 0, gl: [] };
 }
 handle('ring-moved', (event, d) => {
   if (!FEATURES.tracking || !fromRingWin(event) || !d || typeof d !== 'object' || !ringEyes.cfg || d.n !== ringEyes.cfg.n) return null;
   const now = Date.now();
+  if ('loc' in d && ringEyes.on && lastRadar?.dungeon) ringDgUpdate(d.loc, now);
+  if (d.unavailable && !ringDgFailed && ringEyes.on && d.unavailable.map === lastRadar?.map && d.unavailable.visit === lastRadar?.visit && ringChart()) {
+    ringDgFailed = true;
+    noteLog('minimap markers: position unavailable here');
+  }
   if (Array.isArray(d.z)) d.z = d.z.filter((z) => !(Array.isArray(z) && Number.isFinite(z[0]) && z[0] <= ringDgEdge));
   if (Array.isArray(d.b)) for (const from of d.b.slice(0, 20)) if (Number.isFinite(from)) ringBack(Math.max(from, ringDgEdge), from <= ringDgEdge);
   if (Array.isArray(d.b) && d.b.length) ringEyes.onBack?.(d.b.slice(0, 20));
@@ -2096,10 +2122,15 @@ handle('ring-moved', (event, d) => {
       }
       const was = ringEyes.stats || { looks: 0, matched: 0, blank: 0, lost: 0, moved: 0, found: 0 };
       const first = !ringEyes.stats?.matched && num(st.matched) > 0;
+      let p = was.p;
+      if (st.p && st.p.map === lastRadar?.map && st.p.visit === lastRadar?.visit && ringChart()) {
+        p = p || {};
+        for (const k of ['frames', 'searches', 'accepted', 'shown', 'hidden']) p[k] = num(p[k]) + num(st.p[k]);
+      }
       ringEyes.stats = {
         looks: was.looks + num(st.looks), matched: was.matched + num(st.matched), blank: was.blank + num(st.blank), lost: was.lost + num(st.lost), moved: was.moved + num(st.moved), found: num(was.found) + num(st.found),
         ja: num(was.ja) + num(st.ja), jb: num(was.jb) + num(st.jb), jc: num(was.jc) + num(st.jc), jd: num(was.jd) + num(st.jd), jm: Math.max(num(was.jm), num(st.jm)), zoomed: num(was.zoomed) + num(st.zoomed),
-        v: num(was.v) + num(st.v),
+        v: num(was.v) + num(st.v), ...(p ? { p } : {}),
         jl: [...(Array.isArray(was.jl) ? was.jl : []), ...(Array.isArray(st.jl) ? st.jl.filter((e) => Array.isArray(e) && e.length >= 5).slice(0, 6).map((e) => {
           const v = e.slice(0, 5).map((x) => (Number.isFinite(x) ? x : null));
           const f = v[4] != null ? ringFixes.find((x) => Math.abs(x.wall - v[4]) <= 50) : null;
@@ -2131,6 +2162,32 @@ function ringLandAt(wall) {
 const RING_LIVE_MS = 1500;
 let ringDgEdge = -Infinity;
 let ringDgWas = false;
+let ringDgPosition = null;
+let ringDgFailed = false;
+function ringDgClear() {
+  if (!ringDgPosition) return;
+  ringDgPosition = null;
+  worker?.postMessage({ type: 'ringPosition', position: null });
+}
+function ringDgValid(p, now) {
+  if (!p || !lastRadar?.dungeon || lastRadar.replay || !ringEyes.on || !ringEyesWanted() || p.n !== ringEyes.cfg?.n || p.map !== lastRadar.map || p.visit !== lastRadar.visit ||
+      !(p.at > ringDgEdge && now - p.at <= 500 && now - p.at >= -100) || (Number.isFinite(lastRadar.tp) && p.at <= lastRadar.tp)) return false;
+  const fix = lastRadar.fix;
+  if (!Number.isFinite(fix?.wall) || lastRadar.tp > fix.wall + 50 || (Number.isFinite(p.rejected) && p.rejected === fix.at)) return true;
+  if (p.hidden) return p.at - fix.wall > 1000;
+  return RingMath.dungeonAgrees(Math.hypot(p.x - fix.x, p.y - fix.y) / 100, p.at - fix.wall);
+}
+function ringDgUpdate(loc, now) {
+  const was = ringDgPosition;
+  const chart = ringChart();
+  ringDgPosition = null;
+  if (chart && loc && Number.isFinite(loc.at)) {
+    const p = { map: loc.map, visit: loc.visit, n: ringEyes.cfg.n, at: loc.at, x: loc.x, y: loc.y, hidden: loc.hidden === true, rejected: loc.rejected };
+    const [x0, y0, x1, y1] = chart.img;
+    if (ringDgValid(p, now) && (p.hidden || (Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= x0 * 100 && p.x <= x1 * 100 && p.y >= y0 * 100 && p.y <= y1 * 100))) ringDgPosition = p;
+  }
+  if (ringDgPosition || was) worker?.postMessage({ type: 'ringPosition', position: ringDgPosition });
+}
 function ringDgCross() {
   ringDgEdge = Date.now();
   ringGood = null;
@@ -2141,6 +2198,9 @@ function ringDgCross() {
   mapLive = null;
   mapLiveHist = [];
   ringTpFix = null;
+  ringDgClear();
+  ringDgFailed = false;
+  if (ringEyes.stats) delete ringEyes.stats.p;
 }
 const RING_LIVE_STEP_M = 50, RING_LIVE_SPEED = 40;
 function ringStretchStart(stretch) {
@@ -2241,6 +2301,11 @@ function ringLiveMe(now = Date.now(), count = true) {
   if (!FEATURES.tracking || !RingMath) return null;
   const r = settings.get().ring || {};
   const last = ringSeen[ringSeen.length - 1];
+  if (ringDgValid(ringDgPosition, now) && !ringDgPosition.hidden) {
+    const { x, y, at, map } = ringDgPosition;
+    N.live++;
+    return { x, y, at, map, rejected: ringDgPosition.rejected, fixWall: at, v: [0, 0] };
+  }
   if (r.rot == null || !ringFollowHere()) { N.a++; return null; }
   if (ringHideNow(now)) { N.a++; return null; }
   if (!last || now - last[0] > RING_LIVE_MS) { N.b++; return null; }
@@ -2591,6 +2656,7 @@ function ringLearn() {
   ringStateSend();
 }
 function ringForget() {
+  ringDgClear();
   ringSeen = [];
   ringFixes = [];
   ringLastFix = null;
@@ -2615,7 +2681,9 @@ function onRadar(d) {
     if (away || d) noteLog(`minimap markers: ${away ? 'in a dungeon: not shown, the minimap not watched' : 'out of the dungeon: shown again'}`);
     ringStateSend();
   }
+  const prior = lastRadar;
   lastRadar = d && typeof d === 'object' && !away ? d : null;
+  if (prior?.dungeon && lastRadar?.dungeon && (prior.map !== lastRadar.map || prior.visit !== lastRadar.visit || prior.replay !== lastRadar.replay)) ringDgCross();
   const inDg = ringInDungeon();
   if (inDg !== ringDgWas || ringDgEdge > Date.now() + 5000) { ringDgWas = inDg; ringDgCross(); }
   if (lastRadar && inDg !== ringDgSaid) {
@@ -2630,7 +2698,7 @@ function onRadar(d) {
     if (ringGood && ringGood.at < tp) ringGood = null;
   }
   if (lastRadar) ringZoneSee(lastRadar.map);
-  if (ringDgTell && lastRadar) { ringDgTell = false; noteLog(`minimap markers: in a dungeon: following the minimap while it agrees with where the game says you are, at ${Math.round(settings.get().ring?.rangeM || 60)} m`); }
+  if (ringDgTell && lastRadar) { ringDgTell = false; noteLog('minimap markers: in a dungeon'); }
   const f = lastRadar?.fix;
   if (f && [f.at, f.wall, f.x, f.y].every(Number.isFinite) && f.wall > ringDgEdge && f.at !== ringFixes[ringFixes.length - 1]?.at) {
     ringFixes.push({ at: f.at, wall: f.wall, x: f.x, y: f.y, d: undefined });
@@ -3501,15 +3569,21 @@ handle('map-data', (event) => {
 handle('map-where', async (event, o) => {
   if (!fromMap(event) || !mapWin.isVisible()) return null;
   const d = await ask({ type: 'mapWhere', live: o?.live !== false }).catch(() => null);
-  if (d?.me) {
-    const m = ringLiveMe();
+  const here = d && d.map === ringDgPosition?.map && ringDgValid(ringDgPosition, Date.now());
+  if (here && ringDgPosition.hidden && d.me?.age > 1000) d.me = null;
+  if (d?.me && lastRadar?.dungeon && lastRadar.map === d.map) d.me.dungeon = true;
+  if (d?.me || (here && !ringDgPosition.hidden)) {
+    const live = ringLiveMe();
+    const conflict = live?.map && d.me && !d.me.carried && !(Number.isFinite(live.rejected) && live.rejected === d.me.at) &&
+      !RingMath.dungeonAgrees(Math.hypot(d.me.x - live.x, d.me.y - live.y) / 100, live.at - Date.now() + d.me.age);
+    const m = live?.map && (live.map !== d.map || conflict) ? null : live;
     mapLiveSum();
-    let fresh = (Number(d.me.age) || 0) < 3000;
-    if (m && !(Date.now() - (Number(d.me.age) || 0) > m.fixWall + 100)) { d.me = { ...d.me, x: Math.round(m.x), y: Math.round(m.y), age: 0, carried: true, at: m.at, t: m.at, v: m.v }; mapTold = { x: m.x, y: m.y, v: m.v, at: Date.now() }; fresh = true; }
-    else if (!m) { const h = mapLiveHeld(Date.now() - (Number(d.me.age) || 0)); if (h) { d.me = { ...d.me, ...h }; fresh = Date.now() - h.at < 3000; } }
-    if (fresh && Array.isArray(d.live)) d.live = d.live.filter((l) => !l.seen || !(Math.hypot(d.me.x - l.x, d.me.y - l.y) < 3500));
+    let fresh = (Number(d.me?.age) || 0) < 3000;
+    if (m && (!d.me || !(Date.now() - (Number(d.me.age) || 0) > m.fixWall + (m.map ? 300 : 100)))) { d.me = { ...d.me, ...(m.map ? { dungeon: true } : {}), x: Math.round(m.x), y: Math.round(m.y), age: 0, carried: true, at: m.at, t: m.at, v: m.v }; mapTold = { x: m.x, y: m.y, v: m.v, at: Date.now() }; fresh = true; }
+    else if (!m && d.me) { const h = mapLiveHeld(Date.now() - (Number(d.me.age) || 0)); if (h) { d.me = { ...d.me, ...h }; fresh = Date.now() - h.at < 3000; } }
+    if (d.me && fresh && Array.isArray(d.live)) d.live = d.live.filter((l) => !l.seen || !(Math.hypot(d.me.x - l.x, d.me.y - l.y) < 3500));
     const tp = ringTps[ringTps.length - 1];
-    if (Number.isFinite(tp)) d.me = { ...d.me, tp };
+    if (d.me && Number.isFinite(tp)) d.me = { ...d.me, tp };
   }
   return d;
 });
@@ -4448,7 +4522,7 @@ function onShopPress(menuUp = false) {
   if (ownTake(ownPresses, now)) return;
   const p = cursorPoint();
   if (cursorOverOwn(p) || (menuUp && popOpen)) { ownPut(ownHelpers, now); return; }
-  if (menuUp) return;
+  if (menuUp) { if (shopBuying()) shop.buyPress = { end: '', buy: shop.buy }; return; }
   const b = shopBounds() || (shop.win && !shop.win.isDestroyed() ? shop.win.getBounds() : null);
   if (!b) return;
   const x = p.x - b.x, y = p.y - b.y;
@@ -4456,8 +4530,8 @@ function onShopPress(menuUp = false) {
   if (shopViewing()) { if (PetShopLayout.onPreviewBack(x, y, b.width, b.height, fit)) shopViewEnd(); return; }
   if (shopBuying()) {
     const end = PetShopLayout.onBuyEnd(x, y, b.width, b.height, fit);
-    if (end) shop.buyPress = { end, buy: shop.buy };
-    else if (shop.buyPet && PetShopLayout.onBuyView(x, y, b.width, b.height, fit)) shopViewStart('buy');
+    shop.buyPress = { end, buy: shop.buy };
+    if (!end && shop.buyPet && PetShopLayout.onBuyView(x, y, b.width, b.height, fit)) shopViewStart('buy');
     return;
   }
   if (PetShopLayout.onExit(x, y, b.width, b.height, fit)) { shopClose('Exit or ×'); return; }
@@ -4477,9 +4551,40 @@ function onShopRelease() {
   if (!b) return;
   const p = cursorPoint();
   const end = PetShopLayout.onBuyEnd(p.x - b.x, p.y - b.y, b.width, b.height, shopFitNow(b));
-  if (end === pr.end) shopBuyEnd();
-  else noteLog('pet shop: let go away from the button: buy window kept');
+  if (end && end === pr.end) { shopBuyEnd(); return; }
+  if (pr.end) noteLog('pet shop: let go away from the button: buy window kept');
+  if (!shopViewing()) shopBuyCheck();
 }
+const SHOP_BUY_FIRST_MS = 800;
+const SHOP_BUY_LOOKS = 5;
+let shopBuyChecks = 0;
+function shopBuyCheck() {
+  if (!shopCanLook()) return;
+  const n = ++shopBuyChecks;
+  const buy = shop.buy;
+  const alive = () => n === shopBuyChecks && shop.buy === buy && shopBuying() && !shopViewing();
+  const again = () => { setTimeout(look, SHOP_VIEW_EVERY_MS).unref?.(); };
+  let left = SHOP_BUY_LOOKS;
+  let prev = null;
+  async function look() {
+    if (!alive()) return;
+    const at = shopBounds();
+    if (!at || shop.away) { prev = null; again(); return; }
+    const seen = await shopSeen(at);
+    if (!alive()) return;
+    if (shopSeenTwice(prev, seen)) { shopBuyEnd('no buy window on screen, the cards still there'); return; }
+    prev = seen;
+    if (--left > 0) again();
+  }
+  setTimeout(look, SHOP_BUY_FIRST_MS).unref?.();
+}
+async function shopSeen(at) {
+  let f = null;
+  try { f = await shopLook(at); } catch { f = null; }
+  const want = shopFitNow(at);
+  return f && (!want || Math.abs(f.s - want.s) <= SHOP_FIT_SAME) ? { f, key: shopFitKey(at) } : null;
+}
+const shopSeenTwice = (a, b) => !!a && !!b && a.key === b.key && Math.abs(a.f.s - b.f.s) <= SHOP_FIT_SAME;
 function shopBuyStart(pet = false) {
   if (!shopLive() || shopBuying()) return;
   shop.buy = shop.d.seq;
@@ -4502,22 +4607,24 @@ const SHOP_VIEW_FOR_MS = 60000;
 function shopViewCheck() {
   if (!shopCanLook()) return;
   const v = shop.view;
-  const from = Date.now();
+  let last = Date.now();
+  let spent = 0;
   let prev = null;
-  const next = () => { const t = Date.now() - from; if (t < SHOP_VIEW_FOR_MS) setTimeout(look, t < SHOP_VIEW_SLOW_AFTER_MS ? SHOP_VIEW_EVERY_MS : SHOP_VIEW_SLOW_MS).unref?.(); };
+  const next = (rest = false) => {
+    const now = Date.now();
+    if (!rest) spent += now - last;
+    last = now;
+    if (spent < SHOP_VIEW_FOR_MS) setTimeout(look, rest || spent < SHOP_VIEW_SLOW_AFTER_MS ? SHOP_VIEW_EVERY_MS : SHOP_VIEW_SLOW_MS).unref?.();
+  };
   const look = async () => {
     if (shop.view !== v || !shopViewing()) return;
     const at = shopBounds();
-    if (!at || shop.away) { prev = null; next(); return; }
-    let f = null;
-    try { f = await shopLook(at); } catch { f = null; }
+    if (!at || shop.away) { prev = null; next(true); return; }
+    const seen = await shopSeen(at);
     if (shop.view !== v || !shopViewing()) return;
-    const want = shopFitNow(at);
-    const key = shopFitKey(at);
-    const seen = f && (!want || Math.abs(f.s - want.s) <= SHOP_FIT_SAME) ? { f, key } : null;
-    if (seen && prev && prev.key === key && Math.abs(prev.f.s - seen.f.s) <= SHOP_FIT_SAME) {
+    if (shopSeenTwice(prev, seen)) {
       if (v.back === 'buy' && shopBuying()) shop.buy = 0;
-      if (!want && !shopFit.busy) shopFitStart();
+      if (!shopFitNow(at) && !shopFit.busy) shopFitStart();
       shopViewEnd(v.back === 'buy' ? 'no preview and no buy window on screen, the cards still there' : 'no preview on screen, the cards still there');
       return;
     }
@@ -4540,10 +4647,10 @@ function onShopEsc() {
   else if (shopBuying()) { shopBuyEnd(); shop.escQuiet = Date.now() + ESC_TWICE_MS; }
   else if (!(Date.now() < (shop.escQuiet || 0))) shopClose('Esc');
 }
-function shopBuyEnd() {
+function shopBuyEnd(why = '') {
   if (!shopBuying()) return;
   shop.buy = 0;
-  noteLog('pet shop: buy window closed');
+  noteLog(why ? `pet shop: ${why}: labels back` : 'pet shop: buy window closed');
   syncPetShop();
 }
 const OWN_PRESS_MS = 300;
@@ -4772,6 +4879,14 @@ function abyssPlace() {
   const b = abyssBounds(), now = abyssWin.getBounds();
   if (b.x !== now.x || b.y !== now.y || b.width !== now.width || b.height !== now.height) abyssWin.setBounds(b);
 }
+let abyssPlaceTimer = null;
+function abyssPlaceSoon() {
+  clearTimeout(abyssPlaceTimer);
+  const wait = 400 - (Date.now() - abyssMovingAt);
+  if (wait < 0) { abyssPlace(); return; }
+  abyssPlaceTimer = setTimeout(abyssPlaceSoon, wait + 50);
+  abyssPlaceTimer.unref?.();
+}
 function createAbyss() {
   if (quitting) return;
   abyssLoaded = false;
@@ -4829,7 +4944,7 @@ handle('abyss-size', (event, size) => {
   const next = { width: Math.round(Math.max(0, Math.min(4000, size.width))), height: Math.round(Math.max(0, Math.min(4000, size.height))) };
   if (abyssFit && abyssFit.width === next.width && abyssFit.height === next.height) return true;
   abyssFit = next;
-  if (Date.now() - abyssMovingAt > 400) abyssPlace();
+  abyssPlaceSoon();
   if (hud.on) hudSend();
   return true;
 });
@@ -5551,15 +5666,17 @@ handle('set-settings', (event, patch) => {
   return pageSettings(updateSettings(rest));
 });
 const fromSettingsWin = (event) => !!settingsWin && !settingsWin.isDestroyed() && event.sender === settingsWin.webContents;
-handle('reset-settings', (event) => (fromSettingsWin(event) ? settingsReplaced(settings.reset()) : null));
+const RESET_UNDO_MS = 35000;
+handle('reset-settings', (event) => (fromSettingsWin(event) ? settingsReplaced(settings.reset(), RESET_UNDO_MS) : null));
 handle('undo-reset-settings', (event) => {
   if (!fromSettingsWin(event)) return null;
   const s = settings.undoReset();
-  return s ? settingsReplaced(s) : null;
+  return s ? settingsReplaced(s, 0) : null;
 });
-function settingsReplaced(s) {
+function settingsReplaced(s, holdPrune) {
   if (hud.on) hudStop(true);
-  worker?.postMessage({ type: 'settings', settings: s });
+  pruneHeldTo = holdPrune > 0 ? Date.now() + holdPrune : 0;
+  worker?.postMessage({ type: 'settings', settings: s, holdPrune });
   if (FEATURES.tracking) { syncRing(); ringTell(); }
   registerHotkeys();
   applyClickThrough();
@@ -5938,8 +6055,9 @@ app.whenReady().then(async () => {
   }
 });
 
-app.on('second-instance', () => {
+app.on('second-instance', (_e, argv) => {
   if (quitting) return;
+  if (Array.isArray(argv) && argv.includes('--quit')) { app.quit(); return; }
   if (settings.get().showMeter === false) { vis.summon(); updateSettings({ showMeter: true }); return; }
   vis.summon(); syncVisibility();
 });

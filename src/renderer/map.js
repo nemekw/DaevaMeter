@@ -1058,7 +1058,9 @@ let meTp = null;
 function meSample(me) {
   if (!me || W?.map !== zone) { freeze(); meTo = meShown = meVel = meSaid = meHeldAt = null; meCarried = false; headFrom = null; meAt = null; meTp = null; show(); return; }
   const tp = Number.isFinite(me.tp) ? me.tp : null;
-  if (tp != null && tp !== meTp && meShown) { settle(performance.now()); meModel = null; meShown = null; meTo = null; meSaid = null; meVel = null; meCarried = false; meHeldAt = null; meAt = null; }
+  const to = toMap(me.x / 100, me.y / 100);
+  const jump = me.dungeon && meShown && Math.hypot(to[0] - meShown[0], to[1] - meShown[1]) > 6;
+  if (((tp != null && tp !== meTp) || jump) && meShown) { settle(performance.now()); meModel = null; meShown = null; meTo = null; meSaid = null; meVel = null; meCarried = false; meHeldAt = null; meAt = null; }
   if (tp != null) meTp = tp;
   $('me').classList.toggle('old', !me.carried && me.age > 10000);
   const same = Number.isFinite(me.at) && me.at === meAt;
@@ -1070,7 +1072,6 @@ function meSample(me) {
   }
   meHeldAt = null;
   meCarried = !!me.carried;
-  const to = toMap(me.x / 100, me.y / 100);
   const now = performance.now();
   const seenAt = Number.isFinite(me.t) ? Math.min(now, Math.max(now - 600, now - (Date.now() - me.t))) : now;
   if (meLive(me, to, now, seenAt)) return;

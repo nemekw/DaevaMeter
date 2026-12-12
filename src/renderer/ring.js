@@ -95,7 +95,7 @@ function anchorMoved(before, old) {
   if (d >= PLACE_SNAP_PX) bigJump(old, d);
   const now = performance.now();
   const left = moveInAt(now) || { x: 0, y: 0 };
-  moveIn = d >= PLACE_SNAP_PX ? null : { x: left.x - sx, y: left.y - sy, t: now };
+  moveIn = d >= placeSnap() ? null : { x: left.x - sx, y: left.y - sy, t: now };
 }
 function guardSee(old, lined) {
   if (!view.dungeon || !old.dungeon || !lined || view.rot == null) { guardLost(); return; }
@@ -134,14 +134,17 @@ function draw() {
   const L = svgLayers(svg);
   drawN++;
   const boxes = [];
-  const me = view.me;
-  const o = landMoved(true);
-  if (me && view.rot != null) {
-    const k = DMRing.scale(view.rangeM, hh);
-    const off = o ? { x: o.x, y: o.y, flip: view.flip } : { flip: view.flip };
+  const point = view.origin && dungeonPoint(true);
+  const me = point || view.me;
+  const rot = point ? point.rot : view.rot;
+  const flip = point ? point.flip : view.flip;
+  const k = point ? point.k : DMRing.scale(view.rangeM, hh);
+  const o = point ? DMRing.place(view.origin.x - point.x, view.origin.y - point.y, rot, k, Infinity, Infinity, { x: point.ox, y: point.oy, flip }) : landMoved(true);
+  const off = o ? { x: o.x, y: o.y, flip } : { flip };
+  if (me && rot != null) {
     view.things.forEach((th, i) => {
       const dx = o ? th.dx : th.dx - (view.carry?.dx || 0), dy = o ? th.dy : th.dy - (view.carry?.dy || 0);
-      const p = DMRing.place(dx, dy, view.rot, k, hw - PAD, hh - PAD, off);
+      const p = DMRing.place(dx, dy, rot, k, hw - PAD, hh - PAD, off);
       const pic = !th.cube && okMark(th.mk);
       const color = th.cube ? CUBE : pic ? ARROW : COLORS[Math.max(0, Number(th.n) || 0) % COLORS.length];
       const key = `t${Number.isFinite(th.id) ? th.id : `#${i}`}`;
@@ -166,16 +169,14 @@ function draw() {
       }
     });
   }
-  if (me && view.rot != null && Array.isArray(view.pets) && view.pets.length) {
-    const k = DMRing.scale(view.rangeM, hh);
-    const off = o ? { x: o.x, y: o.y, flip: view.flip } : { flip: view.flip };
+  if (me && rot != null && Array.isArray(view.pets) && view.pets.length && (o || !dungeonHidden())) {
     const keys = new Set();
     view.pets.forEach((pt, i) => {
       if (!Number.isInteger(pt.pet) || !Number.isFinite(pt.dx) || !Number.isFinite(pt.dy)) return;
       const dx = o ? pt.dx : pt.dx - (view.carry?.dx || 0), dy = o ? pt.dy : pt.dy - (view.carry?.dy || 0);
-      const p = DMRing.place(dx, dy, view.rot, k, hw - PAD, hh - PAD, off);
+      const p = DMRing.place(dx, dy, rot, k, hw - PAD, hh - PAD, off);
       if (p.edge) return;
-      if (pt.live && Math.hypot(p.x, p.y) > PET_VIEW_M * k) return;
+      if (pt.live && Math.hypot(p.x - (point?.ox || 0), p.y - (point?.oy || 0)) > PET_VIEW_M * k) return;
       const x = cx + p.x, y = cy + p.y, r = pt.live ? PET_LIVE_R : PET_R;
       let key = typeof pt.k === 'string' && pt.k ? `p${pt.k}` : `p${pt.live ? 'l' : 's'}${pt.pet}#${i}`;
       if (keys.has(key)) key += `#${i}`;
@@ -188,7 +189,7 @@ function draw() {
   for (const [key, m] of marks) if (m.used !== drawN) { m.el.remove(); marks.delete(key); }
   if (eyes) noteDrawn(boxes.concat(drawnArrows));
   drawnArrows.length = 0;
-  if (o && shown && !glideRaf && landGoing(performance.now())) glideRaf = requestAnimationFrame(glideStep);
+  if (o && shown && !glideRaf && (point ? point.moving : landGoing(performance.now()))) glideOn();
 }
 
 const SEEN_MS = 120000;
@@ -500,7 +501,7 @@ function landSince(asShown) {
   fixLand = w < last[0] ? { wall: w, x: at[0], y: at[1], place: gp } : null;
   if (fixLand && fixGuess && fixGuess.wall === w) {
     const dx = at[0] - fixGuess.x, dy = at[1] - fixGuess.y;
-    if (Math.hypot(dx, dy) >= 0.05 && Math.hypot(dx, dy) < PLACE_SNAP_PX) {
+    if (Math.hypot(dx, dy) >= 0.05 && Math.hypot(dx, dy) < placeSnap()) {
       const now = performance.now(), left = moveInAt(now) || { x: 0, y: 0 };
       moveIn = { x: left.x + dx, y: left.y + dy, t: now };
       if (asShown) g = [g[0] + dx, g[1] + dy];
@@ -519,6 +520,9 @@ function carry(m) {
 const BLEND_MS = 60;
 const arrived = new WeakMap();
 const PLACE_MS = 150, PLACE_SNAP_PX = 30;
+function placeSnap() {
+  return view.dungeon ? Math.min(8, 3 * DMRing.scale(view.rangeM, size().hh)) : PLACE_SNAP_PX;
+}
 let moveIn = null;
 function moveInAt(now) {
   if (!moveIn) return null;
@@ -558,7 +562,7 @@ function landShown() {
     const p = shownAt(s, now);
     if (went) {
       const d = Math.hypot(went[0] - p[0], went[1] - p[1]);
-      if (d >= SNAP_PX) jumped('b', d);
+      if (d >= (view.dungeon ? 8 : SNAP_PX)) jumped('b', d);
       else if (d >= 0.05) { s.cx = went[0] - p[0]; s.cy = went[1] - p[1]; }
     }
     sh = s;
@@ -578,7 +582,7 @@ function landGoing(now) {
 }
 function glideStep(ts) {
   glideRaf = 0;
-  if (!seen.length || !shown) return;
+  if ((!seen.length && !view.chart) || !shown) return;
   if (ts - drawnTs < 12) { glideRaf = requestAnimationFrame(glideStep); return; }
   drawnTs = ts;
   draw();
@@ -586,7 +590,204 @@ function glideStep(ts) {
 function glideOn() {
   if (shown && !glideRaf) glideRaf = requestAnimationFrame(glideStep);
 }
+let finder = null;
+let waitUntil = 0;
+let uncertain = null;
+function stopFinder() {
+  finder?.worker?.terminate();
+  finder = null;
+  delete tally.p;
+}
+function forgetChartFrames() {
+  line.tracker = null;
+  drawn = [];
+  if (eyes) Object.assign(eyes, { tracker: null, buf: null, grey: null, g: null, tmp: null, ours: null, canvas: null, ctx: null });
+}
+function placeStats() {
+  return tally.p ||= { map: view.chart.map, visit: view.chart.visit, frames: 0, searches: 0, accepted: 0, shown: 0, hidden: 0 };
+}
+function dropPlace() {
+  if (!finder) return;
+  finder.anchor = finder.hold = finder.challenge = finder.rejected = null;
+  if (finder.pending) { finder.pending.cancelled = true; finder.pending.latest = null; }
+  finder.next = 0;
+}
+function agreesHere(p) {
+  const f = view.fix;
+  if (!f || !Number.isFinite(f.wall) || view.tp > f.wall + 50 || (finder.rejected && sameFix(f, finder.rejected))) return true;
+  return DMRing.dungeonAgrees(Math.hypot(p.x - f.x, p.y - f.y), p.at - f.wall);
+}
+function predict(a, at) {
+  const dt = Math.max(0, Math.min(a.holdMs ?? 125, at - a.at));
+  return { x: a.x + a.vx * dt, y: a.y + a.vy * dt, k: a.k, ox: a.ox, oy: a.oy, rot: a.rot, flip: a.flip };
+}
+function dungeonPoint(asShown = false) {
+  const d = finder, a = d?.anchor || d?.hold;
+  if (!a || !shown || !eyes || (!asShown && !agreesHere(a))) return null;
+  const now = Date.now(), t = now - d.lag;
+  if (t - d.frame > 350 || t - a.at > (d.anchor ? 500 : 350)) return null;
+  const p = predict(a, asShown ? now : d.frame);
+  if (asShown) p.moving = a.holdMs == null && (a.vx || a.vy) && now - a.at < 125;
+  return p;
+}
+function filterPoint(a, p) {
+  const dt = p.at - a.at;
+  if (dt <= 0 || dt > 350 || a.rot !== p.rot || a.flip !== p.flip || Math.abs(p.k / a.k - 1) > .06) return;
+  const before = predict(a, p.at);
+  const dx = p.x - before.x, dy = p.y - before.y, error = Math.hypot(dx, dy);
+  if (error > 5) return;
+  const speed = Math.hypot(a.vx, a.vy);
+  const fast = speed > .02 || (error > 2.9 && p.q > .8) || (dt <= 45 && error > 1.4 && p.e > .5);
+  const weight = fast ? .55 : error < .4 ? .08 : Math.min(.28, .52 / (error * a.k));
+  p.x = before.x + weight * dx;
+  p.y = before.y + weight * dy;
+  p.k = a.k + .12 * (p.k - a.k);
+  p.ox = a.ox + .12 * (p.ox - a.ox);
+  p.oy = a.oy + .12 * (p.oy - a.oy);
+  const gain = (fast ? .5 : dt > 80 ? .2 : .09) / dt;
+  p.vx = a.vx + dx * gain;
+  p.vy = a.vy + dy * gain;
+  const v = Math.hypot(p.vx, p.vy);
+  if (v < .001) p.vx = p.vy = 0;
+  if (v > .048) { p.vx *= .048 / v; p.vy *= .048 / v; }
+  return fast || error > .8;
+}
+function dungeonHidden() {
+  const f = view.fix, last = seen[seen.length - 1];
+  if (!view.dungeon || !f || view.follow === false) return false;
+  if (view.chart && !finder?.failed && Date.now() < waitUntil) return true;
+  if (!eyes) return false;
+  if (view.tp > f.wall + 50 || (uncertain && sameFix(f, uncertain))) return true;
+  if (!seenLately()) return false;
+  if (last[0] - f.wall <= 1000) return false;
+  let i = seen.length - 1;
+  while (i > 0 && seen[i][0] > f.wall && seen[i - 1][3] === last[3]) i--;
+  const at = landAt(Math.max(f.wall, seen[i][0])), k = DMRing.scale(view.rangeM, size().hh);
+  if (Math.hypot(last[1] - at[0], last[2] - at[1]) > 5 * k) {
+    uncertain = f;
+    return true;
+  }
+  return false;
+}
+function dungeonReport() {
+  const p = dungeonPoint(), last = seen[seen.length - 1];
+  const scope = { map: view.chart.map, visit: view.chart.visit };
+  if (p) return { ...scope, at: finder.frame, x: p.x * 100, y: p.y * 100, rejected: finder.rejected?.at };
+  if (!last || followNow() || !dungeonHidden()) return null;
+  return { ...scope, at: last[0], hidden: true };
+}
+function located(d, hit) {
+  const job = d.pending;
+  d.pending = null;
+  if (!job) return;
+  placeStats().searches++;
+  if (job.cancelled || Date.now() - job.at > 350) return;
+  updatePlace(d, job, hit);
+  if (job.latest) searchPlace(d, ...job.latest);
+}
+function updatePlace(d, job, hit) {
+  const a = d.anchor, challenge = d.challenge;
+  d.challenge = null;
+  if (!hit) {
+    if (a && a.holdMs == null) a.holdMs = Math.min(125, Date.now() - a.at);
+    else if (a) { d.hold = a; d.anchor = null; }
+    if (job.local && !d.anchor) d.blind = true;
+    if (a || (d.hold && job.at - d.hold.at < 350)) d.next = 0;
+    return;
+  }
+  const p = { ...hit, at: job.at, vx: 0, vy: 0 };
+  if (!agreesHere(p)) {
+    const strong = p.q >= .72 && p.e >= .4 && p.lead >= .12;
+    if (!strong || !challenge || !sameFix(challenge.fix, view.fix) || p.at - challenge.at > 400 ||
+        Math.hypot(challenge.x - p.x, challenge.y - p.y) > 3 + .055 * (p.at - challenge.at)) {
+      uncertain = view.fix;
+      d.next = 0;
+      if (strong) d.challenge = { ...p, fix: view.fix };
+      return;
+    }
+    d.rejected = view.fix;
+  }
+  const prior = a || d.hold;
+  const moving = prior && filterPoint(prior, p);
+  const f = view.fix;
+  if (f) uncertain = (d.rejected && sameFix(d.rejected, f)) || (p.at - f.wall > 1000 && Math.hypot(p.x - f.x, p.y - f.y) > 5) ? f : null;
+  placeStats().accepted++;
+  d.anchor = p;
+  waitUntil = 0;
+  d.hold = null;
+  d.next = job.at + (!prior || moving ? 30 : 65);
+  if (shown) glideOn();
+}
+async function loadChart(d, chart) {
+  d.fail = () => {
+    if (finder !== d || d.failed) return;
+    d.failed = true;
+    d.worker?.terminate();
+    d.worker = null;
+    d.ready = false;
+    d.pending = null;
+    dropPlace();
+    api.invoke('ring-moved', { n: eyes.cfg.n, unavailable: { map: chart.map, visit: chart.visit } }).catch(() => {});
+  };
+  let bitmap;
+  try {
+    if (!/^dungeons\/[a-z0-9-]+$/.test(chart.pic)) return d.fail();
+    const image = new Image();
+    image.src = MARK(chart.pic);
+    await image.decode();
+    if (finder !== d) return;
+    bitmap = await createImageBitmap(image);
+    if (finder !== d) { bitmap.close(); return; }
+    d.worker = new Worker('ring-find.js');
+    d.worker.onerror = d.worker.onmessageerror = d.fail;
+    d.worker.onmessage = ({ data }) => {
+      if (finder !== d || d.failed) return;
+      if (data.ready) d.ready = true;
+      else {
+        if (!d.pending?.cancelled) d.cost = Math.min(50, d.cost + data.ms);
+        located(d, data.hit);
+      }
+    };
+    d.worker.postMessage({ bitmap, img: chart.img }, [bitmap]);
+  } catch { bitmap?.close(); d.fail(); }
+}
+function dungeonFrame(my, g, mask, r, t) {
+  if (!finder) {
+    finder = { next: 0, full: -Infinity, cost: 0 };
+    loadChart(finder, view.chart);
+  }
+  const d = finder;
+  if (!d.ready) return;
+  const at = Math.round(t);
+  d.cost = Math.max(-15, d.cost - .05 * Math.max(0, at - (d.frame ?? at)));
+  d.frame = at;
+  d.lag = Math.max(0, Math.min(200, Date.now() - at));
+  if (r.why === 'blank') {
+    if (d.pending) d.pending.latest = null;
+    if (d.anchor && at - d.anchor.at > 200) dropPlace();
+    return;
+  }
+  if (d.pending) { if (!d.pending.cancelled) d.pending.latest = [my, g, mask]; return; }
+  searchPlace(d, my, g, mask);
+}
+function searchPlace(d, my, g, mask) {
+  const at = d.frame;
+  if (at < d.next || (Number.isFinite(view.tp) && at < view.tp + 300)) return;
+  const a = d.anchor || d.hold || d.challenge;
+  const age = a ? at - a.at : Infinity;
+  const due = at - d.full >= 12000;
+  const near = !due && !d.blind && age <= 500 && (at - d.full < 8000 || d.cost > 0) ? predict(a, at) : null;
+  if (!due && (near ? d.cost > 30 && age < 100 : d.cost > 0)) return;
+  if (near) near.radius = Math.min(10, Math.max(5, 2 + age * .055));
+  d.pending = { at, local: !!near };
+  d.next = at + (near ? 65 : 280);
+  if (!near) { d.full = at; d.blind = false; }
+  try {
+    d.worker.postMessage({ g, mask, cone: my.tracker.cone, crop: my.crop, hh: my.cfg.frame.height / 2, rot: view.rot ?? 0, flip: view.flip, near });
+  } catch { d.fail(); }
+}
 function setCrop(my, vw, vh) {
+  dropPlace();
   const area = my.cfg.way === 'window' ? DMTrack.windowArea(my.cfg.display, my.cfg.win, vw, vh) : my.cfg.display;
   const c = DMTrack.cropOf(area, my.cfg.frame, vw, vh, MIN_SEEN);
   if (!c) return false;
@@ -616,7 +817,8 @@ function matched(my, g, t, t0) {
   if (Number.isFinite(view.edge) && t <= view.edge) return;
   const c = my.crop;
   const v0 = my.tracker.views;
-  const r = my.tracker.push(g, t, oursMask(my, t));
+  const mask = oursMask(my, t);
+  const r = my.tracker.push(g, t, mask);
   const stretch = my.base + r.seg;
   stretchTop = Math.max(stretchTop, stretch);
   tally.looks++;
@@ -661,7 +863,14 @@ function matched(my, g, t, t0) {
     tally.lost++;
     guardLost();
   }
-  if (view.rot != null && (view.things.length || (Array.isArray(view.pets) && view.pets.length))) glideOn();
+  if (view.chart && my.alive && shown) {
+    dungeonFrame(my, g, mask, r, t);
+    const p = placeStats();
+    p.frames++;
+    if (view.origin && dungeonPoint(true)) p.shown++;
+    else if (!view.me || view.rot == null || (!followNow() && dungeonHidden())) p.hidden++;
+  }
+  if ((view.rot != null || view.chart) && (view.things.length || (Array.isArray(view.pets) && view.pets.length))) glideOn();
 }
 async function lookFrame(my, vf) {
   const vr = vf.visibleRect || { x: 0, y: 0, width: vf.codedWidth, height: vf.codedHeight };
@@ -677,7 +886,9 @@ async function lookFrame(my, vf) {
   const rect = { x: vr.x + c.sx, y: vr.y + c.sy, width: c.sw, height: c.sh };
   const size = vf.allocationSize({ rect });
   if (!my.buf || my.buf.length < size) my.buf = new Uint8Array(size);
+  const chart = view.chart;
   const layout = await vf.copyTo(my.buf, { rect });
+  if ((chart || view.chart) && (!my.alive || !shown || my.crop !== c)) return;
   const fmt = String(vf.format || '');
   let g;
   if (/^(I4|NV12)/.test(fmt)) g = DMTrack.shrinkGray(my.buf, layout[0].offset, layout[0].stride, c.sw, c.sh, c.W, c.H, my.g, my.tmp);
@@ -822,6 +1033,7 @@ async function watch(cfg) {
   if (!cfg || typeof cfg.id !== 'string' || !cfg.display || !cfg.frame || typeof DMTrack === 'undefined') return;
   const my = { cfg, alive: true, n: 0, slips: 0 };
   eyes = my;
+  if (view.chart) waitUntil = Date.now() + 350;
   if (cfg.way === 'helper') { my.how = 'helper'; return; }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { mandatory: { chromeMediaSource: 'desktop', chromeMediaSourceId: cfg.id, maxFrameRate: 30 } } });
@@ -848,7 +1060,9 @@ async function watch(cfg) {
   }
 }
 function unwatch() {
+  stopFinder();
   const my = eyes;
+  if (my && view.chart) { doorFresh(); forgetChartFrames(); }
   eyes = null;
   if (!my) return;
   my.alive = false;
@@ -870,7 +1084,7 @@ let toldAt = 0;
 setInterval(() => {
   if (!eyes || !eyes.alive) return;
   const now = performance.now();
-  if (!outbox.length && !zooms.length && !backs.length && now - toldAt < 2000) return;
+  if (!tally.p && !outbox.length && !zooms.length && !backs.length && now - toldAt < 2000) return;
   toldAt = now;
   const c = eyes.crop;
   const st = { ...tally, still: eyes.tracker ? eyes.tracker.still : 0, q: lastQ, ms: lastMs, size: c ? `${c.W}×${c.H} of ${Math.round(c.sw)}×${Math.round(c.sh)}, ${eyes.how === 'read' || eyes.how === 'helper' ? eyes.how : eyes.timer ? 'drawn on a timer' : 'drawn'}` : '' };
@@ -878,7 +1092,7 @@ setInterval(() => {
   st.flat = eyes.flatRun || 0;
   st.flatMs = eyes.flatRun && eyes.flatSince != null ? eyes.flatLast - eyes.flatSince : 0;
   tally = TALLY0();
-  api.invoke('ring-moved', { n: eyes.cfg.n, s: outbox.splice(0), ...(zooms.length ? { z: zooms.splice(0) } : {}), ...(backs.length ? { b: backs.splice(0) } : {}), st }).catch(() => {});
+  api.invoke('ring-moved', { n: eyes.cfg.n, ...(view.chart ? { loc: dungeonReport() } : {}), s: outbox.splice(0), ...(zooms.length ? { z: zooms.splice(0) } : {}), ...(backs.length ? { b: backs.splice(0) } : {}), st }).catch(() => {});
 }, 50);
 
 window.addEventListener('resize', draw);
@@ -895,14 +1109,31 @@ function listen() {
     const lined = view.rot === v.rot && view.rangeM === v.rangeM && !!view.flip === !!v.flip;
     if (!lined && view.rot != null && v.rot != null) tally.jc++;
     const newFix = Number.isFinite(view.fix?.wall) && Number.isFinite(v.fix?.wall) && (v.dungeon && view.dungeon ? !sameFix(v.fix, view.fix) : v.fix.wall !== view.fix.wall);
-    const before = shown && lined && followNow() && v.follow !== false && newFix ? probe() : null;
+    const before = shown && lined && !finder?.anchor && followNow() && v.follow !== false && newFix ? probe() : null;
     const old = view;
     view = v;
+    if (old.chart?.map !== v.chart?.map || old.chart?.visit !== v.chart?.visit || old.edge !== v.edge) {
+      stopFinder();
+      waitUntil = v.chart ? Date.now() + 350 : 0;
+      uncertain = null;
+      if (old.chart) forgetChartFrames();
+      if (old.dungeon && v.dungeon) doorFresh();
+    } else if (finder?.anchor && !agreesHere(finder.anchor)) {
+      if (dungeonPoint(true)) uncertain = v.fix;
+      finder.next = 0;
+    }
     guardSee(old, lined);
     if (!!old.dungeon !== !!view.dungeon) doorFresh();
     if (before && before.size && followNow()) anchorMoved(before, old);
     if (kept) kept.tracker.since = sinceOf();
-    if (Number.isFinite(view.tp) && (tpDone == null || Math.abs(view.tp - tpDone) > 50)) teleported(view.tp);
+    if (Number.isFinite(view.tp) && (tpDone == null || Math.abs(view.tp - tpDone) > 50)) {
+      dropPlace();
+      teleported(view.tp);
+      if (view.chart && kept) {
+        kept.tracker.reset();
+        kept.tracker.anchors.length = 0;
+      }
+    }
     if (shown) draw();
   });
   api.on('ring-track', (cfg) => { if (cfg && typeof cfg === 'object') watch(cfg); else unwatch(); });
@@ -918,6 +1149,12 @@ function listen() {
     const was = shown;
     shown = v !== false;
     if (shown && !was && kept) shownAgain(kept.tracker);
+    if (shown && !was && view.chart) waitUntil = Date.now() + 350;
+    if (!shown && view.chart) {
+      dropPlace();
+      doorFresh();
+      forgetChartFrames();
+    }
     if (!shown && glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = 0; glide = null; }
   });
   api.on('ring-shown', (v) => { if (v !== false) draw(); });

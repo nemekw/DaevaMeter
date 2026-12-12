@@ -95,7 +95,7 @@ $('copy').onclick = () => {
   api.invoke('copy', lines.join('\n'));
 };
 
-async function load() {
+async function load(keep = false) {
   const seq = ++loadSeq;
   const requestedEnc = encId;
   const requestedKey = key;
@@ -106,6 +106,7 @@ async function load() {
     return false;
   }
   if (seq !== loadSeq || requestedEnc !== encId || requestedKey !== key || requestedPhase !== phase) return false;
+  if (keep && !next && D) { refreshNeeded = false; return false; }
   D = next;
   refreshNeeded = !!(D?.enc?.active || D?.enc?.live);
   if (!D) { clearDetails(); return true; }
@@ -1632,7 +1633,19 @@ async function init() {
   F = (await api.invoke('features').catch(() => null)) || F;
   if ($('tabProfile')) $('tabProfile').hidden = !F.ncProfile;
   await load();
-  api.on('settings', (s) => { S = s; applyTheme(S, { solid: true, noScale: true, rest: true }); if (D) render(); });
+  api.on('settings', (s) => {
+    const boss = !!S?.bossOnlyDungeon;
+    S = s;
+    applyTheme(S, { solid: true, noScale: true, rest: true });
+    if (D) render();
+    if (boss !== !!s.bossOnlyDungeon) load(true).then((ok) => { if (ok && D) { resetLog(); resetRot(); render(); } });
+  });
+  api.on('enc-live', (id) => {
+    if (!D || D.enc.id !== id) return;
+    refreshNeeded = true;
+    load();
+    window.DMReplay?.wake?.(id);
+  });
   let refreshing = false;
   setInterval(async () => {
     if (refreshNeeded && !refreshing && document.visibilityState === 'visible') {

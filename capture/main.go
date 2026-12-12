@@ -170,12 +170,11 @@ var (
 
 func publishStatus(out *output, change func(*status)) {
 	statusMu.Lock()
+	defer statusMu.Unlock()
 	if change != nil {
 		change(&curStatus)
 	}
-	st := curStatus
-	statusMu.Unlock()
-	out.sendJSON(msgStatus, st)
+	out.sendJSON(msgStatus, curStatus)
 }
 
 func main() {

@@ -5,6 +5,7 @@ const NAME_RANK = { loose: 1, cache: 2, owner: 2, party: 3, auth: 4, game: 5, us
 const PARTY_RECHECK_MS = 45000;
 const STAGGER_MS = 5000;
 const MONSTER_HP = 1_000_000;
+const NEW_BOSS_HP = 5_000_000;
 const STAGGER_SKILL = 1000000;
 const ARRIVE_SKILL = 1000;
 const ARRIVE_MAX_MS = 6000;
@@ -518,6 +519,7 @@ class World {
           if (was && was !== ev.code) { m.maxHp = 0; m.hp = -1; m.hpHist = null; m.zeroAt = 0; m.stagger = null; m.resetAt = 0; }
           if ((was && was !== ev.code) || (was && m.dead)) m.codeAt = ev.ts;
           if (ev.maxHp) m.maxHp = was === ev.code ? Math.max(m.maxHp, ev.maxHp) : ev.maxHp;
+          if (this._newBoss(m)) m.boss = true;
           if (ev.curHp) m.hp = ev.curHp;
           if (Number.isFinite(ev.x) && Number.isFinite(ev.y)) { m.x = m.sx = ev.x; m.y = m.sy = ev.y; m.z = Number.isFinite(ev.z) ? ev.z : null; m.spawnAt = ev.ts; m.spawnHp = ev.curHp > 0; m.movedAt = 0; }
           m.dead = false;
@@ -1094,7 +1096,11 @@ class World {
       this.acts.delete(id);
       this.version++;
     }
-    if (!m.code && !m.boss && !m.dummy) { m.boss = true; this.version++; }
+    if (!m.boss && !m.dummy && (!m.code || this._newBoss(m))) { m.boss = true; this.version++; }
+  }
+
+  _newBoss(m) {
+    return m.code >= 2300000 && m.code < 2400000 && m.maxHp >= NEW_BOSS_HP && !this.gd.npc(m.code);
   }
 
   _tough(id) {

@@ -8,7 +8,7 @@ const { World } = require('../core/world');
 const { CombatEngine } = require('../core/combat');
 const { Pipeline } = require('../core/pipeline');
 const { NPCAP } = require('../shared/npcap');
-const { CaptureClient, readRecording } = require('../core/capture-client');
+const { CaptureClient, readRecording, openRecording } = require('../core/capture-client');
 const { execFile } = require('child_process');
 const { pidFromNetstat } = require('../core/netstat');
 const { PingNotes } = require('../core/ping-notes');
@@ -28,6 +28,7 @@ const { AbyssWatch } = require('../core/abysswatch');
 const { PetSpots, inView } = require('../core/petspots');
 const { zonesOfCodes, guessZone } = require('../core/zoneguess');
 const { FEATURES } = require('../shared/features');
+const RingMath = FEATURES.tracking ? require('../renderer/ring-math') : null;
 
 const { dataDir, exePath, userDir, settings: initialSettings, saveReplays = false } = workerData;
 const historyDir = path.join(userDir, 'fights');
@@ -147,6 +148,7 @@ const pipeline = new Pipeline({
         if (charWatch.dirty && CHAR_EVENTS.has(ev.t)) checkChars();
       } catch (e) { charTrouble(e); }
       if (ev.t === 'roster') { try { petWatch.syncAccounts(); } catch (e) { petTrouble(e); } }
+      if (ev.t === 'map' && ev.id && !ev.weak) abyssGoneConn = null;
       if (ABYSS_EVENTS.has(ev.t)) {
         try { abyssWatch.onEvent(ev, abyssSelf()); if (abyssWatch.dirty) checkAbyss(); } catch (e) { log('warn', `abyss: ${e?.stack || e}`); }
       }
@@ -260,6 +262,17 @@ function checkTracked(now) {
 
 let lastRadar = '';
 let radarPaused = false;
+let ringPosition = null;
+function dungeonPosition(r, now) {
+  const p = ringPosition;
+  if (!p || replaying || !r.map || p.map !== r.map || p.visit !== r.visit || settings.ring?.follow === false) return null;
+  const age = Date.now() - p.at;
+  if (age < -100 || age > 500 || (r.tp && now - age <= r.tp)) return null;
+  const at = now - Math.max(0, age);
+  if (r.fix && !(r.tp > r.fix.at + 50) && p.rejected !== r.fix.at &&
+      !RingMath.dungeonAgrees(Math.hypot(p.x - r.fix.x, p.y - r.fix.y) / 100, at - r.fix.at)) return null;
+  return { x: p.x, y: p.y, at };
+}
 function checkRadar(now) {
   const on = FEATURES.tracking && settings.ring?.on === true;
   if (!on) {
@@ -274,9 +287,16 @@ function checkRadar(now) {
   if (radarPaused) return;
   const r = away ? cubeWatch.radar(now, [], false) : cubeWatch.radar(now, Array.isArray(settings.track) ? settings.track : [], { small: settings.cubeNotice !== false, big: settings.cubeBigNotice !== false });
   const pt = settings.pets || {};
-  const pets = pt.minimap !== false && r.me ? petSpots.near(world, r.me, Array.isArray(pt.track) ? pt.track : [], { now, cleared: !!away }) : [];
+  if (away) {
+    r.dungeon = true;
+    if (replaying) r.replay = true;
+    r.visit = `${world.mapVisit}:${world.zoneEpoch}`;
+  }
+  const live = away ? dungeonPosition(r, now) : null;
+  if (live && !r.me) r.origin = { x: live.x, y: live.y };
+  const at = live || r.me;
+  const pets = pt.minimap !== false && at ? petSpots.near(world, at, Array.isArray(pt.track) ? pt.track : [], { now, cleared: !!away, position: live }) : [];
   if (pets.length) r.pets = pets.map((p) => ({ pet: p.pet, x: Math.round(p.x), y: Math.round(p.y), ...(p.live ? { live: true, id: p.id } : {}) }));
-  if (away) r.dungeon = true;
   if (r.fix) r.fix.wall = replaying || !Number.isFinite(r.fix.at) ? null : Math.round(Date.now() - (now - r.fix.at));
   if (r.tp != null) r.tp = replaying || !Number.isFinite(r.tp) ? null : Math.round(Date.now() - (now - r.tp));
   const key = JSON.stringify(r);
@@ -369,11 +389,17 @@ const abyssSelf = () => {
   const named = !world.selfUnnamed && !world.selfAway;
   return { id: world.self.id || 0, name: named ? world.selfName || world.players.get(world.self.id)?.name || null : null, server: world.selfServer || world.serverOf(world.self.id) || 0 };
 };
+let abyssGoneConn = null;
+function abyssPlaceOld(now) {
+  if (abyssGoneConn === null) return false;
+  if (world.connSeq === abyssGoneConn && pipeline.locked && !connectionLost(now)) abyssGoneConn = null;
+  return abyssGoneConn !== null;
+}
 let abyssSentAt = -Infinity, abyssTimer = null, abyssSaveTimer = null, abyssKey = '';
 function abyssState() {
   const off = Date.now() - capture.now();
   abyssWatch.setPcOff(off);
-  return abyssWatch.state(abyssSelf(), ABYSS_MAPS.has(world.mapId) && !world.selfAway && gameSaid !== 'closed', off);
+  return abyssWatch.state(abyssSelf(), ABYSS_MAPS.has(world.mapId) && !world.selfAway && gameSaid !== 'closed' && !abyssPlaceOld(capture.now()), off);
 }
 const mono = () => performance.now();
 function checkAbyss() {
@@ -661,8 +687,16 @@ applySettings(settings);
 
 let pruning = null;
 let pruneAgain = null;
+let pruneHeldTo = Number(workerData.pruneHeldTo) || 0;
 function prune(why) {
   if (!plan.save) return;
+  const held = pruneHeldTo - Date.now();
+  if (held > 0) {
+    clearTimeout(pruneTimer);
+    pruneTimer = setTimeout(() => prune(why), held + 50);
+    pruneTimer.unref?.();
+    return;
+  }
   if (pruning) { pruneAgain = why; return; }
   const selected = plan;
   pruning = pruneFights(historyDir, selected, () => plan.save && plan.mode === selected.mode && plan.keep === selected.keep && plan.keepMB === selected.keepMB)
@@ -672,6 +706,7 @@ function prune(why) {
 }
 setTimeout(() => prune('the fight history setting'), 15000).unref?.();
 
+engine.onResumed = (enc) => parentPort.postMessage({ type: 'resumed', encId: enc.id });
 engine.onEnded = (enc) => {
   if (enc.replay && !replaying) { try { learnFromReplay(enc); } catch (e) { log('warn', `replay: ${e.message}`); } }
   saveEncounterFile(enc);
@@ -720,7 +755,7 @@ function checkZone(now) {
 const zonesSaid = new Set();
 function noteZone() {
   const m = world.mapId;
-  if (!m || replaying || zonesSaid.has(m) || !engine._instanced(m) || gd.dungeon(m)) return;
+  if (!m || replaying || zonesSaid.has(m) || !engine._instanced(m) || gd.mapName(m)) return;
   zonesSaid.add(m);
   log('info', `zone: ${m}, a dungeon the meter has no name for`);
 }
@@ -750,6 +785,7 @@ function gameGone() {
   charWatch.away();
   checkChars();
   abyssWatch.away();
+  abyssGoneConn = world.connSeq;
 }
 function checkGame(now) {
   const st = gameState(now);
@@ -792,6 +828,7 @@ function publish(force = false) {
     lastSelfUses = engine.selfUses;
     if (more && !replaying) parentPort.postMessage({ type: 'selfUse' });
   }
+  if (viewEncId && !engine.getEncounter(viewEncId)) viewEncId = null;
   const snap = engine.snapshot({ encId: viewEncId, scope: settings.scope || 'party', now, bossOnly: !!settings.bossOnlyDungeon, holdBoss: !!settings.bossOnlyDungeon && settings.autoReset !== true, others: true });
   snap.status.ping = !replaying && pipeline.locked && world.pingAt > 0 && now >= world.pingAt && now - world.pingAt < 15000 ? world.ping : null;
   snap.status.fps = fpsWatchOn && !replaying && fpsNow && fpsNow.running && fpsNow.fps > 0 && Date.now() - fpsNow.at < 3500 ? fpsNow.fps : null;
@@ -940,7 +977,11 @@ parentPort.on('message', async (m) => {
         break;
       }
       case 'radarPause':
+        if (m.on) ringPosition = null;
         if (radarPaused !== !!m.on) { radarPaused = !!m.on; if (!radarPaused) lastRadar = ''; }
+        break;
+      case 'ringPosition':
+        ringPosition = !replaying && !radarPaused && m.position && !m.position.hidden ? m.position : null;
         break;
       case 'selfLive':
         if (!replaying) partyDist.selfLive(Number(m.x), Number(m.y), Number(m.age), capture.now());
@@ -990,6 +1031,7 @@ parentPort.on('message', async (m) => {
         castWatch.setShared(m.skills);
         break;
       case 'settings':
+        if (Number.isFinite(m.holdPrune)) pruneHeldTo = m.holdPrune > 0 ? Date.now() + m.holdPrune : 0;
         applySettings(m.settings);
         startLoop();
         lastCube = '';
@@ -1036,11 +1078,22 @@ parentPort.on('message', async (m) => {
 });
 
 async function replay(file, speed) {
-  const buf = fs.readFileSync(file);
+  let buf;
+  try {
+    buf = openRecording(fs.readFileSync(file));
+    let n = 0;
+    for (const s of readRecording(buf)) if (s) n++;
+    if (!n) throw new Error('nothing recorded in it');
+  } catch (e) {
+    log('warn', `replay: ${file}: ${e.message}`);
+    parentPort.postMessage({ type: 'replayBad', file: path.basename(file) });
+    return;
+  }
   if (!replaying) knownMembers = world.exportKnownMembers();
   if (!replaying) powerSeenLive = engine.powerSeen;
   if (!replaying && engine.current?.active) engine.reset();
   replaying = true;
+  ringPosition = null;
   engine.powerSeen = new Map();
   try {
     pipeline.reset();
@@ -1063,14 +1116,14 @@ async function replay(file, speed) {
     let lastTick = 0;
     let first = null;
     const t0 = Date.now();
-    for (const seg of readRecording(buf)) {
-      if (first === null) first = seg.ts;
+    for (const s of readRecording(buf)) {
+      if (first === null) first = s.ts;
       if (speed > 0) {
-        const wait = (seg.ts - first) / speed - (Date.now() - t0);
+        const wait = (s.ts - first) / speed - (Date.now() - t0);
         if (wait > 5) await new Promise((r) => setTimeout(r, wait));
       }
-      pipeline.segment(seg);
-      if (seg.ts - lastTick >= 250) { pipeline.tick(seg.ts); lastTick = seg.ts; }
+      pipeline.segment(s);
+      if (s.ts - lastTick >= 250) { pipeline.tick(s.ts); lastTick = s.ts; }
     }
     for (let i = 0; i < 400; i++) pipeline.tick(lastTick + i * 250);
     log('info', `replay done: ${engine.history.length} fights`);

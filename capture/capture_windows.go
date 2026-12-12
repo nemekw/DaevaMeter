@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"time"
 	"unicode/utf16"
@@ -400,6 +401,94 @@ func startNpcap(out *output) (status, error) {
 
 const sioRcvall = 0x98000001
 
+var (
+	rawMu    sync.Mutex
+	rawIPs   = map[string]bool{}
+	rawIdx   = map[string]int{}
+	rawNext  = 1000
+	rawAgain atomic.Bool
+)
+
+func rawLost(ip string, why error, out *output) {
+	publishStatus(out, func(s *status) {
+		open := false
+		devs := make([]deviceInfo, 0, len(s.Devices))
+		for _, d := range s.Devices {
+			if d.Desc == ip {
+				d.Open, d.Error = false, "stopped: "+why.Error()
+			}
+			open = open || d.Open
+			devs = append(devs, d)
+		}
+		s.Devices = devs
+		if !open {
+			s.Error = "raw capture stopped: " + why.Error()
+		}
+	})
+	rawMu.Lock()
+	delete(rawIPs, ip)
+	rawMu.Unlock()
+	if rawAgain.CompareAndSwap(false, true) {
+		go func() {
+			for {
+				time.Sleep(5 * time.Second)
+				rawReopen(out)
+			}
+		}()
+	}
+}
+
+func rawReopen(out *output) {
+	ifaces, err := net.Interfaces()
+	if err != nil {
+		return
+	}
+	for _, ifc := range ifaces {
+		if ifc.Flags&net.FlagUp == 0 {
+			continue
+		}
+		addrs, _ := ifc.Addrs()
+		for _, a := range addrs {
+			ipn, ok := a.(*net.IPNet)
+			if !ok || ipn.IP.To4() == nil {
+				continue
+			}
+			ip := ipn.IP.To4()
+			rawMu.Lock()
+			on := rawIPs[ip.String()]
+			idx, known := rawIdx[ip.String()]
+			if !known {
+				idx = rawNext
+			}
+			rawMu.Unlock()
+			if on {
+				continue
+			}
+			loop := ifc.Flags&net.FlagLoopback != 0
+			if rawCapture(idx, ip, loop, out) != nil {
+				continue
+			}
+			if !known {
+				rawMu.Lock()
+				rawNext++
+				rawMu.Unlock()
+			}
+			out.log("info", "raw capture open again on %s", ip)
+			info := deviceInfo{Index: idx, Name: ifc.Name, Desc: ip.String(), Loopback: loop, Open: true}
+			publishStatus(out, func(s *status) {
+				kept := make([]deviceInfo, 0, len(s.Devices)+1)
+				for _, d := range s.Devices {
+					if d.Desc != info.Desc && !strings.HasPrefix(d.Error, "stopped: ") {
+						kept = append(kept, d)
+					}
+				}
+				s.Devices = append(kept, info)
+				s.Error = ""
+			})
+		}
+	}
+}
+
 func startRaw(out *output) (status, error) {
 	st := status{Mode: "raw"}
 	ifaces, err := net.Interfaces()
@@ -428,6 +517,9 @@ func startRaw(out *output) (status, error) {
 			st.Devices = append(st.Devices, info)
 		}
 	}
+	rawMu.Lock()
+	rawNext = 1000 + len(st.Devices)
+	rawMu.Unlock()
 	if opened == 0 {
 		return st, fmt.Errorf("raw sockets need administrator rights")
 	}
@@ -452,6 +544,10 @@ func rawCapture(idx int, ip net.IP, loop bool, out *output) error {
 		return err
 	}
 	syscall.SetsockoptInt(fd, syscall.SOL_SOCKET, syscall.SO_RCVBUF, 32<<20)
+	rawMu.Lock()
+	rawIPs[ip.String()] = true
+	rawIdx[ip.String()] = idx
+	rawMu.Unlock()
 	go func() {
 		ff := newFlowFilter()
 		buf := make([]byte, 65536)
@@ -459,6 +555,9 @@ func rawCapture(idx int, ip net.IP, loop bool, out *output) error {
 			n, _, err := syscall.Recvfrom(fd, buf, 0)
 			if err != nil {
 				out.log("error", "raw capture stopped on %s: %v", ip, err)
+				syscall.Closesocket(fd)
+				time.Sleep(time.Second)
+				rawLost(ip.String(), err, out)
 				return
 			}
 			if gameIdle(time.Now().UnixMilli()) {

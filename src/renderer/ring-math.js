@@ -193,5 +193,9 @@ const LEARN_SNAP_DEG = 10;
     return { ok: good >= GUARD_N, good, wait };
   }
 
-  return { scale, place, toEdge, learn, landSpeed, aheadOf, leftOf, guardCheck, guardRun, DEFAULT_ROT, MIN_RANGE, MAX_RANGE, LEARN_MIN_M, LEARN_N, LEARN_TOL, FIT_MS, STEPS, STILL_PX_MS, GUARD_M, GUARD_SHARE, GUARD_DECIDE_M, GUARD_MAX_M, GUARD_MAX_MPS, GUARD_N };
+  function dungeonAgrees(metres, dt) {
+    return dt > 1000 || (dt >= -300 && metres <= 11 + .055 * Math.abs(dt));
+  }
+
+  return { dungeonAgrees, scale, place, toEdge, learn, landSpeed, aheadOf, leftOf, guardCheck, guardRun, DEFAULT_ROT, MIN_RANGE, MAX_RANGE, LEARN_MIN_M, LEARN_N, LEARN_TOL, FIT_MS, STEPS, STILL_PX_MS, GUARD_M, GUARD_SHARE, GUARD_DECIDE_M, GUARD_MAX_M, GUARD_MAX_MPS, GUARD_N };
 });

@@ -1546,5 +1546,6 @@ function state() {
   return s && s.P ? { tm: s.tm, t0: s.P.t0, t1: s.P.t1, playing: s.playing, speed: s.speed, names: s.names, ents: s.P.ents.length, view: s.view && { ...s.view } } : null;
 }
 
-window.DMReplay = { show, hide, seek, jump, state, prepare, posAt, steady };
+const wake = (encId) => { if (st && String(st.encId) === String(encId)) load(); };
+window.DMReplay = { show, hide, wake, seek, jump, state, prepare, posAt, steady };
 })();

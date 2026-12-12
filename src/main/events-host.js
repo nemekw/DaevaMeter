@@ -336,7 +336,7 @@ class EventsHost {
     if (!sid) return;
     st.perServerV = 1;
     const per = new Set(this.events.filter((e) => e.world || e.mapList || e.siege).map((e) => e.id));
-    for (const k of ['day', 'week', 'occ']) for (const id of Object.keys(st[k] || {})) if (per.has(id)) { st[k][`${sid}|${id}`] ??= st[k][id]; delete st[k][id]; }
+    for (const k of ['day', 'week', 'occ', 'picks']) for (const id of Object.keys(st[k] || {})) if (per.has(id)) { st[k][`${sid}|${id}`] ??= st[k][id]; delete st[k][id]; }
     for (const [k, ts] of Object.entries(st.sent || {})) {
       const id = String(k).split('~')[0].split('@')[0];
       if (per.has(id) && !/^\d{4}\|/.test(k)) { st.sent[`${sid}|${k}`] ??= ts; delete st.sent[k]; }

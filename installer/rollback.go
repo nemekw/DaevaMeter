@@ -108,6 +108,18 @@ func writeJournal(p paths, had bool) error {
 	}
 	return renameFn(tmp, pendingUpdate(p))
 }
+
+func freshInstall(p paths) bool {
+	data, err := os.ReadFile(pendingUpdate(p))
+	if err != nil {
+		return false
+	}
+	var journal struct {
+		HadRuntime bool `json:"hadRuntime"`
+	}
+	return json.Unmarshal(data, &journal) == nil && !journal.HadRuntime
+}
+
 func rollbackUpdate(p paths) error {
 	data, err := os.ReadFile(pendingUpdate(p))
 	if os.IsNotExist(err) {
